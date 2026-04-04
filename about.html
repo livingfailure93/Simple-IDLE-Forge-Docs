@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Simple Idle Forge</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <div class="format-selector" id="top">
+      <span class="format-label">View Format:</span>
+      <a href="index.html" class="format-link active">Multi-Page</a>
+      <a href="single-page.html" class="format-link">Single Page</a>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick Start</a></li>
+        <li><a href="resource-forge.html">Resources</a></li>
+        <li><a href="generator-forge.html">Generators</a></li>
+        <li><a href="upgrade-forge.html">Upgrades</a></li>
+        <li><a href="prestige-forge.html">Prestige</a></li>
+        <li><a href="achievement-forge.html">Achievements</a></li>
+        <li><a href="schema-export.html">JSON Workflow</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="demos.html">Demos</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>About</h1>
+      <p class="tagline">Simple Idle Forge &mdash; A No-Code Idle Game Toolkit for Unity.</p>
+    </div>
+
+    <div class="page-layout">
+      <aside class="toc">
+        <h3>On This Page</h3>
+        <ul>
+          <li><a href="#about-sidf">About Simple Idle Forge</a></li>
+          <li><a href="#whats-included">What's Included</a></li>
+          <li><a href="#ecosystem">The Forge Ecosystem</a></li>
+          <li><a href="#credits">Credits</a></li>
+          <li><a href="#license">License</a></li>
+        </ul>
+      </aside>
+      <main class="content">
+
+        <div class="section">
+          <h2 id="about-sidf">About Simple Idle Forge</h2>
+          <p>Simple Idle Forge is a no-code idle game toolkit for Unity, created by
+            <strong>Living Failure</strong>. It gives you five interconnected wizard tools that handle every
+            aspect of an idle or incremental game &mdash; resources, generators, upgrades, prestige systems,
+            and achievements &mdash; without writing a single line of code.</p>
+          <p>You design your game through guided, step-by-step wizards inside the Unity Editor. Pick a genre
+            template, customize your entries, generate your databases, and wire them into your UI. The toolkit
+            handles cost scaling formulas, offline progress calculations, number formatting with K/M/B/T suffixes,
+            bonus stacking, prestige resets, achievement tracking, temporary buffs, auto-purchasing, and every
+            other system that makes idle games work. Four complete, playable demo games are included so you can
+            see exactly what the toolkit produces.</p>
+          <table>
+            <tbody>
+              <tr>
+                <td><strong>Version</strong></td>
+                <td>1.0.0</td>
+              </tr>
+              <tr>
+                <td><strong>Package Name</strong></td>
+                <td><code>com.livingfailure.simple-idle-forge</code></td>
+              </tr>
+              <tr>
+                <td><strong>Publisher</strong></td>
+                <td>Living Failure</td>
+              </tr>
+              <tr>
+                <td><strong>Target Unity</strong></td>
+                <td>2021.3+ (including Unity 6)</td>
+              </tr>
+              <tr>
+                <td><strong>Scripting Backends</strong></td>
+                <td>Mono and IL2CPP</td>
+              </tr>
+              <tr>
+                <td><strong>Dependencies</strong></td>
+                <td>None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2 id="whats-included">What's Included</h2>
+          <p>Simple Idle Forge is a comprehensive toolkit. Here is everything inside the package.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Count</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Forge Wizards</strong></td>
+                <td>5</td>
+                <td>Resource Forge, Generator Forge, Upgrade Forge, Prestige Forge, Achievement Forge &mdash;
+                  each with 5-step wizard workflow (Setup, Definitions, Builder, Settings, Generate)</td>
+              </tr>
+              <tr>
+                <td><strong>Utility Windows</strong></td>
+                <td>2</td>
+                <td>Database Export Window (export any generated database as JSON) and Batch Icon Assignment
+                  Window (auto-match sprites to entries by filename)</td>
+              </tr>
+              <tr>
+                <td><strong>Runtime Components</strong></td>
+                <td>9</td>
+                <td>IdleResourcePool, IdleGeneratorManager, IdleUpgradeTracker, IdlePrestigeManager,
+                  IdleMilestoneTracker, IdleBuffManager, IdleProgressCalculator, IdleAutoPurchaser,
+                  IdleStatisticsTracker</td>
+              </tr>
+              <tr>
+                <td><strong>Static Utilities</strong></td>
+                <td>5</td>
+                <td>IdleNumberFormatter (K/M/B/T suffixes, time, rates), IdleCostCalculator (5 scaling formulas,
+                  bulk buy, multi-resource affordability), IdleBonusResolver (flat + percent + multiplier stacking),
+                  IdleConditionEvaluator (shared comparison logic), IdlePrestigeCalculator (4 formulas + inverse)</td>
+              </tr>
+              <tr>
+                <td><strong>Playable Demo Games</strong></td>
+                <td>4</td>
+                <td>Simple Kingdom (classic clicker), Factory Tycoon (supply chain with timer production),
+                  Survival Idle (resource decay with vital bars), RPG Idle (combat zones with cross-forge
+                  integration)</td>
+              </tr>
+              <tr>
+                <td><strong>Genre Templates</strong></td>
+                <td>6 per forge</td>
+                <td>Classic Incremental, RPG Idle, Factory Tycoon, Prestige-Heavy, Survival Idle, Gacha
+                  Collection &mdash; each pre-fills property definitions with industry-standard fields for
+                  that genre</td>
+              </tr>
+              <tr>
+                <td><strong>Cross-Forge Bridges</strong></td>
+                <td>5</td>
+                <td>SAF Bridge (attributes), SIF Bridge (items, loot), SEF Bridge (enemies, factions),
+                  SQF Bridge (quests), SSF Bridge (skills) &mdash; all optional, all auto-detected</td>
+              </tr>
+              <tr>
+                <td><strong>JSON Pipeline</strong></td>
+                <td>Full round-trip</td>
+                <td>Export (Full, Light, Markdown) and import with validation and conflict resolution for
+                  all five forges</td>
+              </tr>
+              <tr>
+                <td><strong>Documentation</strong></td>
+                <td>14 pages</td>
+                <td>This documentation &mdash; home, installation, quick start, five forge guides, JSON
+                  workflow, API reference, demos, troubleshooting, and about</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <h2 id="ecosystem">The Forge Ecosystem</h2>
+          <p>Simple Idle Forge is part of a family of no-code database generators for Unity. Each package
+            handles a different game system domain, and they all work together through optional bridges that
+            detect each other automatically. No configuration, no setup, no dependencies between packages.
+            Install any combination and they enrich each other's wizard dropdowns with cross-referenced data.</p>
+
+          <div class="forge-grid">
+            <div class="forge-card">
+              <span class="badge">Stats</span>
+              <h4>Simple Attribute Forge</h4>
+              <p>Define character stats, modifiers, and character templates. Health, strength, defense, speed &mdash;
+                any numeric attribute with modifier stacking, min/max clamping, and template-based presets for
+                character archetypes. When installed alongside Simple Idle Forge, attribute names appear in wizard
+                dropdowns for stat-based scaling references.</p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Items</span>
+              <h4>Simple Item Forge</h4>
+              <p>Define items, equipment, crafting recipes, shops, and loot tables. Swords, potions, crafting
+                materials, shop inventories, and randomized loot with weighted drop tables. When installed alongside
+                Simple Idle Forge, item codes and loot table codes appear in wizard dropdowns for reward and
+                crafting references.</p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Enemies</span>
+              <h4>Simple Enemy Forge</h4>
+              <p>Define enemies, factions, squads, spawn rules, scaling curves, waves, and behaviors. From individual
+                monsters to complex faction hierarchies with formation-based squads. When installed alongside Simple
+                Idle Forge, enemy codes and faction codes appear in wizard dropdowns for combat zone and encounter
+                references.</p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Quests</span>
+              <h4>Simple Quest Forge</h4>
+              <p>Define quests, quest chains, objectives, and rewards. Single quests, multi-step chains with branching
+                paths, and procedural quest generation. When installed alongside Simple Idle Forge, quest codes appear
+                in wizard dropdowns for milestone conditions and unlock triggers.</p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Skills</span>
+              <h4>Simple Skill Forge</h4>
+              <p>Define skills, skill trees, skill sets, loadouts, and combos. Active abilities, passive buffs,
+                tree-based progression with node dependencies, and combo chains. When installed alongside Simple
+                Idle Forge, skill codes appear in wizard dropdowns for ability-based generator and upgrade
+                references.</p>
+            </div>
+          </div>
+
+          <p>Every package in the ecosystem is fully standalone. You can use Simple Idle Forge without any
+            companions, or with all five, or with any combination in between. The bridges add convenience &mdash;
+            dropdown selections instead of typing codes manually &mdash; but they are never required. Your game
+            data works identically whether companion packages are installed or not.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="credits">Credits</h2>
+          <p>Simple Idle Forge was created by <strong>Living Failure</strong>.</p>
+          <p>For questions, support, bug reports, or feature requests, reach out at
+            <a href="mailto:livingfailuregames@gmail.com"><strong>livingfailuregames@gmail.com</strong></a>.</p>
+          <p>If Simple Idle Forge helped you build something, consider leaving a review on the Unity Asset Store.
+            Reviews help other developers discover the toolkit and make it possible to keep building and improving
+            it.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="license">License</h2>
+          <p>Simple Idle Forge is distributed under the standard
+            <strong>Unity Asset Store End User License Agreement (EULA)</strong>. The full text of the EULA is
+            available on the
+            <a href="https://unity.com/legal/as-terms">Unity Asset Store Terms of Service</a> page.</p>
+          <p>In summary: you may use Simple Idle Forge in any number of your own projects (commercial or
+            non-commercial), but you may not redistribute the toolkit's source code or assets as part of a
+            competing product, template, or toolkit. One license covers one seat &mdash; each developer on
+            your team who uses the Unity Editor with Simple Idle Forge installed needs their own license.</p>
+        </div>
+
+      </main>
+    </div>
+
+    <div class="footer">
+      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
+      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Start - Simple Idle Forge</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <div class="format-selector" id="top">
+      <span class="format-label">View Format:</span>
+      <a href="index.html" class="format-link active">Multi-Page</a>
+      <a href="single-page.html" class="format-link">Single Page</a>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html" class="active">Quick Start</a></li>
+        <li><a href="resource-forge.html">Resources</a></li>
+        <li><a href="generator-forge.html">Generators</a></li>
+        <li><a href="upgrade-forge.html">Upgrades</a></li>
+        <li><a href="prestige-forge.html">Prestige</a></li>
+        <li><a href="achievement-forge.html">Achievements</a></li>
+        <li><a href="schema-export.html">JSON Workflow</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="demos.html">Demos</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Build Your First Idle Game in 10 Minutes</h1>
+      <p class="tagline">Five forges, five steps each, one complete idle game at the end.</p>
+      <p class="sub-tagline">
+        This tutorial walks you through every forge in order &mdash; resources, generators, upgrades,
+        prestige, and achievements &mdash; building a fully functional idle game from nothing.
+        No code required.
+      </p>
+    </div>
+
+    <div class="page-layout">
+      <aside class="toc">
+        <h3>On This Page</h3>
+        <ul>
+          <li><a href="#before-you-start">Before You Start</a></li>
+          <li><a href="#step-1-resources">Step 1: Resource Forge</a></li>
+          <li><a href="#step-2-generators">Step 2: Generator Forge</a></li>
+          <li><a href="#step-3-upgrades">Step 3: Upgrade Forge</a></li>
+          <li><a href="#step-4-prestige">Step 4: Prestige Forge</a></li>
+          <li><a href="#step-5-achievements">Step 5: Achievement Forge</a></li>
+          <li><a href="#what-you-built">What You Just Built</a></li>
+          <li><a href="#whats-next">What's Next</a></li>
+        </ul>
+      </aside>
+      <main class="content">
+
+        <div class="section">
+          <h2 id="before-you-start">Before You Start</h2>
+          <p>This tutorial assumes you have already imported Simple Idle Forge into your Unity project. If
+            you have not done that yet, head to the <a href="installation.html">Installation</a> page first
+            &mdash; it takes about a minute.</p>
+          <p>By the end of this tutorial, you will have created:</p>
+          <ul>
+            <li><strong>3 resources</strong> &mdash; Gold, Gems, and Prestige Points</li>
+            <li><strong>2 generators</strong> &mdash; a Mine that produces Gold and a Jeweler that produces Gems</li>
+            <li><strong>2 upgrades</strong> &mdash; a production multiplier and an automation trigger</li>
+            <li><strong>1 prestige layer</strong> &mdash; a Rebirth cycle that resets progress and awards permanent bonuses</li>
+            <li><strong>3 achievements</strong> &mdash; milestone goals with resource and multiplier rewards</li>
+          </ul>
+          <p>That is a complete idle game loop: earn resources, buy producers, upgrade them, hit a wall, prestige
+            for permanent bonuses, and chase achievements along the way. Every idle game ever made &mdash; from
+            Cookie Clicker to Adventure Capitalist to Melvor Idle &mdash; is a variation on this exact loop.</p>
+          <p>Let's build one.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="step-1-resources">Step 1: Create Your Resources</h2>
+          <p>Every idle game starts with resources. Gold to spend, gems to hoard, prestige points to earn on
+            reset. The Resource Forge is where you define every currency and material in your game.</p>
+
+          <h3>Open the Resource Forge</h3>
+          <p>Go to <strong>Window &rarr; Living Failure &rarr; Simple Idle Forge &rarr; Resource Forge</strong>.
+            The wizard opens to Step 1: Setup.</p>
+
+          <h3>Step 1 of 5: Setup</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Name Your Database</h4>
+              <p>In the <strong>Database Name</strong> field, type <code>MyResources</code>. This determines
+                the names of every generated file. Watch the preview at the bottom of the step &mdash; it
+                updates live as you type:</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Generated File</th>
+                    <th>Name</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Enum</td>
+                    <td><code>MyResourcesType</code></td>
+                  </tr>
+                  <tr>
+                    <td>Database</td>
+                    <td><code>MyResourcesDatabase</code></td>
+                  </tr>
+                  <tr>
+                    <td>Editor</td>
+                    <td><code>MyResourcesDatabaseEditor</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Pick a Template</h4>
+              <p>From the <strong>Template</strong> dropdown, select <strong>Classic Incremental</strong>. This
+                pre-fills your property definitions with fields that make sense for a Cookie Clicker style game
+                &mdash; resource type categories, display settings, and common flags. You can customize everything
+                later, but the template gives you a solid starting point so you do not have to think about
+                property design on your first run.</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> to move to Step 2.</p>
+
+          <h3>Step 2 of 5: Definitions</h3>
+          <p>The Classic Incremental template has already filled in your property definitions &mdash; categories
+            for resource types, flags for visibility and premium status, numerics for display order, and text
+            fields for short names and descriptions. For this tutorial, you do not need to change anything here.
+            The defaults work perfectly for our three resources.</p>
+          <p>Click <strong>Next</strong> to move to Step 3.</p>
+
+          <h3>Step 3 of 5: Build Your Resources</h3>
+          <p>This is where you create the actual resource entries. The builder is a split-panel interface &mdash;
+            the list of entries on the left, the detail editor on the right.</p>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Create GOLD</h4>
+              <p>Click the <strong>+</strong> button in the left panel to add a new resource. In the right
+                panel, set the following:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>GOLD</code></li>
+                <li><strong>Display Name:</strong> <code>Gold</code></li>
+                <li><strong>Starting Amount:</strong> <code>0</code></li>
+                <li><strong>Max Cap:</strong> <code>0</code> (zero means no cap &mdash; Gold can grow forever)</li>
+                <li><strong>Cap Mode:</strong> <code>None</code></li>
+                <li><strong>Display Format:</strong> leave the default (K/M/B/T suffixes)</li>
+                <li><strong>Display Color:</strong> pick a warm yellow-gold</li>
+              </ul>
+              <p>Gold is your primary currency. Players earn it from generators and spend it on everything. It
+                has no cap because the whole point of an idle game is watching numbers go up without limits.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Create GEMS</h4>
+              <p>Click <strong>+</strong> again and create a second resource:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>GEMS</code></li>
+                <li><strong>Display Name:</strong> <code>Gems</code></li>
+                <li><strong>Starting Amount:</strong> <code>0</code></li>
+                <li><strong>Max Cap:</strong> <code>100</code></li>
+                <li><strong>Cap Mode:</strong> <code>Hard</code> (production stops completely at the cap)</li>
+                <li><strong>Display Color:</strong> pick a bright blue or purple</li>
+              </ul>
+              <p>Gems are your premium currency. The hard cap at 100 means players cannot hoard unlimited gems
+                &mdash; they need to spend them or earn upgrades that raise the cap. This is a common design
+                pattern in idle games that creates meaningful spending decisions.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Create PRESTIGE_POINTS</h4>
+              <p>Click <strong>+</strong> one more time:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>PRESTIGE_POINTS</code></li>
+                <li><strong>Display Name:</strong> <code>Prestige Points</code></li>
+                <li><strong>Starting Amount:</strong> <code>0</code></li>
+                <li><strong>Max Cap:</strong> <code>0</code> (no cap)</li>
+                <li><strong>Cap Mode:</strong> <code>None</code></li>
+                <li><strong>Display Color:</strong> pick a regal purple or white</li>
+              </ul>
+              <p>Prestige Points are earned when the player resets their progress. They persist across resets
+                and provide permanent bonuses. We will set up the prestige formula in Step 4.</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> to move to Step 4.</p>
+
+          <h3>Step 4 of 5: Settings</h3>
+          <p>This step lets you choose where the generated files will be saved. The defaults work fine &mdash;
+            the wizard previews every file it will create, so you can see exactly what is going where. For this
+            tutorial, keep the defaults and click <strong>Next</strong>.</p>
+
+          <h3>Step 5 of 5: Generate</h3>
+          <p>Review the summary. You should see 3 resources listed. Click <strong>Generate</strong>.</p>
+          <p>The toolkit generates your enum, database, and editor files (Phase 1), Unity recompiles, and then
+            the toolkit automatically creates your data asset and populates it with all three resources (Phase 2).
+            The log panel shows each step as it happens.</p>
+          <div class="callout tip">
+            <strong>Do Not Close the Window</strong>
+            <p>Keep the wizard window open during generation. The two-phase process uses a domain reload handler
+              that needs the wizard context to complete Phase 2. Once you see the success message in the log,
+              you are free to close the window.</p>
+          </div>
+          <p>Your resource database is now generated and ready to use. You can find the <code>.asset</code> file
+            in your project and inspect it &mdash; the custom editor shows all three resources in a searchable,
+            filterable split-panel view.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="step-2-generators">Step 2: Create Your Generators</h2>
+          <p>Generators are the buildings, workers, and producers that generate resources over time. A mine that
+            produces gold every second. A jeweler that turns gold into gems. A factory that manufactures goods.
+            This is the engine that makes your idle game run while the player is away.</p>
+
+          <h3>Open the Generator Forge</h3>
+          <p>Go to <strong>Window &rarr; Living Failure &rarr; Simple Idle Forge &rarr; Generator Forge</strong>.</p>
+
+          <h3>Step 1 of 5: Setup</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Name and Template</h4>
+              <p>Set the <strong>Database Name</strong> to <code>MyGenerators</code> and pick the
+                <strong>Classic Incremental</strong> template.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Link Your Resource Database</h4>
+              <p>This is the critical step that connects your generators to your resources. In the
+                <strong>Linked Resource Databases</strong> section, click the <strong>+</strong> button to add
+                a database slot, then drag your <code>MyResourcesDatabase.asset</code> file from the Project
+                window into the slot. The wizard validates the database and shows the resource count next to it.</p>
+              <p>Once linked, the Generator Forge knows about GOLD, GEMS, and PRESTIGE_POINTS. Every dropdown
+                that asks "which resource?" will show these three codes.</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> to Step 2 (Definitions), keep the template defaults, and click
+            <strong>Next</strong> again to reach Step 3 (Builder).</p>
+
+          <h3>Step 3 of 5: Build Your Generators</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Create MINE</h4>
+              <p>Click <strong>+</strong> to add a generator. Set up the following:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>MINE</code></li>
+                <li><strong>Display Name:</strong> <code>Gold Mine</code></li>
+              </ul>
+              <p>Now configure what it produces and what it costs:</p>
+              <p><strong>Production:</strong> In the Production section, click <strong>+</strong> to add a production
+                entry. Select <code>GOLD</code> from the resource dropdown, and set the base rate to <code>1</code>
+                per second. This means each Mine produces 1 Gold per second at level 1.</p>
+              <p><strong>Costs:</strong> In the Costs section, click <strong>+</strong> to add a cost entry.
+                Select <code>GOLD</code> from the resource dropdown and set the base cost to <code>10</code>.
+                For the scaling type, choose <strong>Exponential</strong> and set the scaling factor to
+                <code>1.15</code>.</p>
+              <p>This is the classic Cookie Clicker formula &mdash; each Mine costs 15% more than the last.
+                The first Mine costs 10 Gold, the second costs 11.5, the third costs 13.2, and so on. By
+                level 100, a single Mine costs about 11,740 Gold. The interactive preview slider in the wizard
+                shows you the exact cost at any level, so you can tune the factor until the curve feels right.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Create JEWELER</h4>
+              <p>Click <strong>+</strong> to add a second generator:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>JEWELER</code></li>
+                <li><strong>Display Name:</strong> <code>Jeweler</code></li>
+              </ul>
+              <p><strong>Production:</strong> Add a production entry for <code>GEMS</code> with a base rate
+                of <code>0.1</code> per second. Gems are premium, so they should accumulate slowly.</p>
+              <p><strong>Costs:</strong> Add a cost entry for <code>GOLD</code> with a base cost of
+                <code>100</code>, scaling type <strong>Exponential</strong>, and factor <code>1.20</code>.
+                The Jeweler is more expensive than the Mine and scales faster &mdash; a steeper curve reflects
+                the higher value of Gems.</p>
+              <p><strong>Prerequisite:</strong> Expand the Prerequisites section and click <strong>+</strong>
+                to add a condition. Set it to:</p>
+              <ul>
+                <li><strong>Condition Type:</strong> <code>Generator Level</code></li>
+                <li><strong>Target Code:</strong> <code>MINE</code> (select from the dropdown)</li>
+                <li><strong>Comparison:</strong> <code>&gt;=</code></li>
+                <li><strong>Value:</strong> <code>5</code></li>
+              </ul>
+              <p>This means the Jeweler is locked until the player reaches Mine level 5. The wizard shows a
+                human-readable summary: <em>"Requires: MINE level &gt;= 5"</em>. Prerequisites create a natural
+                progression path &mdash; the player focuses on Mines first, then unlocks the Jeweler as a
+                reward for reaching a milestone.</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> through Step 4 (Settings) keeping the defaults, then click
+            <strong>Generate</strong> on Step 5. Wait for the two-phase generation to complete.</p>
+          <div class="callout info">
+            <strong>Cost Scaling Presets</strong>
+            <p>You do not have to memorize scaling factors. The wizard has preset buttons for common configurations:
+              Gentle (1.07), Standard (1.15), Steep (1.25), and Aggressive (1.50) for exponential scaling, plus
+              presets for Linear, Polynomial, and Logarithmic curves. Click a preset and the factor fills in
+              automatically.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 id="step-3-upgrades">Step 3: Create Your Upgrades</h2>
+          <p>Upgrades are one-time or repeatable purchases that make the player's existing generators more
+            powerful. Double your Mine output. Automate your Jeweler. Grant a flat bonus to all production.
+            Upgrades are what turn a simple clicker into a game with real decisions &mdash; do you save up
+            for the big multiplier or buy more generators now?</p>
+
+          <h3>Open the Upgrade Forge</h3>
+          <p>Go to <strong>Window &rarr; Living Failure &rarr; Simple Idle Forge &rarr; Upgrade Forge</strong>.</p>
+
+          <h3>Step 1 of 5: Setup</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Name, Template, and Link</h4>
+              <p>Set the <strong>Database Name</strong> to <code>MyUpgrades</code> and pick the
+                <strong>Classic Incremental</strong> template. The Upgrade Forge needs two linked databases:</p>
+              <ul>
+                <li><strong>Linked Resource Databases:</strong> drag in your <code>MyResourcesDatabase.asset</code></li>
+                <li><strong>Linked Generator Databases:</strong> drag in your <code>MyGeneratorsDatabase.asset</code></li>
+              </ul>
+              <p>Now the wizard knows about your resources (for costs and rewards) and your generators (for
+                targeting effects like "double MINE production" or "automate JEWELER").</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> through Step 2 (Definitions) keeping the template defaults, then
+            <strong>Next</strong> to Step 3 (Builder).</p>
+
+          <h3>Step 3 of 5: Build Your Upgrades</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Create MINE_BOOST</h4>
+              <p>Click <strong>+</strong> to add an upgrade:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>MINE_BOOST</code></li>
+                <li><strong>Display Name:</strong> <code>Improved Pickaxes</code></li>
+                <li><strong>Description:</strong> <code>Double the output of all Gold Mines.</code></li>
+              </ul>
+              <p><strong>Cost:</strong> Add a cost entry for <code>GOLD</code> with a base cost of <code>500</code>.
+                Since this is a one-time upgrade, you can leave the scaling at <strong>None</strong> (constant cost).
+                If you wanted it to be repeatable with increasing costs, you would pick Exponential.</p>
+              <p><strong>Effect:</strong> This is what makes the upgrade do something. Set the effect fields:</p>
+              <ul>
+                <li><strong>Target Type:</strong> <code>Generator</code></li>
+                <li><strong>Target Code:</strong> <code>MINE</code></li>
+                <li><strong>Effect Type:</strong> <code>Multiply</code></li>
+                <li><strong>Effect Value:</strong> <code>2</code></li>
+              </ul>
+              <p>This means: multiply MINE production by 2. The wizard shows a preview: <em>"MINE production
+                &times;2.00"</em>. If you want to see how it stacks with other upgrades, use the interactive
+                slider in the stacking preview area.</p>
+              <div class="callout tip">
+                <strong>Quick Presets</strong>
+                <p>The upgrade builder has preset buttons for the most common effects: <strong>Double Production</strong>,
+                  <strong>+50%</strong>, <strong>+100 Flat</strong>, <strong>Automate</strong>,
+                  <strong>Unlock</strong>, and <strong>Grant Resource</strong>. Click one and the effect fields
+                  fill in automatically. You can then tweak the values.</p>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Create AUTO_MINE</h4>
+              <p>Click <strong>+</strong> to add a second upgrade:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>AUTO_MINE</code></li>
+                <li><strong>Display Name:</strong> <code>Auto-Miner</code></li>
+                <li><strong>Description:</strong> <code>Mines purchase themselves automatically when you can afford them.</code></li>
+              </ul>
+              <p><strong>Cost:</strong> Add a cost entry for <code>GOLD</code> with a base cost of <code>1000</code>,
+                no scaling.</p>
+              <p><strong>Effect:</strong></p>
+              <ul>
+                <li><strong>Target Type:</strong> <code>Generator</code></li>
+                <li><strong>Target Code:</strong> <code>MINE</code></li>
+                <li><strong>Effect Type:</strong> <code>Automate</code></li>
+                <li><strong>Effect Value:</strong> <code>1</code> (the value does not matter for Automate &mdash; any non-zero value enables it)</li>
+              </ul>
+              <p>Automate-type upgrades are special. When the player purchases this upgrade, the runtime auto-purchase
+                system automatically starts buying Mines whenever the player can afford them. No extra code needed.
+                The auto-purchaser picks up Automate upgrades and wires them in on its own.</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> through Step 4 (Settings) and <strong>Generate</strong> on Step 5.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="step-4-prestige">Step 4: Create Your Prestige Layer</h2>
+          <p>Prestige is what gives an idle game its long-term hook. The player reaches a point where progress
+            slows to a crawl, and the game offers a deal: reset everything you have built, but earn permanent
+            bonuses that make the next run faster. The further you pushed before resetting, the bigger the
+            bonus. This creates a "one more run" loop that keeps players engaged for weeks and months.</p>
+
+          <h3>Open the Prestige Forge</h3>
+          <p>Go to <strong>Window &rarr; Living Failure &rarr; Simple Idle Forge &rarr; Prestige Forge</strong>.</p>
+
+          <h3>Step 1 of 5: Setup</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Name, Template, and Link All Three</h4>
+              <p>Set the <strong>Database Name</strong> to <code>MyPrestige</code> and pick the
+                <strong>Classic Incremental</strong> template. The Prestige Forge needs three linked databases
+                because it resets across all of them:</p>
+              <ul>
+                <li><strong>Linked Resource Databases:</strong> <code>MyResourcesDatabase.asset</code></li>
+                <li><strong>Linked Generator Databases:</strong> <code>MyGeneratorsDatabase.asset</code></li>
+                <li><strong>Linked Upgrade Databases:</strong> <code>MyUpgradesDatabase.asset</code></li>
+              </ul>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> through Step 2 (Definitions) and into Step 3 (Builder).</p>
+
+          <h3>Step 3 of 5: Build Your Prestige Layer</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Create REBIRTH</h4>
+              <p>Click <strong>+</strong> to add a prestige layer:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>REBIRTH</code></li>
+                <li><strong>Display Name:</strong> <code>Rebirth</code></li>
+                <li><strong>Description:</strong> <code>Reset your progress and earn Prestige Points based on your total Gold.</code></li>
+              </ul>
+
+              <p><strong>Prestige Currency:</strong></p>
+              <ul>
+                <li><strong>Source Resource:</strong> <code>GOLD</code> (the formula reads from your current Gold)</li>
+                <li><strong>Prestige Currency:</strong> <code>PRESTIGE_POINTS</code> (what the player earns on reset)</li>
+              </ul>
+
+              <p><strong>Formula:</strong></p>
+              <ul>
+                <li><strong>Formula Type:</strong> <code>Sqrt</code></li>
+                <li><strong>Base Divisor:</strong> <code>1000000</code> (one million)</li>
+              </ul>
+              <p>The Sqrt formula calculates prestige points as the square root of (source amount / base divisor).
+                With a base of 1,000,000, the player needs 1M Gold to earn their first Prestige Point, 4M Gold
+                to earn 2, 9M Gold to earn 3, and so on. The wizard shows a preview slider &mdash; drag it to
+                see how many points different Gold amounts yield. This is the most common prestige formula and
+                the one that Cookie Clicker, Adventure Capitalist, and most popular idle games use.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Configure Reset Rules</h4>
+              <p>In the <strong>Reset Rules</strong> section, add two rules that define what gets wiped on prestige:</p>
+              <ul>
+                <li><strong>Rule 1:</strong> Reset Target = <code>Generator</code>, Target Code = <code>ALL</code>
+                  &mdash; this resets every generator back to level 0</li>
+                <li><strong>Rule 2:</strong> Reset Target = <code>Upgrade</code>, Target Code = <code>ALL</code>
+                  &mdash; this removes all purchased upgrades</li>
+              </ul>
+              <p>The wizard has quick presets for common configurations. Click <strong>Reset Everything</strong>
+                to auto-fill both rules, or <strong>Keep Upgrades</strong> if you want a softer reset that
+                only wipes generators. For this tutorial, reset everything &mdash; that is the classic prestige
+                experience.</p>
+              <div class="callout info">
+                <strong>Why Not Reset Resources Too?</strong>
+                <p>Resources reset automatically because generators are reset to level 0 (no production) and
+                  the player starts earning from scratch. You could add a resource reset rule for GOLD to
+                  explicitly zero it out, but it is not strictly necessary since the player cannot earn Gold
+                  without generators. The PRESTIGE_POINTS resource is never reset &mdash; it persists
+                  across all rebirths by design.</p>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Add a Permanent Bonus</h4>
+              <p>In the <strong>Permanent Bonuses</strong> section, click <strong>+</strong> and configure:</p>
+              <ul>
+                <li><strong>Bonus Type:</strong> <code>Add Percent</code></li>
+                <li><strong>Bonus Value:</strong> <code>0.01</code></li>
+                <li><strong>Target:</strong> <code>ALL</code> (applies to all generators)</li>
+              </ul>
+              <p>This grants +1% global production per Prestige Point. After a rebirth that earns 5 Prestige
+                Points, all generators produce 5% more on the next run. After accumulating 100 points across
+                multiple rebirths, all generators produce 100% more &mdash; effectively doubling output. The
+                wizard shows a stacking preview so you can see the total bonus at different point amounts.</p>
+              <p>This is the hook that makes prestige feel rewarding. Each rebirth makes the next run faster,
+                which lets the player push further, which earns more prestige points, which makes the next run
+                even faster. It is the positive feedback loop that turns a 10-minute game into a 10-week game.</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> through Step 4 (Settings) and <strong>Generate</strong> on Step 5.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="step-5-achievements">Step 5: Create Your Achievements</h2>
+          <p>Achievements are the milestones that give players direction. They answer the question "what should
+            I do next?" &mdash; earn 1,000 Gold, reach Mine level 50, prestige for the first time. Each one
+            has a condition to check and a reward to grant when completed. They keep players motivated through
+            the slow parts of the game and celebrate their progress through the fast parts.</p>
+
+          <h3>Open the Achievement Forge</h3>
+          <p>Go to <strong>Window &rarr; Living Failure &rarr; Simple Idle Forge &rarr; Achievement Forge</strong>.</p>
+
+          <h3>Step 1 of 5: Setup</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Name, Template, and Link All Four</h4>
+              <p>Set the <strong>Database Name</strong> to <code>MyAchievements</code> and pick the
+                <strong>Classic Incremental</strong> template. The Achievement Forge links to all four
+                existing databases because it can check conditions and grant rewards across all of them:</p>
+              <ul>
+                <li><strong>Linked Resource Databases:</strong> <code>MyResourcesDatabase.asset</code></li>
+                <li><strong>Linked Generator Databases:</strong> <code>MyGeneratorsDatabase.asset</code></li>
+                <li><strong>Linked Upgrade Databases:</strong> <code>MyUpgradesDatabase.asset</code></li>
+                <li><strong>Linked Prestige Databases:</strong> <code>MyPrestigeDatabase.asset</code></li>
+              </ul>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> through Step 2 (Definitions) and into Step 3 (Builder).</p>
+
+          <h3>Step 3 of 5: Build Your Achievements</h3>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Create EARN_1K_GOLD</h4>
+              <p>Click <strong>+</strong> to add an achievement:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>EARN_1K_GOLD</code></li>
+                <li><strong>Display Name:</strong> <code>Gold Rush</code></li>
+                <li><strong>Description:</strong> <code>Accumulate 1,000 Gold.</code></li>
+              </ul>
+              <p><strong>Condition:</strong></p>
+              <ul>
+                <li><strong>Condition Type:</strong> <code>Resource Amount</code></li>
+                <li><strong>Target Code:</strong> <code>GOLD</code></li>
+                <li><strong>Comparison:</strong> <code>&gt;=</code></li>
+                <li><strong>Value:</strong> <code>1000</code></li>
+              </ul>
+              <p><strong>Reward:</strong> Click <strong>+</strong> in the Rewards section:</p>
+              <ul>
+                <li><strong>Reward Type:</strong> <code>Resource Grant</code></li>
+                <li><strong>Resource Code:</strong> <code>GEMS</code></li>
+                <li><strong>Amount:</strong> <code>100</code></li>
+              </ul>
+              <p>When the player's Gold reaches 1,000, this achievement completes and instantly grants 100 Gems.
+                Since the Gems cap is 100, this one achievement fills the Gems bar completely &mdash; a satisfying
+                early-game reward that teaches the player that achievements are worth paying attention to.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Create FIRST_PRESTIGE</h4>
+              <p>Click <strong>+</strong> for a second achievement:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>FIRST_PRESTIGE</code></li>
+                <li><strong>Display Name:</strong> <code>Born Again</code></li>
+                <li><strong>Description:</strong> <code>Perform your first Rebirth.</code></li>
+              </ul>
+              <p><strong>Condition:</strong></p>
+              <ul>
+                <li><strong>Condition Type:</strong> <code>Prestige Count</code></li>
+                <li><strong>Target Code:</strong> <code>REBIRTH</code></li>
+                <li><strong>Comparison:</strong> <code>&gt;=</code></li>
+                <li><strong>Value:</strong> <code>1</code></li>
+              </ul>
+              <p><strong>Reward:</strong></p>
+              <ul>
+                <li><strong>Reward Type:</strong> <code>Multiply</code></li>
+                <li><strong>Target Code:</strong> <code>ALL</code></li>
+                <li><strong>Amount:</strong> <code>1.5</code></li>
+              </ul>
+              <p>The first time the player prestiges, they earn a permanent x1.5 global multiplier on top of
+                whatever prestige bonuses they received. This is a one-time achievement reward that makes the
+                second run feel noticeably faster than the first &mdash; positive reinforcement for taking the
+                prestige leap.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Create MINE_MASTER</h4>
+              <p>Click <strong>+</strong> for a third achievement:</p>
+              <ul>
+                <li><strong>Code:</strong> <code>MINE_MASTER</code></li>
+                <li><strong>Display Name:</strong> <code>Mine Master</code></li>
+                <li><strong>Description:</strong> <code>Reach Gold Mine level 50.</code></li>
+              </ul>
+              <p><strong>Condition:</strong></p>
+              <ul>
+                <li><strong>Condition Type:</strong> <code>Generator Level</code></li>
+                <li><strong>Target Code:</strong> <code>MINE</code></li>
+                <li><strong>Comparison:</strong> <code>&gt;=</code></li>
+                <li><strong>Value:</strong> <code>50</code></li>
+              </ul>
+              <p><strong>Reward:</strong></p>
+              <ul>
+                <li><strong>Reward Type:</strong> <code>Resource Grant</code></li>
+                <li><strong>Resource Code:</strong> <code>GOLD</code></li>
+                <li><strong>Amount:</strong> <code>500</code></li>
+              </ul>
+              <p>A long-term goal that rewards dedicated Mine investment with a Gold boost. By the time the
+                player reaches Mine level 50, 500 Gold is a modest reward &mdash; but the achievement notification
+                itself is the real reward. Players love seeing progress markers pop up.</p>
+            </div>
+          </div>
+          <p>Click <strong>Next</strong> through Step 4 (Settings) and <strong>Generate</strong> on Step 5.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="what-you-built">What You Just Built</h2>
+          <p>Take a step back and look at what you have created in roughly ten minutes, without writing a single
+            line of code:</p>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h4>3 Resources</h4>
+              <p><strong>GOLD</strong> &mdash; primary currency, uncapped, earned from mines<br>
+                <strong>GEMS</strong> &mdash; premium currency, hard cap at 100<br>
+                <strong>PRESTIGE_POINTS</strong> &mdash; meta currency, persists across rebirths</p>
+            </div>
+            <div class="feature-card">
+              <h4>2 Generators</h4>
+              <p><strong>MINE</strong> &mdash; produces 1 Gold/sec, costs Gold with 1.15x exponential scaling<br>
+                <strong>JEWELER</strong> &mdash; produces 0.1 Gems/sec, costs Gold with 1.20x scaling, unlocks at Mine level 5</p>
+            </div>
+            <div class="feature-card">
+              <h4>2 Upgrades</h4>
+              <p><strong>MINE_BOOST</strong> &mdash; doubles Mine production for 500 Gold<br>
+                <strong>AUTO_MINE</strong> &mdash; enables automatic Mine purchasing for 1,000 Gold</p>
+            </div>
+            <div class="feature-card">
+              <h4>1 Prestige Layer</h4>
+              <p><strong>REBIRTH</strong> &mdash; resets generators and upgrades, awards Prestige Points based on
+                sqrt(Gold / 1M), +1% permanent production bonus per point</p>
+            </div>
+            <div class="feature-card">
+              <h4>3 Achievements</h4>
+              <p><strong>EARN_1K_GOLD</strong> &mdash; reach 1K Gold, earn 100 Gems<br>
+                <strong>FIRST_PRESTIGE</strong> &mdash; prestige once, earn x1.5 global multiplier<br>
+                <strong>MINE_MASTER</strong> &mdash; reach Mine level 50, earn 500 Gold</p>
+            </div>
+            <div class="feature-card">
+              <h4>5 Generated Databases</h4>
+              <p>Each database has a type-safe enum, a data class with full query API, a custom editor with
+                search and filtering, and an asset file containing all your game data. All linked. All ready
+                to drop into a game.</p>
+            </div>
+          </div>
+
+          <p>This is a complete idle game loop. A player starts with nothing, clicks to earn Gold, buys Mines
+            to automate Gold production, unlocks the Jeweler at Mine level 5, purchases upgrades to boost
+            output, earns achievements along the way, hits a wall around the 1M Gold mark, prestiges to earn
+            permanent bonuses, and starts the cycle again with a stronger foundation. Every run goes faster.
+            Every prestige makes the next run more rewarding.</p>
+
+          <p>And you built the entire data layer for it without touching a code editor.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="whats-next">What's Next</h2>
+          <p>You have the foundation. Here is where to go from here to turn this proof-of-concept into a
+            real game:</p>
+
+          <div class="forge-grid">
+            <div class="forge-card">
+              <span class="badge">Deep Dive</span>
+              <h4>Resource Forge Guide</h4>
+              <p>Learn about the five cap modes (None, Hard, Flat, Curve, Step), display format options,
+                number formatting with K/M/B/T suffixes, and how the resource pool tracks everything at
+                runtime. Your three-resource setup is just the start.</p>
+              <p><a href="resource-forge.html">Resource Forge Documentation &rarr;</a></p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Deep Dive</span>
+              <h4>Generator Forge Guide</h4>
+              <p>Learn about multi-resource production, timer-based generators (Adventure Capitalist style
+                progress bars), milestone bonuses at specific levels, two-level properties, and all five cost
+                scaling formulas with interactive previews.</p>
+              <p><a href="generator-forge.html">Generator Forge Documentation &rarr;</a></p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Deep Dive</span>
+              <h4>Upgrade Forge Guide</h4>
+              <p>Learn about all six effect types (Multiply, Add Flat, Add Percent, Unlock, Automate,
+                Resource Grant), repeatable upgrades with scaling costs, prerequisites with context-aware
+                dropdowns, and the bonus stacking pipeline.</p>
+              <p><a href="upgrade-forge.html">Upgrade Forge Documentation &rarr;</a></p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Deep Dive</span>
+              <h4>Prestige Forge Guide</h4>
+              <p>Learn about the four prestige formulas (Sqrt, Linear, Log, Polynomial), stacked prestige
+                layers (the RPG demo has four), selective reset rules that keep specific upgrades across
+                resets, and the inverse formula that tells the player "you need 4.2M more Gold to earn
+                another Prestige Point."</p>
+              <p><a href="prestige-forge.html">Prestige Forge Documentation &rarr;</a></p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Deep Dive</span>
+              <h4>Achievement Forge Guide</h4>
+              <p>Learn about all condition types (resource amounts, generator levels, upgrade purchases,
+                prestige counts, total production, milestone completion), hidden achievements, repeatable
+                daily challenges, and multi-reward milestones.</p>
+              <p><a href="achievement-forge.html">Achievement Forge Documentation &rarr;</a></p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Workflow</span>
+              <h4>JSON Content Pipeline</h4>
+              <p>Export your database schema as JSON, generate dozens or hundreds of entries using any external
+                tool, and import them back in seconds. This is how the four demo games were created &mdash;
+                each with 10-35 entries per forge, all generated through the JSON pipeline.</p>
+              <p><a href="schema-export.html">JSON Workflow Documentation &rarr;</a></p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Reference</span>
+              <h4>Runtime API</h4>
+              <p>Every generated database comes with a clean API for querying data, tracking state, calculating
+                costs, resolving bonuses, computing offline progress, and managing the complete game loop
+                from code. When you are ready to wire your databases into a UI, this is the reference.</p>
+              <p><a href="api-reference.html">API Reference &rarr;</a></p>
+            </div>
+            <div class="forge-card">
+              <span class="badge">Examples</span>
+              <h4>Play the Demos</h4>
+              <p>Four complete idle games built with Simple Idle Forge. Study their generated databases, their
+                JSON source files, and their runtime managers to see how everything fits together in a real game.
+                Start with Simple Kingdom (the simplest) and work up to RPG Idle (the most complex).</p>
+              <p><a href="demos.html">Demo Games &rarr;</a></p>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <div class="footer">
+      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
+      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
+    </div>
+
+  </div>
+
+</body>
+</html>

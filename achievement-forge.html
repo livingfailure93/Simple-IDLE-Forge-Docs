@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievement Forge - Simple Idle Forge</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <div class="format-selector" id="top">
+      <span class="format-label">View Format:</span>
+      <a href="index.html" class="format-link active">Multi-Page</a>
+      <a href="single-page.html" class="format-link">Single Page</a>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick Start</a></li>
+        <li><a href="resource-forge.html">Resources</a></li>
+        <li><a href="generator-forge.html">Generators</a></li>
+        <li><a href="upgrade-forge.html">Upgrades</a></li>
+        <li><a href="prestige-forge.html">Prestige</a></li>
+        <li><a href="achievement-forge.html" class="active">Achievements</a></li>
+        <li><a href="schema-export.html">JSON Workflow</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="demos.html">Demos</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Achievement Forge</h1>
+      <p class="tagline">Define Goals, Reward Progress, and Keep Players Coming Back.</p>
+    </div>
+
+    <div class="page-layout">
+      <aside class="toc">
+        <h3>On This Page</h3>
+        <ul>
+          <li><a href="#what-are-achievements">What Are Achievements?</a></li>
+          <li><a href="#opening-the-forge">Opening the Achievement Forge</a></li>
+          <li><a href="#linking-databases">Linking Databases</a></li>
+          <li><a href="#the-five-steps">The 5 Steps</a></li>
+          <li><a href="#builder-in-detail">The Builder in Detail</a></li>
+          <li><a href="#hidden-and-repeatable">Hidden and Repeatable Achievements</a></li>
+          <li><a href="#design-tips">Tips for Achievement Design</a></li>
+        </ul>
+      </aside>
+      <main class="content">
+
+        <div class="section">
+          <h2 id="what-are-achievements">What Are Achievements?</h2>
+          <p>Achievements are the global milestones that guide your players through your idle game and reward them
+            for hitting goals. They are the targets that sit in the corner of the screen, quietly whispering
+            "you're almost there" &mdash; and when they pop, they deliver a satisfying burst of progress that
+            makes the player want to keep going.</p>
+          <p>"Earn 1,000,000 Gold." "Buy 100 Miners." "Prestige 5 Times." "Reach a production rate of 10M per
+            second." Every successful idle game is packed with these. They serve three critical purposes in your
+            game's design:</p>
+          <ul>
+            <li><strong>They guide players toward goals.</strong> A new player who opens your game and sees "Earn
+              1,000 Gold" immediately knows what to do next. A mid-game player who sees "Buy 25 of every generator"
+              has a clear target to work toward. Achievements are implicit tutorials &mdash; they teach players
+              how to engage with your systems without a single line of tutorial text.</li>
+            <li><strong>They reward exploration.</strong> Players who stumble into a hidden achievement get a
+              dopamine hit that makes them wonder what else is hiding in your game. "Wait, there's a secret for
+              reaching level 100 on my first generator without buying upgrades? What other secrets are there?"
+              That curiosity drives engagement deeper than any explicit reward system.</li>
+            <li><strong>They provide long-term structure.</strong> When the immediate loop of "buy generator,
+              earn resources, buy more generators" starts to feel routine, achievements provide a meta-layer of
+              goals that keep the player invested. Tier progressions like "Earn 1K &rarr; 100K &rarr; 10M &rarr;
+              1B Gold" give players a sense of how far they have come and how far they can still go.</li>
+          </ul>
+          <p>In Simple Idle Forge, achievements come in three flavors:</p>
+          <ul>
+            <li><strong>Visible achievements</strong> &mdash; the player can see the target and track their
+              progress toward it. These are your standard milestones. "Earn 1M Gold" shows up in the achievement
+              list, and the player can watch their gold count climb toward the goal.</li>
+            <li><strong>Hidden achievements</strong> &mdash; secret milestones that are not revealed until the
+              player earns them. The achievement list might show "???" or nothing at all, and when the player
+              accidentally meets the condition, the achievement pops with a surprise. These are your easter eggs,
+              your skill challenges, your discovery moments.</li>
+            <li><strong>Repeatable achievements</strong> &mdash; milestones that reset after completion and can
+              be earned again. These are perfect for daily challenges, weekly goals, or prestige-based milestones
+              that count up every time the player restarts. "Prestige 1 time" can be earned again and again,
+              with the reward stacking each time.</li>
+          </ul>
+          <p>The Achievement Forge gives you a complete wizard for defining all three types. You set the condition
+            (what triggers the achievement), the rewards (what the player gets), and the flags (hidden, repeatable,
+            or both). The toolkit handles the rest &mdash; checking conditions, granting rewards, tracking completion
+            state, and providing events for your UI to react to.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="opening-the-forge">Opening the Achievement Forge</h2>
+          <p>In the Unity Editor, go to <strong>Window &rarr; Living Failure &rarr; Simple Idle Forge &rarr;
+            Achievement Forge</strong>. The wizard window opens with Step 1 (Setup) displayed, ready for you
+            to name your achievement database and pick a genre template.</p>
+          <p>The Achievement Forge is the fifth and final forge in the chain. It sits at the top of the dependency
+            hierarchy &mdash; achievements can check conditions against resources, generators, upgrades, and prestige
+            layers, which means it links to all four other database types. This makes it the most connected forge
+            in the toolkit, and the one you typically build last after your game's economy, progression, and prestige
+            systems are already in place.</p>
+          <div class="callout tip">
+            <strong>Build Order</strong>
+            <p>The recommended order is: Resources first (the foundation), then Generators (production), then
+              Upgrades (boosters), then Prestige (reset cycles), and finally Achievements (goals). Each forge
+              builds on the ones before it. By the time you open the Achievement Forge, your entire game economy
+              exists and the forge can pull codes and names from every other database.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 id="linking-databases">Linking Databases</h2>
+          <p>The Achievement Forge links to <strong>all four</strong> other database types in your project:</p>
+          <ul>
+            <li><strong>Resource Databases</strong> &mdash; so achievement conditions can check resource amounts
+              ("Reach 1M Gold") and rewards can grant resources ("Give 10,000 Gems")</li>
+            <li><strong>Generator Databases</strong> &mdash; so conditions can check generator levels ("Get your
+              Blacksmith to level 50") and total generator counts ("Own 500 generators across all types")</li>
+            <li><strong>Upgrade Databases</strong> &mdash; so conditions can check whether specific upgrades have
+              been purchased ("Buy the Auto-Miner upgrade")</li>
+            <li><strong>Prestige Databases</strong> &mdash; so conditions can check prestige counts ("Prestige
+              3 times") and rewards can reference prestige currencies</li>
+          </ul>
+          <p>You link databases in Step 1 (Setup) of the wizard. Each database type has its own section with a
+            list where you drag-and-drop or add your generated databases. The forge validates each one to make
+            sure it implements the correct interface, detects duplicates, and shows you a count of how many
+            codes it found in each database.</p>
+          <p>Once your databases are linked, every dropdown in the Builder step that asks for a resource code,
+            generator code, upgrade code, or prestige code will be populated with the actual entries from your
+            databases. No typing codes from memory, no copy-paste errors, no typos that break at runtime.</p>
+          <div class="callout info">
+            <strong>Cross-Forge Databases</strong>
+            <p>If you own companion packages like Simple Quest Forge, Simple Enemy Forge, Simple Item Forge,
+              Simple Skill Forge, or Simple Attribute Forge, you can also link their databases. The Achievement
+              Forge detects installed companions automatically and shows additional database sections for each
+              one. This lets you create achievements like "Complete the Dragon Slayer quest" or "Defeat 100
+              Skeleton enemies" by pulling codes from those companion forges. If you do not own any companions,
+              these sections simply do not appear.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 id="the-five-steps">The 5 Steps</h2>
+          <p>Like every forge in Simple Idle Forge, the Achievement Forge walks you through five steps from
+            naming your database to generating your final game data. The tab bar at the top of the wizard
+            shows all five steps, and you can click any step to jump directly to it.</p>
+
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Setup</h4>
+              <p>Name your achievement database, choose a class prefix, and pick one of six genre templates
+                (Classic Incremental, RPG Idle, Factory Tycoon, Prestige-Heavy, Survival Idle, or Gacha Collection).
+                Each template pre-fills the definition step with property fields that make sense for that genre.
+                You can always customize or start from scratch.</p>
+              <p>This is also where you link your resource, generator, upgrade, and prestige databases. The
+                wizard shows a preview of the generated file names (enum, database, editor) so you know exactly
+                what will be created. If you have companion forge packages installed, their database link sections
+                appear here too.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Definitions</h4>
+              <p>Define the custom properties that every achievement in this database will carry. These are
+                your own metadata fields &mdash; not the built-in condition and reward fields, but additional
+                data you want on each achievement for your own game logic or UI.</p>
+              <p>You get four property types: <strong>Categories</strong> (dropdown selections like "Achievement
+                Tier" with entries like Bronze/Silver/Gold/Platinum), <strong>Flags</strong> (true/false toggles
+                like "Show In UI" or "Track Progress"), <strong>Numerics</strong> (number fields like "Display
+                Order" or "Point Value"), and <strong>Texts</strong> (text fields like "Flavor Text" or
+                "Completion Message"). The genre template pre-fills common ones, but you can add, remove, or
+                rename any of them.</p>
+              <p>This step also provides JSON schema export and import. Export your property definitions as a
+                structured JSON file for backup or to use as a template for generating content externally.
+                Import a JSON file to replace or merge definitions.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Builder</h4>
+              <p>This is where you spend most of your time. The Builder is a split-panel interface with a
+                scrollable list of all your achievements on the left (280 pixels wide) and a detail editor
+                for the selected achievement on the right. The left panel has search, category filtering,
+                sorting, pagination, and bulk operations (select all, delete selected, duplicate selected).
+                Each entry in the list shows a checkbox, an icon, and the achievement name with a category
+                indicator in brackets. Hidden achievements show a [Hidden] prefix so you can spot them at
+                a glance.</p>
+              <p>The right panel is where you configure everything about the selected achievement &mdash;
+                its identity, condition, flags, rewards, and custom properties. This is covered in full
+                detail in the next section.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Settings</h4>
+              <p>Choose where your generated files will be saved. The wizard shows the output paths for your
+                scripts folder and assets folder, with browse buttons to change them and a toggle for custom
+                paths. A file preview shows every file that will be created, and a summary box lists the
+                total number of achievements, how many are hidden, how many are repeatable, and the total
+                number of rewards across all entries.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h4>Generate</h4>
+              <p>Review everything one final time, then click the Generate button. The forge validates all
+                your entries, checks that condition codes match your linked databases, and generates your
+                game data in two phases. Phase 1 creates the C# files (a type-safe enum for every achievement,
+                a database with all your data and query methods, and a custom editor with search and filtering).
+                Phase 2 runs after Unity compiles the new code and creates the asset file populated with all
+                your achievement data.</p>
+              <p>A scrollable log shows everything that happened during generation, and post-generation actions
+                let you ping the generated asset in the Project window or open the database in the Inspector.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 id="builder-in-detail">The Builder in Detail</h2>
+          <p>The Builder (Step 3) is the heart of the Achievement Forge. This is where every achievement in your
+            game takes shape. The right-side detail panel is organized into collapsible sections, each handling
+            a different aspect of the achievement.</p>
+
+          <h3>Identity</h3>
+          <p>Every achievement starts with four identity fields:</p>
+          <ul>
+            <li><strong>Code</strong> &mdash; a unique string identifier used in code and data references. This
+              is what the runtime uses to look up the achievement. Keep it short, descriptive, and consistent.
+              Examples: <code>GOLD_1M</code>, <code>GEN_MINER_50</code>, <code>PRESTIGE_FIRST</code>,
+              <code>SECRET_NO_UPGRADES</code>.</li>
+            <li><strong>Name</strong> &mdash; the display name shown to the player. "Gold Rush", "Mining Mogul",
+              "Born Again", "The Purist".</li>
+            <li><strong>Description</strong> &mdash; a longer text explaining what the player needs to do.
+              "Accumulate 1,000,000 Gold", "Reach level 50 on your Gold Mine", "Complete your first Prestige",
+              "Reach level 100 on any generator without purchasing any upgrades".</li>
+            <li><strong>Icon</strong> &mdash; an optional sprite reference for the achievement's visual
+              representation in your UI.</li>
+          </ul>
+
+          <h3>Condition</h3>
+          <p>The condition defines what triggers this achievement. It is the rule the game checks to decide
+            whether the player has earned it. Every condition has four fields that work together:</p>
+
+          <h4>Condition Type</h4>
+          <p>This determines <em>what kind of thing</em> the game checks. There are seven condition types,
+            each designed for a different pillar of your idle game:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Condition Type</th>
+                <th>What It Checks</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ResourceAmount</strong></td>
+                <td>The current amount of a specific resource in the player's pool</td>
+                <td>"Reach 1,000,000 Gold"</td>
+              </tr>
+              <tr>
+                <td><strong>GeneratorLevel</strong></td>
+                <td>The current level of a specific generator</td>
+                <td>"Get your Gold Mine to level 50"</td>
+              </tr>
+              <tr>
+                <td><strong>TotalGenerators</strong></td>
+                <td>The total number of generators owned across all types combined</td>
+                <td>"Own 500 generators total"</td>
+              </tr>
+              <tr>
+                <td><strong>UpgradePurchased</strong></td>
+                <td>Whether a specific upgrade has been purchased (and how many times, for repeatables)</td>
+                <td>"Buy the Auto-Miner upgrade"</td>
+              </tr>
+              <tr>
+                <td><strong>PrestigeCount</strong></td>
+                <td>How many times the player has completed a specific prestige layer</td>
+                <td>"Prestige 5 times"</td>
+              </tr>
+              <tr>
+                <td><strong>TotalProduction</strong></td>
+                <td>The player's current total production rate (resources per second across all generators)</td>
+                <td>"Reach a production rate of 10M Gold per second"</td>
+              </tr>
+              <tr>
+                <td><strong>MilestoneCompleted</strong></td>
+                <td>Whether another achievement has been completed</td>
+                <td>"Complete all Bronze tier achievements"</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4>Condition Code</h4>
+          <p>This specifies <em>which</em> resource, generator, upgrade, prestige layer, or achievement the
+            condition checks. The dropdown is context-dependent &mdash; it only shows codes that make sense
+            for the selected condition type:</p>
+          <ul>
+            <li>If the condition type is <strong>ResourceAmount</strong>, the dropdown lists all resource codes
+              from your linked resource databases (GOLD, GEMS, WOOD, etc.)</li>
+            <li>If the condition type is <strong>GeneratorLevel</strong>, the dropdown lists all generator codes
+              from your linked generator databases (PEASANT_HUT, LUMBER_MILL, etc.)</li>
+            <li>If the condition type is <strong>UpgradePurchased</strong>, the dropdown lists all upgrade codes
+              from your linked upgrade databases (DOUBLE_GOLD, AUTO_MINERS, etc.)</li>
+            <li>If the condition type is <strong>PrestigeCount</strong>, the dropdown lists all prestige layer
+              codes from your linked prestige databases (REBIRTH, ASCENSION, etc.)</li>
+            <li>If the condition type is <strong>TotalGenerators</strong>, no code is needed &mdash; the
+              condition checks the combined total across all generators</li>
+            <li>If the condition type is <strong>TotalProduction</strong>, the dropdown lists resource codes
+              so you can specify which resource's production rate to check</li>
+            <li>If the condition type is <strong>MilestoneCompleted</strong>, the dropdown lists other
+              achievement codes from the current wizard (so you can chain achievements)</li>
+          </ul>
+          <p>If you have companion forge packages installed (Simple Quest Forge, Simple Enemy Forge, etc.),
+            their codes also appear in the appropriate dropdowns, prefixed with their source forge
+            ([SQF], [SEF], [SSF], [SIF]) so you can tell at a glance where each code comes from.</p>
+
+          <h4>Comparison</h4>
+          <p>This determines <em>how</em> the player's current value is compared to the threshold. Six
+            comparison operators are available:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Comparison</th>
+                <th>Meaning</th>
+                <th>Typical Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Greater or Equal</strong></td>
+                <td>Value &ge; threshold</td>
+                <td>The most common. "Reach 1M Gold" means gold &ge; 1,000,000</td>
+              </tr>
+              <tr>
+                <td><strong>Greater Than</strong></td>
+                <td>Value &gt; threshold</td>
+                <td>"Exceed 100 generators" means total &gt; 100</td>
+              </tr>
+              <tr>
+                <td><strong>Equals</strong></td>
+                <td>Value = threshold</td>
+                <td>"Have exactly 0 Gold" for a challenge achievement</td>
+              </tr>
+              <tr>
+                <td><strong>Not Equals</strong></td>
+                <td>Value &ne; threshold</td>
+                <td>"Own at least 1 generator" (level &ne; 0)</td>
+              </tr>
+              <tr>
+                <td><strong>Less Than</strong></td>
+                <td>Value &lt; threshold</td>
+                <td>"Keep Gold below 100" for a minimalist challenge</td>
+              </tr>
+              <tr>
+                <td><strong>Less or Equal</strong></td>
+                <td>Value &le; threshold</td>
+                <td>"Use 5 or fewer upgrades" for a restriction challenge</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Most achievements use "Greater or Equal" &mdash; the player needs to reach or exceed a target.
+            But the other operators let you design creative challenges. "Beat the game with 0 upgrades purchased"
+            is an Equals check. "Never let your Gold exceed 1,000" is a Less or Equal check that rewards
+            constraint-based play.</p>
+
+          <h4>Condition Value</h4>
+          <p>The numeric threshold that the comparison checks against. This is a <code>double</code> value,
+            so it supports the massive numbers that idle games produce. Set it to 1000000 for "reach 1M",
+            50 for "reach level 50", 5 for "prestige 5 times", or 1 for "purchase this upgrade at least once".</p>
+          <p>Because Simple Idle Forge uses double-precision numbers throughout, your condition values can go
+            as high as your game's economy demands. "Reach 1.5 Quadrillion Gold" is just as valid as "Reach
+            100 Gold" &mdash; the comparison works identically at any scale.</p>
+
+          <h3>Achievement Flags</h3>
+          <p>Two toggles control the achievement's visibility and repeatability:</p>
+
+          <h4>Is Hidden</h4>
+          <p>When this flag is enabled, the achievement is a <strong>secret</strong>. It does not appear in
+            the player's achievement list until they earn it. Your UI can show a placeholder ("???") or hide
+            the entry entirely &mdash; that is your design choice. The point is that the player does not know
+            the condition until they stumble into it.</p>
+          <p>Hidden achievements are perfect for:</p>
+          <ul>
+            <li>Easter eggs &mdash; "Click the logo 50 times"</li>
+            <li>Skill-based challenges &mdash; "Reach level 100 on your first generator without buying any upgrades"</li>
+            <li>Discovery moments &mdash; "Find the secret resource hidden behind the prestige menu"</li>
+            <li>Narrative surprises &mdash; "Witness the Dragon Lair's special event"</li>
+          </ul>
+          <p>The Builder's list view on the left panel shows a <strong>[Hidden]</strong> prefix on any
+            achievement with this flag enabled, so you can always tell which ones are secrets while you
+            are building your database.</p>
+
+          <h4>Is Repeatable</h4>
+          <p>When this flag is enabled, the achievement <strong>resets after completion</strong> and can be
+            earned again. The runtime tracks how many times it has been completed, and the reward is granted
+            each time. This is fundamentally different from a one-time achievement &mdash; it creates an
+            ongoing goal that the player can pursue repeatedly.</p>
+          <p>Repeatable achievements are perfect for:</p>
+          <ul>
+            <li>Daily login rewards &mdash; "Play for 10 minutes today"</li>
+            <li>Weekly challenges &mdash; "Earn 100M Gold this week"</li>
+            <li>Prestige milestones &mdash; "Prestige 1 time" (earnable every time the player prestiges)</li>
+            <li>Recurring skill checks &mdash; "Reach 1B production rate" (earnable after each prestige reset)</li>
+          </ul>
+          <p>An achievement can be both hidden <em>and</em> repeatable. A hidden repeatable is a secret
+            recurring challenge &mdash; the first time the player earns it, the secret is revealed, and
+            from then on they know the condition and can pursue it again.</p>
+
+          <h3>Rewards</h3>
+          <p>Every achievement can grant <strong>multiple rewards</strong> when completed. This is not a single
+            prize &mdash; it is a list of rewards, and you can add as many as you want. An achievement for
+            reaching 1M Gold might grant 10,000 Gems, a permanent +5% production bonus, and unlock a new
+            generator all at once.</p>
+          <p>Each reward in the list has five fields:</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>What It Does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Reward Type</strong></td>
+                <td>What kind of reward this is. Five types are available:
+                  <ul>
+                    <li><strong>ResourceGrant</strong> &mdash; give the player a fixed amount of a resource.
+                      "Grant 10,000 Gems." The resource is added to their pool immediately on completion.</li>
+                    <li><strong>Multiply</strong> &mdash; apply a permanent multiplier to a target. "x2 Gold
+                      production." This stacks with other multipliers through the bonus pipeline.</li>
+                    <li><strong>AddFlat</strong> &mdash; add a permanent flat bonus to a target. "+100 Gold
+                      per second." Added to the base before percentage and multiplier bonuses are applied.</li>
+                    <li><strong>AddPercent</strong> &mdash; add a permanent percentage bonus to a target.
+                      "+10% Iron Mine production." Applied after flat bonuses, before multipliers.</li>
+                    <li><strong>Unlock</strong> &mdash; unlock a feature, generator, or game element. The
+                      value does not matter for this type &mdash; it is a binary on/off trigger that your
+                      game logic responds to.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Target Type</strong></td>
+                <td>What scope the reward affects:
+                  <ul>
+                    <li><strong>Generator</strong> &mdash; targets a specific generator (e.g., "+10% Iron Mine production")</li>
+                    <li><strong>Resource</strong> &mdash; targets a specific resource (e.g., "Grant 10,000 Gold")</li>
+                    <li><strong>Global</strong> &mdash; affects everything (e.g., "x2 all production")</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Target Code</strong></td>
+                <td>Which specific resource or generator this reward affects. The dropdown shows codes from
+                  your linked databases. For Global target types, this field is not needed.</td>
+              </tr>
+              <tr>
+                <td><strong>Value</strong></td>
+                <td>How much. 10000 for a ResourceGrant of 10K, 2.0 for a x2 Multiply, 100 for a +100 AddFlat,
+                  0.1 for a +10% AddPercent. The meaning depends on the reward type.</td>
+              </tr>
+              <tr>
+                <td><strong>Description</strong></td>
+                <td>A human-readable explanation of this reward. "Grants 10,000 Gems", "Doubles Gold production
+                  permanently", "+10% to all Iron Mine output". This text is available at runtime for your UI
+                  to display in achievement popups and reward summaries.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>The Builder provides <strong>quick preset buttons</strong> that add common reward configurations
+            in one click:</p>
+          <ul>
+            <li><strong>Grant 1K Gold</strong> &mdash; adds a ResourceGrant reward with a value of 1000</li>
+            <li><strong>+10% Production</strong> &mdash; adds an AddPercent reward targeting Global with a value of 0.1</li>
+            <li><strong>x2 Multiplier</strong> &mdash; adds a Multiply reward targeting Global with a value of 2.0</li>
+          </ul>
+          <p>These presets give you a starting point that you can customize. Change the target code, adjust the
+            value, modify the description &mdash; the preset just saves you from building the reward from scratch
+            every time.</p>
+
+          <div class="callout tip">
+            <strong>Reward Stacking</strong>
+            <p>Achievement rewards feed into the same bonus stacking pipeline as upgrade effects, prestige bonuses,
+              and temporary buffs: <strong>(base + flats) &times; (1 + percents) &times; multipliers</strong>.
+              A Multiply reward of 2.0 from an achievement stacks multiplicatively with a Multiply effect of 1.5
+              from an upgrade, giving a combined 3.0x multiplier. An AddPercent reward of 0.1 (+10%) adds to other
+              percentage bonuses before the multiplication step. The pipeline is transparent and predictable &mdash;
+              you always know exactly how bonuses combine.</p>
+          </div>
+
+          <h3>Dynamic Properties</h3>
+          <p>Below the rewards section, the Builder shows foldable sections for each of the custom property types
+            you defined in Step 2 (Definitions). If you created a "Tier" category with Bronze/Silver/Gold/Platinum
+            entries, each achievement will have a Tier dropdown. If you created a "Point Value" numeric, each
+            achievement will have a number field for it. These properties are fully queryable at runtime &mdash;
+            you can filter achievements by tier, sort by point value, or display flavor text in your UI.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="hidden-and-repeatable">Hidden and Repeatable Achievements</h2>
+          <p>These two flags deserve special attention because they fundamentally change how an achievement
+            behaves in your game. Understanding when and how to use them is key to designing an achievement
+            system that feels rewarding and keeps players engaged over the long term.</p>
+
+          <h3>Hidden Achievements &mdash; The Art of Surprise</h3>
+          <p>A hidden achievement is invisible to the player until they earn it. Your achievement UI might
+            show a locked icon with "???" text, or it might hide the entry entirely so the player does not
+            even know it exists. Either approach works &mdash; the important thing is that the player cannot
+            see the condition in advance.</p>
+          <p>This creates a fundamentally different engagement pattern. Standard achievements are <em>goals</em>
+            &mdash; the player sees the target and works toward it. Hidden achievements are <em>discoveries</em>
+            &mdash; the player does something unusual or impressive and is surprised by a reward they did not
+            expect. That surprise creates a powerful emotional moment that standard achievements cannot match.</p>
+          <p>Great uses for hidden achievements:</p>
+          <ul>
+            <li><strong>Easter eggs:</strong> "Click the title screen logo 50 times." Players who find these
+              feel like they discovered a secret, and they tell other players about it.</li>
+            <li><strong>Skill challenges:</strong> "Reach level 100 on your first generator without buying
+              any upgrades." This rewards players who experiment with unusual strategies.</li>
+            <li><strong>Speed runs:</strong> "Reach 1M Gold within 5 minutes of starting." A time-based
+              challenge that rewards efficient play.</li>
+            <li><strong>Negative conditions:</strong> "Go bankrupt &mdash; reach exactly 0 of every resource."
+              Sometimes the most interesting achievements reward failure.</li>
+            <li><strong>Cross-system mastery:</strong> "Own at least 1 of every generator type." This
+              encourages players to explore your entire production chain instead of stacking one generator.</li>
+          </ul>
+          <p>A good rule of thumb: make 10&ndash;20% of your achievements hidden. Enough to create a sense
+            of mystery, but not so many that the visible achievement list feels empty.</p>
+
+          <h3>Repeatable Achievements &mdash; Ongoing Engagement</h3>
+          <p>A repeatable achievement resets after completion. The player earns it, gets the reward, and the
+            achievement becomes available to earn again. The runtime tracks the completion count, so you know
+            how many times the player has earned it.</p>
+          <p>This is a powerful tool for ongoing engagement, but it requires careful reward design. If a
+            repeatable achievement grants a permanent x2 multiplier every time, the game breaks after the
+            third completion. Repeatable rewards should be either <strong>small and incremental</strong>
+            ("+1% production per completion") or <strong>resource grants</strong> that get absorbed into
+            the economy ("Grant 10K Gold each time").</p>
+          <p>Great uses for repeatable achievements:</p>
+          <ul>
+            <li><strong>Daily login targets:</strong> "Play for 10 minutes today." Resets every day, grants
+              a small resource bonus each time. Encourages daily return habits.</li>
+            <li><strong>Weekly challenges:</strong> "Earn 100M Gold this week." Larger goals with larger
+              rewards on a weekly cycle. Creates a reason to come back even after the player has "beaten"
+              the main progression.</li>
+            <li><strong>Prestige milestones:</strong> "Complete a prestige." Earnable every time the player
+              prestiges. The reward can be a small prestige currency bonus on top of the standard prestige
+              reward, making each prestige feel slightly more valuable.</li>
+            <li><strong>Cumulative challenges:</strong> "Earn 1B Gold total (lifetime)." The condition
+              checks a lifetime statistic that keeps growing across prestiges. Each time the player crosses
+              a new billion, the achievement triggers again.</li>
+          </ul>
+          <p>In the Builder's list view, repeatable achievements do not get a visual prefix (unlike hidden
+            achievements, which show [Hidden]). You can identify them by selecting the entry and checking
+            the flags section. If you want to sort or filter by repeatability, add a custom flag property
+            in the Definitions step.</p>
+
+          <div class="callout warning">
+            <strong>Repeatable Reward Balance</strong>
+            <p>Be careful with repeatable achievements that grant Multiply or AddPercent rewards. A +10%
+              bonus that triggers 50 times is a +500% bonus, which may break your economy. For repeatable
+              achievements, ResourceGrant rewards are the safest choice &mdash; they provide value without
+              compounding infinitely. If you do want repeatable percentage or multiplier rewards, keep the
+              values very small (1&ndash;2% per completion) and test the long-term impact.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 id="design-tips">Tips for Achievement Design</h2>
+          <p>A well-designed achievement system is one of the most effective retention tools in an idle game.
+            Here are practical guidelines for making yours great.</p>
+
+          <h3>Create Achievement Tiers</h3>
+          <p>The most effective achievement structure is a tiered progression where each milestone is a
+            stepping stone to the next. Instead of one achievement for "Earn Gold", create a chain:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Achievement</th>
+                <th>Condition</th>
+                <th>Reward</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gold Collector</td>
+                <td>Earn 1,000 Gold</td>
+                <td>+5% Gold production</td>
+              </tr>
+              <tr>
+                <td>Gold Hoarder</td>
+                <td>Earn 100,000 Gold</td>
+                <td>+10% Gold production</td>
+              </tr>
+              <tr>
+                <td>Gold Magnate</td>
+                <td>Earn 10,000,000 Gold</td>
+                <td>+15% Gold production</td>
+              </tr>
+              <tr>
+                <td>Gold Emperor</td>
+                <td>Earn 1,000,000,000 Gold</td>
+                <td>+25% Gold production</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Each tier gives the player a visible next goal. When they earn "Gold Collector", they immediately
+            see "Gold Hoarder" as the next target. This creates a natural progression that guides players
+            through your game's economy scaling. The reward percentages should increase with each tier &mdash;
+            later tiers are exponentially harder to reach, so they deserve proportionally larger bonuses.</p>
+
+          <h3>Mix Your Condition Types</h3>
+          <p>Do not make every achievement about resource amounts. A balanced achievement system uses all seven
+            condition types to touch every part of your game:</p>
+          <ul>
+            <li>Resource milestones &mdash; "Reach 1M Gold", "Accumulate 100K Gems"</li>
+            <li>Generator milestones &mdash; "Get any generator to level 50", "Own 25 Iron Mines"</li>
+            <li>Upgrade milestones &mdash; "Purchase your first upgrade", "Buy all automation upgrades"</li>
+            <li>Prestige milestones &mdash; "Complete your first prestige", "Prestige 10 times"</li>
+            <li>Production milestones &mdash; "Reach 1M Gold per second", "Hit 1B total production"</li>
+            <li>Total generator milestones &mdash; "Own 100 generators total", "Own 1,000 generators total"</li>
+            <li>Chain milestones &mdash; "Complete all beginner achievements", "Earn every Bronze tier reward"</li>
+          </ul>
+          <p>This variety ensures that no matter what the player is doing in your game, there is always an
+            achievement nearby that recognizes their progress. A player who is focused on upgrading their
+            generators should find generator-related achievements within reach. A player who just prestiged
+            should see a prestige achievement pop.</p>
+
+          <h3>Give Meaningful Rewards</h3>
+          <p>An achievement without a meaningful reward is just a notification. Players should <em>want</em>
+            to pursue your achievements, not just passively earn them. Every achievement should grant something
+            that makes the player tangibly more powerful or gives them something they can use.</p>
+          <ul>
+            <li><strong>Early game:</strong> Resource grants are most impactful. "Grant 5,000 Gold" when the
+              player is earning 10 Gold per second is a massive windfall that accelerates them into the next
+              phase of your game.</li>
+            <li><strong>Mid game:</strong> Percentage bonuses start to shine. "+10% production" on top of an
+              established economy gives a noticeable boost without being game-breaking.</li>
+            <li><strong>Late game:</strong> Multipliers become the prize. "x1.5 all production" is the kind
+              of reward that makes a late-game player's eyes light up, because it multiplies everything they
+              have built.</li>
+            <li><strong>Endgame:</strong> Unlocks and prestige currency grants keep things interesting when
+              raw numbers have lost their impact. "Unlock the secret generator" or "Grant 100 Prestige Points"
+              gives the player something new to interact with.</li>
+          </ul>
+
+          <h3>Hide a Few Secrets</h3>
+          <p>Every achievement system benefits from a handful of hidden achievements that reward unexpected
+            behavior. These create watercooler moments &mdash; players discover them, feel special, and share
+            the discovery with others. You do not need many. Three to five hidden achievements in a set of
+            thirty is enough to create a sense that there is always more to discover.</p>
+          <p>The best hidden achievements reward behavior that the player might try on their own: "What happens
+            if I buy 100 of the cheapest generator?", "What if I never buy any upgrades?", "What if I prestige
+            with exactly 0 Gold?" Reward the experimenters and the curious.</p>
+
+          <h3>Use Repeatables for Daily and Weekly Hooks</h3>
+          <p>Repeatable achievements are your engagement hooks. They give players a reason to open the game
+            today, not just "eventually." Frame them as daily or weekly challenges with modest but consistent
+            rewards. A player who knows they get 5,000 Gems every day for playing 10 minutes will build a
+            habit of opening the game daily. That daily habit is worth more to retention than any one-time
+            reward, no matter how large.</p>
+
+          <h3>Aim for 20&ndash;50 Achievements Per Game</h3>
+          <p>Too few achievements and the system feels like an afterthought. Too many and the list overwhelms
+            the player. The sweet spot for most idle games is between 20 and 50 achievements in total.</p>
+          <ul>
+            <li><strong>20 achievements</strong> &mdash; enough for a focused, tight game. Covers the major
+              milestones for each resource, a handful of generator targets, a few prestige goals, and 2&ndash;3
+              hidden secrets.</li>
+            <li><strong>30&ndash;40 achievements</strong> &mdash; the ideal range for most projects. Gives you
+              room for tiered progressions, condition variety, some repeatables, and a good set of secrets. All
+              four included demo games fall in this range.</li>
+            <li><strong>50 achievements</strong> &mdash; the upper end for a single achievement database. Beyond
+              this, consider splitting into multiple databases (e.g., one for resource achievements, one for combat
+              achievements, one for prestige achievements) to keep each list manageable.</li>
+          </ul>
+
+          <div class="callout info">
+            <strong>Achievements in the Demo Games</strong>
+            <p>Study the achievement databases in the four included demos. Simple Kingdom has 20 achievements
+              (the minimum effective set). Factory Tycoon has 25. Survival Idle has 30. RPG Idle has 35 (the
+              most complex set, with tiered progressions, hidden combat challenges, and repeatable prestige
+              milestones). Each demo shows a different approach to achievement design, and you can open
+              their databases in the Inspector to see exactly how every condition and reward is configured.</p>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <div class="footer">
+      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
+      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
+    </div>
+
+  </div>
+
+</body>
+</html>

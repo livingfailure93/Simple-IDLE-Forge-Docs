@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Games - Simple Idle Forge</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <div class="format-selector" id="top">
+      <span class="format-label">View Format:</span>
+      <a href="index.html" class="format-link">Multi-Page</a>
+      <a href="single-page.html" class="format-link">Single Page</a>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick Start</a></li>
+        <li><a href="resource-forge.html">Resources</a></li>
+        <li><a href="generator-forge.html">Generators</a></li>
+        <li><a href="upgrade-forge.html">Upgrades</a></li>
+        <li><a href="prestige-forge.html">Prestige</a></li>
+        <li><a href="achievement-forge.html">Achievements</a></li>
+        <li><a href="schema-export.html">JSON Workflow</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="demos.html" class="active">Demos</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Four Complete Games</h1>
+      <p class="tagline">Not Tech Demos. Fully Playable Idle Games You Can Study, Modify, and Ship.</p>
+      <p class="sub-tagline">
+        Every demo was built entirely with Simple Idle Forge &mdash; the same wizards and JSON pipeline you get.
+        Every demo's JSON source data is included. No hidden tricks, no manual setup, no hand-written game logic.
+      </p>
+    </div>
+
+    <div class="page-layout">
+      <aside class="toc">
+        <h3>On This Page</h3>
+        <ul>
+          <li><a href="#four-complete-games">Four Complete Games</a></li>
+          <li><a href="#playing-the-demos">Playing the Demos</a></li>
+          <li><a href="#simple-kingdom">Simple Kingdom</a></li>
+          <li><a href="#factory-tycoon">Factory Tycoon</a></li>
+          <li><a href="#survival-idle">Survival Idle</a></li>
+          <li><a href="#rpg-idle">RPG Idle</a></li>
+          <li><a href="#demo-comparison">Demo Comparison</a></li>
+          <li><a href="#what-you-can-learn">What You Can Learn</a></li>
+          <li><a href="#starting-point">Using a Demo as a Starting Point</a></li>
+        </ul>
+      </aside>
+      <main class="content">
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: FOUR COMPLETE GAMES                               -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="four-complete-games">Four Complete Games</h2>
+          <p>Simple Idle Forge ships with four fully playable idle games. These are not tech demos. They are not
+            minimal examples with a single button and a counter. They are complete, polished idle games with multiple
+            progression systems, dozens of upgrades, layered prestige mechanics, achievement milestones, and hours
+            of content &mdash; the kind of games that players actually sit down and play.</p>
+          <p>Every single one of these games was built entirely with Simple Idle Forge. The same five forge wizards
+            you get access to. The same JSON workflow you can use to design your content externally and import it
+            in bulk. The same runtime components that handle offline progress, bonus stacking, cost scaling, and
+            prestige resets. Nothing was hand-coded outside the toolkit. Nothing was faked for the sake of a
+            demo. What you see running in the Unity Editor is exactly what the toolkit produces.</p>
+          <p>Each demo targets a different genre of idle game, uses a different visual theme and layout paradigm,
+            and showcases different features of the toolkit. Together, they cover the entire spectrum of idle game
+            design &mdash; from the classic Cookie Clicker loop to industrial supply chains, survival decay mechanics,
+            and dark RPG combat systems with four-layer prestige hierarchies.</p>
+          <p>Most importantly: <strong>every demo includes its complete JSON source data</strong>. You can open these
+            JSON files, study exactly how the resources, generators, upgrades, prestige layers, and achievements
+            were structured, and use them as templates for your own game. The JSON pipeline is the fastest way to
+            build content for Simple Idle Forge, and the demo source files are the best reference for learning
+            exactly how it works.</p>
+          <div class="callout info">
+            <strong>What's Included for Each Demo</strong>
+            Every demo includes a dedicated Unity scene, a runtime controller that wires all the toolkit's components
+            together, a complete set of generated databases (resources, generators, upgrades, prestige, achievements),
+            and the original JSON source data that was used to create those databases. You get the finished product
+            and the blueprint that built it.
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: PLAYING THE DEMOS                                 -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="playing-the-demos">Playing the Demos</h2>
+          <p>Getting into the demos takes about ten seconds. Every demo is accessible from a central hub scene that
+            acts as a launcher &mdash; click a button, and you are playing that game. Click "Back to Hub" inside any
+            demo, and you are back at the launcher ready to try another one.</p>
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Open the Hub Scene</h4>
+              <p>In the Unity Project window, navigate to
+                <code>Assets/Simple IDLE Forge/Scenes/Hub.unity</code>
+                and double-click to open it. This is the central launcher that connects all four demo games.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Hit Play</h4>
+              <p>Press Play in the Unity Editor. The Hub scene displays four clearly labeled buttons &mdash; one for
+                each demo game. Each button shows the demo's name, genre, and a brief description of what makes it
+                unique.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Launch a Demo</h4>
+              <p>Click any of the four buttons to load that demo's scene. The transition is instant. You are now
+                playing a fully functional idle game &mdash; generating resources, buying upgrades, watching timers
+                fill, triggering prestige resets, and earning achievements.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Return to the Hub</h4>
+              <p>Every demo has a clearly visible "Back to Hub" button (typically in the top-left corner or the
+                navigation sidebar). Click it to return to the launcher and try a different demo. Your progress
+                in a demo is not saved between launches &mdash; each play session starts fresh, which makes it
+                easy to experiment and compare how different games feel.</p>
+            </div>
+          </div>
+          <div class="callout tip">
+            <strong>Tip: Scene Build Settings</strong>
+            All five scenes (Hub + 4 demos) are already added to the Build Settings. If you ever need to re-add them,
+            navigate to <code>Assets/Simple IDLE Forge/Scenes/</code> and drag the scenes into File &rarr; Build
+            Settings in this order: Hub, SimpleKingdomScene, SimpleFactoryTycoonScene, SimpleIdleSurvivalScene,
+            SimpleIdleRPGScenes.
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: SIMPLE KINGDOM                                    -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="simple-kingdom">Simple Kingdom &mdash; The Classic Idle Clicker</h2>
+          <p>Simple Kingdom is the "hello world" of idle games, and it is one of the most satisfying hello worlds
+            you will ever play. This is the genre that started it all &mdash; the Cookie Clicker formula that launched
+            a thousand incremental games. Tap to earn gold. Buy generators that produce gold automatically. Purchase
+            upgrades that multiply your output. Prestige to restart with permanent bonuses and watch the numbers climb
+            even faster the second time around.</p>
+          <p>The genius of this formula is its simplicity. There is always something to buy, always a milestone just
+            out of reach, always a reason to check back in five minutes to see how much gold has piled up. Simple
+            Kingdom captures that loop perfectly, wrapped in a dark fantasy medieval theme with a polished centered
+            column layout.</p>
+
+          <h3>At a Glance</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td><strong>Genre</strong></td>
+                <td>Classic idle clicker (Cookie Clicker style)</td>
+              </tr>
+              <tr>
+                <td><strong>Visual Theme</strong></td>
+                <td>Dark navy with colorful accents &mdash; gold for currencies, greens and blues for generators</td>
+              </tr>
+              <tr>
+                <td><strong>Layout</strong></td>
+                <td>Centered 900px column &mdash; clean, focused, no distractions</td>
+              </tr>
+              <tr>
+                <td><strong>Scene</strong></td>
+                <td><code>Assets/Simple IDLE Forge/Scenes/SimpleKingdomScene.unity</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>7 Resources</h3>
+          <p>The kingdom's economy runs on seven distinct resources, each serving a different role in the
+            progression system:</p>
+          <ul>
+            <li><strong>Gold</strong> &mdash; The primary currency. Everything starts and ends with gold. Your
+              generators produce it, your upgrades cost it, and your prestige formula reads from your total
+              gold earned. This is the heartbeat of the kingdom.</li>
+            <li><strong>Gems</strong> &mdash; A premium secondary currency used for high-tier upgrades and
+              special purchases. Harder to earn than gold, which makes spending them feel meaningful.</li>
+            <li><strong>Prestige Points</strong> &mdash; Earned through the Rebirth prestige layer. These are
+              the permanent currency that survives resets and funds your permanent bonuses.</li>
+            <li><strong>Wood</strong> &mdash; A basic material produced by the Lumber Mill. Used in the cost
+              formulas of mid-tier generators and upgrades, adding depth to the economy beyond "everything
+              costs gold."</li>
+            <li><strong>Iron</strong> &mdash; A refined material produced by the Iron Mine. Gates access to
+              the higher-tier generators like the Blacksmith and Crystal Cavern.</li>
+            <li><strong>Crystals</strong> &mdash; A rare resource produced by the Crystal Cavern. Used for
+              the most powerful upgrades and as a component in the Dragon Lair's cost formula.</li>
+            <li><strong>Energy</strong> &mdash; A regenerating resource that gates certain special actions and
+              speed-based upgrades. Adds a timing element to an otherwise passive game.</li>
+          </ul>
+
+          <h3>8 Generators</h3>
+          <p>The kingdom's generators follow a classic medieval progression, each one unlocking via prerequisites
+            that guide the player through a natural order of advancement:</p>
+          <ul>
+            <li><strong>Peasant Hut</strong> &mdash; Your first generator. Cheap, cheerful, produces a trickle
+              of Gold. Every kingdom starts with peasants.</li>
+            <li><strong>Lumber Mill</strong> &mdash; Produces Wood. Unlocks once you have a few Peasant Huts,
+              introducing the player to the concept of prerequisite chains.</li>
+            <li><strong>Gold Mine</strong> &mdash; A dedicated Gold producer that outpaces the Peasant Hut by
+              a wide margin. This is where the numbers start climbing.</li>
+            <li><strong>Farm</strong> &mdash; Produces Gold and provides food-related bonuses. Mid-tier pricing
+              that requires both Gold and Wood.</li>
+            <li><strong>Iron Mine</strong> &mdash; Produces Iron, opening the door to the second tier of the
+              economy. Costs Gold and Wood to purchase.</li>
+            <li><strong>Blacksmith</strong> &mdash; Converts Iron into Gold at a high rate. One of the first
+              generators that requires a refined material (Iron) in its cost formula.</li>
+            <li><strong>Crystal Cavern</strong> &mdash; Produces Crystals, the rarest basic material. Expensive
+              to buy, but its output feeds into the most powerful upgrades in the game.</li>
+            <li><strong>Dragon Lair</strong> &mdash; The crown jewel. Massive Gold production, costs Gold, Iron,
+              and Crystals. The ultimate generator that players spend hours working toward.</li>
+          </ul>
+          <p>All eight generators use <strong>Continuous production</strong> &mdash; resources flow every tick with
+            no waiting, no progress bars, no timers. This is the purest expression of the idle clicker formula:
+            buy the generator, watch the number go up, buy another one.</p>
+
+          <h3>20 Upgrades</h3>
+          <p>The upgrade system in Simple Kingdom covers three categories that work together to accelerate the
+            player's progression:</p>
+          <ul>
+            <li><strong>8 Production Boosts</strong> (Peasant Boost, Lumber Boost, Gold Mine Boost, Farm Boost,
+              Iron Mine Boost, Blacksmith Boost, Crystal Boost, Dragon Boost) &mdash; One per generator,
+              each multiplying that generator's output. These are the bread and butter of the upgrade system.</li>
+            <li><strong>8 Automation Triggers</strong> (Peasant Auto, Lumber Auto, Gold Mine Auto, Farm Auto,
+              Iron Mine Auto, Blacksmith Auto, Crystal Auto, Dragon Auto) &mdash; Each one enables automatic
+              purchasing for its corresponding generator. Once bought, the auto-purchase system takes over and
+              buys that generator whenever you can afford it.</li>
+            <li><strong>4 Speed Bonuses</strong> (Iron Speed, Blacksmith Speed, Crystal Speed, Dragon Speed)
+              &mdash; Accelerate the production rate of the higher-tier generators, providing a meaningful
+              boost in the late game when raw multipliers start to plateau.</li>
+          </ul>
+
+          <h3>1 Prestige Layer: Rebirth</h3>
+          <p>When the player feels ready &mdash; or when progress slows to a crawl &mdash; they can trigger a
+            Rebirth. This resets their generators, upgrades, and non-prestige resources, but awards Prestige
+            Points based on their total Gold earned. Those Prestige Points buy permanent bonuses that make the
+            next run faster, letting the player reach the point where they last prestiged in a fraction of the
+            time. The cycle repeats, each Rebirth pushing further than the last.</p>
+          <p>One prestige layer is all this game needs. The simplicity is the point. Simple Kingdom teaches
+            the fundamental prestige loop before the player moves on to more complex demos.</p>
+
+          <h3>20 Achievements</h3>
+          <p>The achievement system provides long-term goals across every aspect of the game: earning gold
+            milestones (1K, 100K, 10M, 1B), stockpiling materials, leveling specific generators to high
+            thresholds, purchasing your first upgrade, triggering your first Rebirth, and reaching the
+            ultimate "Eternal Kingdom" milestone that represents true mastery.</p>
+
+          <h3>What Simple Kingdom Teaches You</h3>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h4>The Core Idle Loop</h4>
+              <p>How resources, generators, and upgrades create the fundamental feedback loop that makes
+                idle games work. Buy &rarr; earn &rarr; buy more &rarr; earn faster. This is the heartbeat
+                of every incremental game, and Simple Kingdom implements it cleanly.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Prestige Basics</h4>
+              <p>How a single prestige layer creates long-term depth by letting players restart with
+                permanent advantages. The Rebirth formula, reset rules, and permanent bonus configuration
+                are all visible in the demo's database.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Achievement Design</h4>
+              <p>How to create a progression of milestones that guide players through early, mid, and late
+                game content. Tiered goals, hidden achievements, and reward structures are all demonstrated.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Centered Column Layout</h4>
+              <p>How to build a clean, focused UI in a single 900px column with no sidebar or secondary panels.
+                This is the most common layout for mobile idle games and casual browser incrementals.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: FACTORY TYCOON                                    -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="factory-tycoon">Factory Tycoon &mdash; The Supply Chain</h2>
+          <p>Factory Tycoon takes the idle formula and adds a layer of strategic depth that changes everything:
+            <strong>supply chains</strong>. Resources do not just accumulate &mdash; they flow. Raw materials
+            come out of extractors, get refined into intermediate goods, get assembled into finished products,
+            and get sold for profit. Each step in the chain depends on the step before it. You cannot build
+            Electronics without Copper Wire and Plastic. You cannot build Copper Wire without Copper Ore.
+            You cannot extract Copper Ore without a Copper Mine.</p>
+          <p>This creates a fundamentally different kind of idle game. Instead of the linear "buy more of
+            everything" progression of a Cookie Clicker, Factory Tycoon demands that you think about bottlenecks.
+            Your Steel Foundry can only refine Steel as fast as your Iron Mine can supply Iron Ore. Your
+            Electronics Fab needs both Copper Wire and Plastic, so you need to balance the output of your
+            Wire Mill and Plastic Plant. Every investment is a decision about which part of the chain needs
+            more capacity.</p>
+          <p>The visual theme is industrial opulence &mdash; royal maroon backgrounds with gold accents and
+            clean black text. It feels like the office of a titan of industry who has profits to count and
+            factories to build.</p>
+
+          <h3>At a Glance</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td><strong>Genre</strong></td>
+                <td>Industrial supply chain (Adventure Capitalist style)</td>
+              </tr>
+              <tr>
+                <td><strong>Visual Theme</strong></td>
+                <td>Royal maroon with gold highlights and black typography</td>
+              </tr>
+              <tr>
+                <td><strong>Layout</strong></td>
+                <td>Centered 900px column &mdash; generators stacked vertically with visible progress bars</td>
+              </tr>
+              <tr>
+                <td><strong>Scene</strong></td>
+                <td><code>Assets/Simple IDLE Forge/Scenes/SimpleFactoryTycoonScene.unity</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>12 Resources</h3>
+          <p>The factory's economy is organized into three tiers that mirror a real supply chain:</p>
+          <p><strong>Raw Materials (Tier 1):</strong></p>
+          <ul>
+            <li><strong>Iron Ore</strong> &mdash; Extracted by the Iron Mine. Feeds into the Steel Foundry.</li>
+            <li><strong>Copper Ore</strong> &mdash; Extracted by the Copper Mine. Feeds into the Wire Mill.</li>
+            <li><strong>Oil</strong> &mdash; Extracted by the Oil Pump. Feeds into the Plastic Plant.</li>
+          </ul>
+          <p><strong>Processed Goods (Tier 2):</strong></p>
+          <ul>
+            <li><strong>Steel</strong> &mdash; Refined from Iron Ore at the Steel Foundry. Used by the Machine Shop.</li>
+            <li><strong>Copper Wire</strong> &mdash; Drawn from Copper Ore at the Wire Mill. Used by the Electronics Fab.</li>
+            <li><strong>Plastic</strong> &mdash; Molded from Oil at the Plastic Plant. Used by the Electronics Fab.</li>
+          </ul>
+          <p><strong>Finished Products and Currencies (Tier 3):</strong></p>
+          <ul>
+            <li><strong>Electronics</strong> &mdash; Assembled from Copper Wire and Plastic. High-value product.</li>
+            <li><strong>Machinery</strong> &mdash; Assembled from Steel. Powers industrial upgrades.</li>
+            <li><strong>Power</strong> &mdash; Generated by the Power Plant. Consumed by high-tier operations.</li>
+            <li><strong>Cash</strong> &mdash; The primary currency. Earned from the Trade Depot and used for all purchases.</li>
+            <li><strong>Research Points</strong> &mdash; Earned alongside Cash. Spent on technology upgrades.</li>
+            <li><strong>Blueprint Tokens</strong> &mdash; Prestige currency earned through the Retool and Conglomerate layers.</li>
+          </ul>
+
+          <h3>10 Generators &mdash; Continuous Extractors + Timer Processors</h3>
+          <p>This is where Factory Tycoon showcases one of Simple Idle Forge's most powerful features:
+            <strong>mixing Continuous and Timer production modes in the same game</strong>. The three extractors
+            run continuously, producing a steady flow of raw materials. The seven processors use Timer
+            production &mdash; each crafting cycle takes real seconds, displays a visible progress bar that
+            fills up, and delivers a batch of output when the timer completes.</p>
+          <p><strong>Continuous Extractors (always running):</strong></p>
+          <ul>
+            <li><strong>Iron Mine</strong> &mdash; Continuously extracts Iron Ore.</li>
+            <li><strong>Copper Mine</strong> &mdash; Continuously extracts Copper Ore.</li>
+            <li><strong>Oil Pump</strong> &mdash; Continuously extracts Oil.</li>
+          </ul>
+          <p><strong>Timer Processors (batch production with visible progress bars):</strong></p>
+          <ul>
+            <li><strong>Steel Foundry</strong> &mdash; 8-second cycle. Consumes Iron Ore, produces Steel.</li>
+            <li><strong>Wire Mill</strong> &mdash; 10-second cycle. Consumes Copper Ore, produces Copper Wire.</li>
+            <li><strong>Plastic Plant</strong> &mdash; 8-second cycle. Consumes Oil, produces Plastic.</li>
+            <li><strong>Electronics Fab</strong> &mdash; 15-second cycle. Consumes Copper Wire + Plastic, produces Electronics.</li>
+            <li><strong>Machine Shop</strong> &mdash; 20-second cycle. Consumes Steel, produces Machinery.</li>
+            <li><strong>Trade Depot</strong> &mdash; 12-second cycle. Converts finished goods into Cash.</li>
+            <li><strong>Power Plant</strong> &mdash; 5-second cycle. Produces Power for high-tier operations.</li>
+          </ul>
+          <p>The timer bars are the star of the show. Watching seven different progress bars fill at different
+            rates, knowing that each one depends on having enough raw materials, creates a deeply satisfying
+            management experience. When you buy a Speed upgrade and watch a timer that used to take 15 seconds
+            drop to 10, the improvement is visceral and immediate.</p>
+
+          <h3>24 Upgrades with Speed Bonuses</h3>
+          <p>The upgrade system in Factory Tycoon is designed around the supply chain:</p>
+          <ul>
+            <li><strong>10 Production Boosts</strong> &mdash; One per generator, increasing output per cycle.</li>
+            <li><strong>7 Speed Upgrades</strong> (Steel Speed, Wire Speed, Plastic Speed, Electronics Speed,
+              Machine Speed, Trade Speed, Power Speed) &mdash; These directly reduce the timer duration on
+              processors. A Steel Foundry with a Speed upgrade refines Steel faster, which means your
+              downstream Machine Shop gets fed sooner. Speed bonuses are the most impactful upgrades in
+              a timer-based game.</li>
+            <li><strong>5 Automation Triggers</strong> (Auto Iron, Auto Copper, Auto Refinery, Auto Assembler,
+              Auto Trade) &mdash; Enable automatic purchasing for groups of generators.</li>
+            <li><strong>2 Global Bonuses</strong> (Factory Efficiency, Industrial Revolution) &mdash; Late-game
+              upgrades that boost the entire factory at once.</li>
+          </ul>
+
+          <h3>2 Prestige Layers: Retool &rarr; Conglomerate</h3>
+          <p>Factory Tycoon demonstrates <strong>stacked prestige layers</strong> &mdash; a more advanced system
+            where the second prestige layer resets the first.</p>
+          <ul>
+            <li><strong>Retool</strong> &mdash; The first prestige layer. Resets your factory and awards Blueprint
+              Tokens based on your total Cash earned. Blueprint Tokens buy permanent efficiency bonuses that
+              make your next factory run significantly faster.</li>
+            <li><strong>Conglomerate</strong> &mdash; The second prestige layer. Resets everything including your
+              Retool progress and awards a more powerful prestige currency. This is the deep meta-game that
+              gives Factory Tycoon its long-term legs. Players who have Retooled a dozen times eventually
+              graduate to the Conglomerate layer for even greater permanent power.</li>
+          </ul>
+
+          <h3>25 Achievements</h3>
+          <p>Achievements track progress across the entire supply chain: first profits, production milestones for
+            each resource tier, speed optimization targets, generator level thresholds, prestige completions for
+            both layers, and the ultimate "Singularity" achievement for players who master every aspect of their
+            industrial empire.</p>
+
+          <h3>What Factory Tycoon Teaches You</h3>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h4>Timer Production</h4>
+              <p>How to design generators that produce in batches on a countdown timer instead of continuously.
+                Progress bars, cycle durations, and the feel of watching timers complete. This is the Adventure
+                Capitalist model that millions of players love.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Supply Chain Design</h4>
+              <p>How to create multi-resource economies where materials flow through processing tiers. Extractors
+                feed refineries, refineries feed assemblers, assemblers feed the market. Bottleneck management
+                becomes the core gameplay.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Two-Layer Prestige</h4>
+              <p>How to stack prestige layers so the second layer resets the first. This is the standard pattern
+                for mid-complexity idle games and creates weeks of additional progression depth.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Speed Bonuses</h4>
+              <p>How Speed-type upgrades interact with Timer generators to reduce cycle durations. The most
+                impactful upgrade type in timer-based games, and Factory Tycoon shows exactly how to configure them.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: SURVIVAL IDLE                                     -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="survival-idle">Survival Idle &mdash; The Decay Challenge</h2>
+          <p>Survival Idle turns the idle formula on its head. In every other idle game, resources only go up.
+            You accumulate, you grow, you buy more, and the numbers climb forever. In Survival Idle, three
+            critical resources &mdash; Food, Water, and Warmth &mdash; are <strong>constantly draining</strong>.
+            Every second that passes, your settlers get hungrier, thirstier, and colder. If any of these vital
+            resources hits zero, you are in trouble.</p>
+          <p>This creates a fundamentally different emotional experience. Instead of the zen-like satisfaction
+            of watching numbers grow, Survival Idle gives you urgency. You need to gather wood before the
+            campfire goes out. You need to hunt before your food stores run empty. You need to balance
+            production across multiple resource types simultaneously, because letting any one of them drop to
+            zero means your settlement is in danger.</p>
+          <p>The visual theme reinforces this tension perfectly. A neumorphic black-and-white palette with no
+            color except in the vital resource bars: green when you are safe (above 50%), amber when supplies
+            are getting low (25&ndash;50%), and red when you are in danger (below 25%). The entire UI is built
+            around the Melvor Idle sidebar pattern &mdash; a permanent 250-pixel sidebar on the left showing
+            your vital resources at all times, with the main content area on the right.</p>
+
+          <h3>At a Glance</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td><strong>Genre</strong></td>
+                <td>Survival with resource decay (Melvor Idle style)</td>
+              </tr>
+              <tr>
+                <td><strong>Visual Theme</strong></td>
+                <td>Neumorphic black-and-white &mdash; no color except the vital resource bars</td>
+              </tr>
+              <tr>
+                <td><strong>Layout</strong></td>
+                <td>Full sidebar (250px permanent left panel) + main content area &mdash; 1920&times;1080</td>
+              </tr>
+              <tr>
+                <td><strong>Scene</strong></td>
+                <td><code>Assets/Simple IDLE Forge/Scenes/SimpleIdleSurvivalScene.unity</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>16 Resources</h3>
+          <p>The survival economy is divided into vital resources that drain, basic materials, crafted goods,
+            and prestige currencies across three layers:</p>
+          <p><strong>Vital Resources (drain every second):</strong></p>
+          <ul>
+            <li><strong>Food</strong> &mdash; Drains constantly. Produced by the Forager and Hunter Lodge. When
+              Food hits zero, your settlers start to starve. The resource bar turns red well before this happens,
+              giving you time to react.</li>
+            <li><strong>Water</strong> &mdash; Drains constantly. Produced by the Well. Dehydration is faster than
+              starvation in this game, making the Well one of your first priorities.</li>
+            <li><strong>Warmth</strong> &mdash; Drains constantly. Produced by the Campfire. Without warmth, your
+              settlers freeze. The Campfire needs Wood as fuel, creating a chain dependency: Woodcutter &rarr;
+              Wood &rarr; Campfire &rarr; Warmth.</li>
+          </ul>
+          <p><strong>Basic Materials:</strong></p>
+          <ul>
+            <li><strong>Wood</strong> &mdash; Gathered by the Woodcutter. Used for Campfire fuel, building materials,
+              and crafting recipes.</li>
+            <li><strong>Stone</strong> &mdash; Quarried by the Quarry. Used for construction and tool crafting.</li>
+            <li><strong>Hide</strong> &mdash; Gathered by the Hunter Lodge. Used for clothing and leather goods.</li>
+            <li><strong>Herbs</strong> &mdash; Cultivated by the Herb Garden. Used for Medicine crafting.</li>
+            <li><strong>Iron Scrap</strong> &mdash; Scavenged from the environment. Used for advanced tools and
+              trade goods.</li>
+          </ul>
+          <p><strong>Crafted Goods:</strong></p>
+          <ul>
+            <li><strong>Medicine</strong> &mdash; Crafted by the Apothecary from Herbs. Essential for survival.</li>
+            <li><strong>Tools</strong> &mdash; Crafted by the Workshop from Wood, Stone, and Iron Scrap. Boost
+              gathering efficiency.</li>
+            <li><strong>Clothing</strong> &mdash; Crafted by the Tannery from Hide. Provides warmth bonuses.</li>
+            <li><strong>Stamina</strong> &mdash; A regenerating pool that gates special actions.</li>
+          </ul>
+          <p><strong>Prestige Currencies (3 tiers):</strong></p>
+          <ul>
+            <li><strong>Survival Points</strong> &mdash; Earned from Season Reset (Layer 1).</li>
+            <li><strong>Season Tokens</strong> &mdash; Earned from Season Reset. Secondary layer 1 currency.</li>
+            <li><strong>Legacy Points</strong> &mdash; Earned from Migration (Layer 2).</li>
+            <li><strong>Evolution Shards</strong> &mdash; Earned from Evolution (Layer 3). The ultimate currency.</li>
+          </ul>
+          <div class="callout warning">
+            <strong>The Vital Resource Bars</strong>
+            The three vital resources (Food, Water, Warmth) display as color-coded slider bars in the sidebar.
+            Green when above 50% capacity, amber when between 25% and 50%, and red when below 25%. When a vital
+            resource hits zero, the demo displays a survival warning. These bars are the first thing you see when
+            you open Survival Idle, and they create an immediate sense of urgency that drives the entire game's pacing.
+          </div>
+
+          <h3>12 Generators &mdash; 5 Continuous Gatherers + 7 Timer Crafters</h3>
+          <p>Like Factory Tycoon, Survival Idle mixes both production modes &mdash; but with survival-specific logic:</p>
+          <p><strong>Continuous Gatherers (always running):</strong></p>
+          <ul>
+            <li><strong>Forager</strong> &mdash; Continuously gathers Food.</li>
+            <li><strong>Well</strong> &mdash; Continuously produces Water.</li>
+            <li><strong>Woodcutter</strong> &mdash; Continuously gathers Wood.</li>
+            <li><strong>Quarry</strong> &mdash; Continuously extracts Stone.</li>
+            <li><strong>Campfire</strong> &mdash; Continuously produces Warmth (consumes Wood).</li>
+          </ul>
+          <p><strong>Timer Crafters (batch production with progress bars):</strong></p>
+          <ul>
+            <li><strong>Hunter Lodge</strong> &mdash; 12-second cycle. Produces Food and Hide.</li>
+            <li><strong>Herb Garden</strong> &mdash; 10-second cycle. Cultivates Herbs.</li>
+            <li><strong>Apothecary</strong> &mdash; 15-second cycle. Crafts Medicine from Herbs.</li>
+            <li><strong>Workshop</strong> &mdash; 20-second cycle. Crafts Tools from Wood, Stone, Iron Scrap.</li>
+            <li><strong>Tannery</strong> &mdash; 15-second cycle. Crafts Clothing from Hide.</li>
+            <li><strong>Shelter</strong> &mdash; 8-second cycle. Provides Warmth and protection.</li>
+            <li><strong>Trading Post</strong> &mdash; 25-second cycle. Converts surplus goods into valuable resources.</li>
+          </ul>
+          <p>The continuous gatherers keep your vital resources from hitting zero while the timer crafters produce
+            the goods you need for long-term progression. The tension between "keep my settlers alive right now"
+            and "invest in better crafting for later" is what makes Survival Idle compelling.</p>
+
+          <h3>24 Upgrades Including Decay Reduction</h3>
+          <p>The upgrade system includes the standard production boosts, speed bonuses, and automation triggers &mdash;
+            but Survival Idle adds a category that no other demo has:</p>
+          <ul>
+            <li><strong>5 Continuous Boosts</strong> &mdash; Increase gathering rates for the five continuous generators.</li>
+            <li><strong>7 Speed Upgrades</strong> &mdash; Reduce timer durations on all seven crafting buildings.</li>
+            <li><strong>6 Automation Triggers</strong> &mdash; Enable auto-buying for gatherers, crafters, and trade.</li>
+            <li><strong>3 Decay Reduction Upgrades</strong> (Food Preservation, Water Purification, Insulation)
+              &mdash; These directly reduce the drain rate on vital resources. Food Preservation slows how fast
+              Food depletes. Water Purification slows Water drain. Insulation slows Warmth loss. These are
+              game-changing upgrades that fundamentally shift the pressure from "constantly gathering to survive"
+              to "comfortably stockpiling for the future."</li>
+            <li><strong>3 Specialty Upgrades</strong> (Medicine Stockpile, Survival Instinct, Apex Survivor)
+              &mdash; Late-game upgrades that provide powerful global bonuses.</li>
+          </ul>
+
+          <h3>3 Prestige Layers: Season Reset &rarr; Migration &rarr; Evolution</h3>
+          <p>Survival Idle demonstrates <strong>three stacked prestige layers</strong>, each one resetting
+            more aggressively and rewarding more generously:</p>
+          <ul>
+            <li><strong>Season Reset</strong> &mdash; The first prestige layer. Represents surviving through a
+              harsh season and starting a new one with the knowledge you gained. Resets generators and basic
+              resources, awards Survival Points and Season Tokens for permanent survival bonuses.</li>
+            <li><strong>Migration</strong> &mdash; The second prestige layer. Your settlement moves to a new
+              location. Resets everything including Season Reset progress, awards Legacy Points that fund
+              powerful permanent upgrades unavailable at the first layer.</li>
+            <li><strong>Evolution</strong> &mdash; The third prestige layer. A fundamental transformation of
+              your settlement. Resets everything including Migration progress, awards Evolution Shards &mdash;
+              the most powerful permanent currency in the game. Reaching the third prestige layer requires
+              significant investment in the first two, creating a deep progression chain.</li>
+          </ul>
+
+          <h3>30 Achievements</h3>
+          <p>The achievement system tracks survival milestones, trading volumes, crafting totals, generator levels,
+            speed optimization targets, and prestige completions across all three layers. Thirty achievements
+            provide a comprehensive roadmap through early gathering, mid-game crafting, late-game optimization,
+            and the deep prestige meta-game.</p>
+
+          <h3>What Survival Idle Teaches You</h3>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h4>Resource Decay</h4>
+              <p>How to design resources that drain over time, creating urgency and tension. The vital resource
+                system (Food, Water, Warmth) with color-coded bars is a pattern you can apply to any survival,
+                colony management, or tower defense idle game.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Vital Resource Management</h4>
+              <p>How to balance production against consumption, display critical resource levels with visual
+                indicators, and create upgrades that modify drain rates. The decay reduction upgrades
+                show how to give players meaningful control over the survival pressure.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Sidebar Layout Pattern</h4>
+              <p>How to build a Melvor Idle style UI with a permanent sidebar showing critical information
+                and a scrollable main content area. This layout works beautifully for games with many
+                simultaneous systems that players need to monitor.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Three-Layer Prestige</h4>
+              <p>How to design three stacked prestige layers where each one resets the previous layers'
+                progress. Season &rarr; Migration &rarr; Evolution demonstrates the escalating risk/reward
+                curve that keeps players engaged for weeks.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: RPG IDLE                                          -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="rpg-idle">RPG Idle &mdash; The Cross-Forge Showcase</h2>
+          <p>RPG Idle is the most ambitious of the four demos, and it exists to prove a point: Simple Idle Forge
+            can handle <em>anything</em>. This is a dark, soulslike RPG where warriors venture into combat zones
+            that drain their health and endurance while producing souls, crafting materials, and prestige
+            currencies. Every expedition costs something. Every reward is earned through sacrifice. The numbers
+            go up, but they also go down &mdash; and managing both sides of that equation is what makes RPG Idle
+            feel like an actual RPG rather than just another clicker with a fantasy skin.</p>
+          <p>The visual theme matches the tone: dark neumorphic panels with a deep crimson accent color (#A4133C)
+            that evokes blood, fire, and ancient power. The layout follows the Melvor Idle sidebar pattern, with
+            a permanent navigation panel on the left and tabbed content pages on the right &mdash; four pages
+            that players switch between without losing state (no destroying and recreating UI elements on tab
+            switches, which is a pattern worth studying).</p>
+          <p>But the real reason RPG Idle exists is to showcase the <strong>cross-forge ecosystem</strong>. If
+            you own other Simple Forge packages &mdash; Simple Quest Forge, Simple Enemy Forge, Simple Item Forge,
+            Simple Skill Forge, or Simple Attribute Forge &mdash; the RPG demo detects them at runtime and enriches
+            its interface with their data. Quests from Quest Forge appear as completable objectives. Enemies from
+            Enemy Forge populate the combat zone descriptions. Items from Item Forge show up as lootable rewards.
+            Skills from Skill Forge enhance your combat capabilities. And if you do not own any of these companion
+            packages, RPG Idle works perfectly on its own &mdash; it just displays a friendly checklist showing
+            which packages are available and what they would add.</p>
+
+          <h3>At a Glance</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td><strong>Genre</strong></td>
+                <td>Dark soulslike RPG with cross-forge integration</td>
+              </tr>
+              <tr>
+                <td><strong>Visual Theme</strong></td>
+                <td>Dark neumorphic with crimson (#A4133C) accent &mdash; soulslike aesthetic</td>
+              </tr>
+              <tr>
+                <td><strong>Layout</strong></td>
+                <td>Melvor-style sidebar + 4-page tabbed content (no destroy/create on tab switch)</td>
+              </tr>
+              <tr>
+                <td><strong>Scene</strong></td>
+                <td><code>Assets/Simple IDLE Forge/Scenes/SimpleIdleRPGScenes.unity</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>19 Resources</h3>
+          <p>The RPG's economy is organized around combat, crafting, and soul currencies:</p>
+          <p><strong>Combat Stats:</strong></p>
+          <ul>
+            <li><strong>Health</strong> &mdash; Drained by combat zone generators based on their Stamina Drain
+              numeric value. When Health drops too low, combat becomes dangerous.</li>
+            <li><strong>Focus</strong> &mdash; Mental resource consumed by runic and ritual activities.</li>
+            <li><strong>Endurance</strong> &mdash; Physical resource drained by combat and crafting. Limits how
+              many zones you can run simultaneously.</li>
+          </ul>
+          <p><strong>Soul Currencies:</strong></p>
+          <ul>
+            <li><strong>Souls</strong> &mdash; The primary currency, earned from combat zones. The beating heart
+              of the RPG economy.</li>
+            <li><strong>Humanity</strong> &mdash; A rare currency tied to the game's lore. Difficult to earn,
+              powerful when spent.</li>
+            <li><strong>Insight</strong> &mdash; Prestige currency from Awakening (Layer 1).</li>
+            <li><strong>Echoes</strong> &mdash; Prestige currency from Reincarnation (Layer 2).</li>
+            <li><strong>Void Essence</strong> &mdash; Prestige currency from Hollowing (Layer 3).</li>
+            <li><strong>Divine Spark</strong> &mdash; Prestige currency from Apotheosis (Layer 4). The ultimate
+              currency in the game.</li>
+          </ul>
+          <p><strong>Crafting Materials:</strong></p>
+          <ul>
+            <li><strong>Bone Shards</strong> &mdash; Harvested from defeated enemies at the Graveyard Patrol.</li>
+            <li><strong>Dark Essence</strong> &mdash; Collected from corrupted zones.</li>
+            <li><strong>Runic Fragments</strong> &mdash; Forged at the Runic Forge.</li>
+            <li><strong>Primordial Ash</strong> &mdash; Gathered from the deepest combat zones.</li>
+            <li><strong>Forgeite</strong> &mdash; A rare crafting material from the Ember Sanctum.</li>
+            <li><strong>Ember Resin</strong> &mdash; Processed material from bonfire rituals.</li>
+          </ul>
+          <p><strong>Progression Resources:</strong></p>
+          <ul>
+            <li><strong>Experience</strong> &mdash; Earned from combat and used for level-gated upgrades.</li>
+            <li><strong>Healing Draughts</strong> &mdash; Consumable resource for health recovery.</li>
+            <li><strong>Bonfire Kindling</strong> &mdash; Fuel for the Bonfire generator.</li>
+            <li><strong>Covenant Tokens</strong> &mdash; Earned from the Covenant Altar. Special faction currency.</li>
+          </ul>
+
+          <h3>14 Generators &mdash; Combat Zones + Crafting Stations + Passive Sources</h3>
+          <p>The generator system in RPG Idle models the full RPG experience: venturing into dangerous zones,
+            crafting powerful equipment, and maintaining passive resource flows.</p>
+          <p><strong>Combat Zones (Timer production &mdash; each expedition takes time):</strong></p>
+          <ul>
+            <li><strong>Graveyard Patrol</strong> &mdash; The introductory combat zone. Produces Souls and Bone
+              Shards. Low Stamina Drain, suitable for new characters.</li>
+            <li><strong>Cathedral Expedition</strong> &mdash; Mid-tier zone. Produces Souls, Dark Essence, and
+              Experience. Moderate Stamina Drain.</li>
+            <li><strong>Ironhold Raid</strong> &mdash; Advanced zone. Higher Souls output, produces Forgeite.
+              Significant Stamina Drain.</li>
+            <li><strong>Crimson Hunt</strong> &mdash; Elite zone. Produces Humanity and rare materials. Heavy
+              Stamina Drain &mdash; only viable with upgrades that mitigate combat costs.</li>
+            <li><strong>Abyssal Descent</strong> &mdash; The ultimate combat zone. Massive rewards, brutal Stamina
+              Drain. The endgame challenge that players build toward across multiple prestige cycles.</li>
+          </ul>
+          <p><strong>Crafting Stations (Timer production):</strong></p>
+          <ul>
+            <li><strong>Bone Workshop</strong> &mdash; Processes Bone Shards into usable materials.</li>
+            <li><strong>Runic Forge</strong> &mdash; Crafts Runic Fragments from raw materials.</li>
+            <li><strong>Ember Sanctum</strong> &mdash; Processes rare materials into Forgeite and Ember Resin.</li>
+            <li><strong>Training Grounds</strong> &mdash; Produces Experience through combat practice.</li>
+            <li><strong>Covenant Altar</strong> &mdash; Produces Covenant Tokens through ritual devotion.</li>
+          </ul>
+          <p><strong>Passive Generators (Continuous production):</strong></p>
+          <ul>
+            <li><strong>Hollow Farm</strong> &mdash; Continuously generates a trickle of Souls.</li>
+            <li><strong>Dark Ritual Site</strong> &mdash; Continuously generates Dark Essence.</li>
+            <li><strong>Abyss Well</strong> &mdash; Continuously generates Void Essence (very slowly).</li>
+            <li><strong>Bonfire</strong> &mdash; Continuously restores Health and provides Ember Resin. The central
+              safe haven of the RPG, consuming Bonfire Kindling as fuel.</li>
+          </ul>
+
+          <h3>Combat Drain &mdash; The Stamina Drain System</h3>
+          <p>What sets RPG Idle apart from every other demo is its <strong>combat drain mechanic</strong>.
+            Every combat zone generator has a "Stamina Drain" numeric value defined in its database entry.
+            When you level up combat zones, the total drain across all your active zones increases. This drain
+            is applied against your Health and Endurance resources, meaning that expanding your combat operations
+            has a real cost &mdash; you need to balance offense (more zones, higher levels) against defense
+            (healing upgrades, bonfire maintenance, drain reduction).</p>
+          <p>This mechanic was built entirely with the toolkit's existing features &mdash; generator-level
+            custom numerics, the runtime tick system, and the resource pool. No special code was written to
+            support it. The demo's runtime controller reads the Stamina Drain numeric from each generator's
+            database entry and applies it during the tick cycle. This is a powerful example of how custom
+            numerics on generators can model game mechanics that go far beyond simple production.</p>
+
+          <h3>28 Upgrades</h3>
+          <p>The upgrade system covers every aspect of the RPG:</p>
+          <ul>
+            <li><strong>4 Passive Boosts</strong> &mdash; Increase output from continuous generators.</li>
+            <li><strong>10 Speed Upgrades</strong> &mdash; Reduce expedition and crafting timer durations for
+              all ten timer-based generators.</li>
+            <li><strong>7 Automation Triggers</strong> &mdash; Enable auto-expedition and auto-crafting across
+              combat zones, crafting stations, and passive sources.</li>
+            <li><strong>7 Specialty Upgrades</strong> (Warrior Training, Sorcery Attunement, Covenant Blessing,
+              Dragonslayer Pact, Kindled Strength, Lord's Resolve, First Flame Remnant) &mdash; Powerful themed
+              upgrades that provide unique bonuses like drain reduction, global multipliers, and cross-system
+              synergies.</li>
+          </ul>
+
+          <h3>4 Prestige Layers: Awakening &rarr; Reincarnation &rarr; Hollowing &rarr; Apotheosis</h3>
+          <p>RPG Idle has the deepest prestige system of any demo, with <strong>four stacked layers</strong>
+            that provide months of progression depth:</p>
+          <ul>
+            <li><strong>Awakening</strong> &mdash; Your first death and rebirth. Resets generators and basic
+              resources, awards Insight. Insight buys permanent combat bonuses. Most players will Awaken
+              dozens of times before moving deeper.</li>
+            <li><strong>Reincarnation</strong> &mdash; A deeper reset that clears Awakening progress. Awards
+              Echoes &mdash; a more powerful currency that buys bonuses unavailable through Insight.
+              Requires significant Awakening investment to be worthwhile.</li>
+            <li><strong>Hollowing</strong> &mdash; A dangerous transformation that strips away almost everything.
+              Awards Void Essence, which provides multiplicative bonuses that stack on top of all previous
+              prestige bonuses. This is where the exponential power growth begins.</li>
+            <li><strong>Apotheosis</strong> &mdash; The final prestige layer. Complete transcendence. Resets
+              everything, awards Divine Spark &mdash; the rarest and most powerful currency in the game.
+              A single Divine Spark can provide bonuses that take hundreds of Awakenings to match. Reaching
+              Apotheosis is a genuine accomplishment that represents mastery of every system in the game.</li>
+          </ul>
+
+          <h3>35 Achievements</h3>
+          <p>The most extensive achievement set of any demo. Thirty-five milestones cover soul earning tiers
+            (five levels from first souls to soul god), material collection, combat zone mastery, production
+            rate targets, speed optimization, generator level milestones, prestige completions for all four
+            layers, covenant devotion, and hidden achievements for players who discover secret interactions
+            between systems.</p>
+
+          <h3>Cross-Forge Integration</h3>
+          <p>RPG Idle is the showcase for the <strong>Simple Forge ecosystem</strong>. The demo's runtime uses
+            reflection-based bridge detection to check which companion packages are installed in your project,
+            and it adapts its interface accordingly:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Companion Package</th>
+                <th>What RPG Idle Does With It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Simple Quest Forge</strong></td>
+                <td>Quest codes from your quest databases appear as completable objectives. Achievement
+                  conditions can reference quest completion states.</td>
+              </tr>
+              <tr>
+                <td><strong>Simple Enemy Forge</strong></td>
+                <td>Enemy and faction codes from your enemy databases populate combat zone descriptions
+                  and prerequisite conditions.</td>
+              </tr>
+              <tr>
+                <td><strong>Simple Item Forge</strong></td>
+                <td>Item codes from your item databases appear as lootable rewards. Loot table references
+                  enrich the generator output descriptions.</td>
+              </tr>
+              <tr>
+                <td><strong>Simple Skill Forge</strong></td>
+                <td>Skill codes from your skill databases enhance combat capabilities. Skill-based
+                  prerequisites can gate access to advanced combat zones.</td>
+              </tr>
+              <tr>
+                <td><strong>Simple Attribute Forge</strong></td>
+                <td>Attribute names appear for stat-based scaling. Character templates provide
+                  additional metadata for the RPG experience.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>If you do not own any companion packages, RPG Idle works perfectly on its own. On startup, the demo
+            displays a friendly upsell panel that shows a checklist of detected packages with green checkmarks
+            for installed packages and clear labels for packages that are not yet installed. This panel uses
+            a carousel-style forge picker that lets you browse what each companion package would add &mdash;
+            without being pushy or disruptive.</p>
+          <div class="callout info">
+            <strong>Zero Dependencies</strong>
+            The cross-forge integration uses runtime reflection to detect companion packages. There are no hard
+            dependencies, no compiler errors if a package is missing, and no configuration needed. Install a
+            companion forge, and RPG Idle picks it up automatically the next time you play. Remove it, and
+            RPG Idle gracefully falls back to standalone mode. This is the same bridge pattern that all five
+            forge wizards use in the editor.
+          </div>
+
+          <h3>What RPG Idle Teaches You</h3>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h4>Cross-Forge Ecosystem</h4>
+              <p>How to detect and integrate companion forge packages at runtime using reflection-based bridges.
+                No hard dependencies, no compiler errors, automatic detection. This is the pattern for building
+                games that grow as your toolkit collection expands.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Deep Prestige Hierarchies</h4>
+              <p>How to design four stacked prestige layers with escalating power curves. Awakening &rarr;
+                Reincarnation &rarr; Hollowing &rarr; Apotheosis demonstrates months of progression depth
+                in a single game.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Combat Drain Mechanics</h4>
+              <p>How to use custom numerics on generators to model combat costs, stamina drain, and resource
+                consumption. This pattern extends to any "generators that cost something to run" mechanic.</p>
+            </div>
+            <div class="feature-card">
+              <h4>Tabbed Page Containers</h4>
+              <p>How to build a multi-page UI where tab switching shows and hides pre-built page containers
+                instead of destroying and recreating them. Four pages, zero instantiation on switch, no state loss.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: DEMO COMPARISON TABLE                             -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="demo-comparison">Demo Comparison</h2>
+          <p>The following table provides a side-by-side comparison of all four demo games, making it easy to see
+            the scale and scope of each one at a glance. Use this to pick which demo to study first based on
+            what your own game needs.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Kingdom</th>
+                <th>Factory</th>
+                <th>Survival</th>
+                <th>RPG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Resources</strong></td>
+                <td>7</td>
+                <td>12</td>
+                <td>16</td>
+                <td>19</td>
+              </tr>
+              <tr>
+                <td><strong>Generators</strong></td>
+                <td>8</td>
+                <td>10</td>
+                <td>12</td>
+                <td>14</td>
+              </tr>
+              <tr>
+                <td><strong>Upgrades</strong></td>
+                <td>20</td>
+                <td>24</td>
+                <td>24</td>
+                <td>28</td>
+              </tr>
+              <tr>
+                <td><strong>Prestige Layers</strong></td>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td><strong>Achievements</strong></td>
+                <td>20</td>
+                <td>25</td>
+                <td>30</td>
+                <td>35</td>
+              </tr>
+              <tr>
+                <td><strong>Total Entries</strong></td>
+                <td>56</td>
+                <td>73</td>
+                <td>85</td>
+                <td>100</td>
+              </tr>
+              <tr>
+                <td><strong>Layout</strong></td>
+                <td>Centered column</td>
+                <td>Centered column</td>
+                <td>Sidebar + main</td>
+                <td>Sidebar + tabbed pages</td>
+              </tr>
+              <tr>
+                <td><strong>Visual Theme</strong></td>
+                <td>Dark navy + colorful</td>
+                <td>Maroon + gold</td>
+                <td>Neumorphic B&amp;W</td>
+                <td>Dark neumorphic crimson</td>
+              </tr>
+              <tr>
+                <td><strong>Unique Mechanic</strong></td>
+                <td>Pure idle loop</td>
+                <td>Supply chains</td>
+                <td>Resource decay</td>
+                <td>Combat drain</td>
+              </tr>
+              <tr>
+                <td><strong>Timer Generators</strong></td>
+                <td>No</td>
+                <td>Yes (7 of 10)</td>
+                <td>Yes (7 of 12)</td>
+                <td>Yes (10 of 14)</td>
+              </tr>
+              <tr>
+                <td><strong>Cross-Forge</strong></td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Yes (5 bridges)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Notice how the complexity scales deliberately across the four demos. Kingdom is the simplest &mdash;
+            7 resources, 1 prestige layer, all continuous production. RPG is the most complex &mdash; 19 resources,
+            4 prestige layers, combat drain, cross-forge integration. Each demo builds on the patterns established
+            by the ones before it, creating a natural learning progression from simple to advanced.</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: WHAT YOU CAN LEARN                                -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="what-you-can-learn">What You Can Learn</h2>
+          <p>The four demos are not just games to play &mdash; they are complete reference implementations that
+            teach you everything you need to know to build your own idle game with Simple Idle Forge. Here is
+            what you get access to when you study them:</p>
+
+          <h3>Complete Generated Databases</h3>
+          <p>Every demo's generated databases are included in the package under
+            <code>Assets/Simple IDLE Forge/Generated/</code>. You can open any database in the Unity Inspector
+            and see exactly how every resource, generator, upgrade, prestige layer, and achievement is configured.
+            The custom editors provide search, filtering, and pagination for easy browsing &mdash; even with
+            databases containing dozens of entries.</p>
+
+          <h3>JSON Source Data</h3>
+          <p>Every demo's original JSON source data is included. These are the exact JSON files that were fed into
+            the forge wizards' import system to create the databases. You can study the JSON structure, modify it,
+            and re-import it to see how changes affect the generated output. This is the fastest way to understand
+            the JSON workflow &mdash; start with a working example and experiment from there.</p>
+
+          <h3>Two UI Paradigms</h3>
+          <p>The demos demonstrate the two most popular UI layouts in idle game design:</p>
+          <ul>
+            <li><strong>Centered Column</strong> (Kingdom, Factory) &mdash; A single scrollable column, typically
+              900px wide, centered on screen. Clean, focused, mobile-friendly. This is the layout that Cookie
+              Clicker, Clicker Heroes, and most casual incrementals use.</li>
+            <li><strong>Sidebar + Main Content</strong> (Survival, RPG) &mdash; A permanent sidebar on the left
+              showing critical information (vital resources, navigation tabs) with a scrollable main content area
+              on the right. This is the layout that Melvor Idle, Idle Slayer, and more complex incrementals use.
+              It works best when your game has multiple simultaneous systems that players need to monitor.</li>
+          </ul>
+
+          <h3>Timer Production Examples</h3>
+          <p>Three of the four demos use timer-based generators alongside continuous ones. Factory Tycoon, Survival
+            Idle, and RPG Idle all demonstrate how to configure timer durations, how speed upgrades interact with
+            timers, and how visible progress bars create a more engaging experience than pure continuous production.
+            If your game uses the Adventure Capitalist timer model, these demos show you exactly how to set it up.</p>
+
+          <h3>Prestige Layer Scaling</h3>
+          <p>The demos provide examples of every prestige depth you might need:</p>
+          <ul>
+            <li><strong>1 layer</strong> (Kingdom) &mdash; The minimum viable prestige system. Simple, effective,
+              sufficient for casual games.</li>
+            <li><strong>2 layers</strong> (Factory) &mdash; The standard for mid-complexity idle games. The second
+              layer resets the first, creating a meta-progression.</li>
+            <li><strong>3 layers</strong> (Survival) &mdash; Deep enough for games with weeks of content. Each layer
+              introduces new currencies and bonuses.</li>
+            <li><strong>4 layers</strong> (RPG) &mdash; The maximum complexity demonstrated. Four stacked layers
+              provide months of progression for dedicated players.</li>
+          </ul>
+
+          <h3>Same Runtime Components Everywhere</h3>
+          <p>Despite looking completely different, all four demos use the <strong>exact same runtime components</strong>:
+            IdleResourcePool for resource tracking, IdleGeneratorManager for production and purchasing,
+            IdleUpgradeTracker for upgrade effects and prerequisites, IdlePrestigeManager for prestige resets and
+            permanent bonuses, IdleMilestoneTracker for achievement checking, IdleBuffManager for temporary boosts,
+            IdleProgressCalculator for offline progress, IdleStatisticsTracker for lifetime totals, and
+            IdleAutoPurchaser for automatic buying. The only difference between demos is the data they load and
+            the UI that displays it. This is the power of a data-driven architecture &mdash; your game logic is
+            completely separate from your game content.</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: USING A DEMO AS A STARTING POINT                  -->
+        <!-- ============================================================ -->
+        <div class="section">
+          <h2 id="starting-point">Using a Demo as a Starting Point</h2>
+          <p>The fastest way to build your own idle game with Simple Idle Forge is to start from the demo that
+            most closely matches your vision, study how it works, and then modify it to fit your design. Here
+            is the recommended workflow:</p>
+
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4>Pick the Closest Genre</h4>
+              <p>Look at the four demos and choose the one that best matches the kind of game you want to build.
+                Building a classic idle clicker? Start with Kingdom. Building a factory or crafting game? Start
+                with Factory Tycoon. Building a survival or colony management game? Start with Survival Idle.
+                Building an RPG, adventure, or combat-focused idle game? Start with RPG Idle. You are not locked
+                into the demo's theme &mdash; you are borrowing its structure, its progression curve, and its
+                feature set as a starting point.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4>Study the JSON Source Data</h4>
+              <p>Open the demo's JSON source files and read through them carefully. Pay attention to how resources
+                are named and categorized, how generator costs scale, how upgrades reference specific generators
+                and resources, how prestige formulas are configured, and how achievement conditions check against
+                game state. The JSON files are the complete blueprint for the demo's game design &mdash; every
+                number, every relationship, every progression curve is defined there.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4>Modify and Re-Import</h4>
+              <p>Make a copy of the demo's JSON files. Change the resource names to match your theme. Adjust the
+                generator costs and production rates to match your intended pacing. Add new upgrades, remove ones
+                you do not need, and tweak the prestige formulas. Then import your modified JSON back into the
+                forge wizards and generate new databases. You now have a custom idle game built on a proven
+                foundation, created without writing any code.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h4>Swap the Theme</h4>
+              <p>The demo's visual theme is just UI styling &mdash; colors, fonts, layout. The game logic and
+                data are completely independent. You can take the Factory Tycoon's supply chain structure and
+                wrap it in a medieval blacksmithing theme. You can take the Survival Idle's decay mechanics and
+                apply them to a space colony game. You can take the RPG Idle's four-layer prestige system and
+                use it for a farming simulator. The data defines the game; the UI is just a skin.</p>
+            </div>
+          </div>
+
+          <div class="callout tip">
+            <strong>Tip: Start Small, Then Expand</strong>
+            Even if your final game is as complex as RPG Idle, consider starting from Simple Kingdom and adding
+            complexity one layer at a time. Get the core loop working first (resources + generators + upgrades),
+            then add prestige, then achievements, then timer production, then decay mechanics. Each demo represents
+            a different level of complexity, and stepping through them in order is the fastest way to build
+            confidence with the toolkit.
+          </div>
+
+          <div class="callout info">
+            <strong>All Demos Use the Same Toolkit</strong>
+            Every feature you see in any demo is available to your project. There are no locked features, no
+            premium tiers, no "demo only" capabilities. The same five forge wizards, the same JSON workflow, the
+            same runtime components, the same offline progress calculator, the same cost scaling formulas, the
+            same prestige system, the same achievement tracker &mdash; everything that powers the demos is the
+            exact same toolkit you use to build your own game. What you see is what you get.
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <div class="footer">
+      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
+      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
+    </div>
+
+  </div>
+
+</body>
+</html>

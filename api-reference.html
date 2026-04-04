@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference - Simple Idle Forge</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <div class="format-selector" id="top">
+      <span class="format-label">View Format:</span>
+      <a href="index.html" class="format-link active">Multi-Page</a>
+      <a href="single-page.html" class="format-link">Single Page</a>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick Start</a></li>
+        <li><a href="resource-forge.html">Resources</a></li>
+        <li><a href="generator-forge.html">Generators</a></li>
+        <li><a href="upgrade-forge.html">Upgrades</a></li>
+        <li><a href="prestige-forge.html">Prestige</a></li>
+        <li><a href="achievement-forge.html">Achievements</a></li>
+        <li><a href="schema-export.html">JSON Workflow</a></li>
+        <li><a href="api-reference.html" class="active">API Reference</a></li>
+        <li><a href="demos.html">Demos</a></li>
+        <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>API Reference</h1>
+      <p class="tagline">Complete runtime C# API for Simple Idle Forge.</p>
+      <p class="sub-tagline">
+        Every class, method, event, and enum in the <code>SimpleIdleForge</code> namespace &mdash;
+        with verified signatures, working code examples, and integration patterns.
+      </p>
+    </div>
+
+    <div class="page-layout">
+      <aside class="toc">
+        <h3>On This Page</h3>
+        <ul>
+          <li><a href="#getting-started">Getting Started with Code</a></li>
+          <li><a href="#idle-resource-pool">IdleResourcePool</a></li>
+          <li><a href="#idle-generator-manager">IdleGeneratorManager</a></li>
+          <li><a href="#idle-upgrade-tracker">IdleUpgradeTracker</a></li>
+          <li><a href="#idle-prestige-manager">IdlePrestigeManager</a></li>
+          <li><a href="#idle-milestone-tracker">IdleMilestoneTracker</a></li>
+          <li><a href="#idle-buff-manager">IdleBuffManager</a></li>
+          <li><a href="#idle-progress-calculator">IdleProgressCalculator</a></li>
+          <li><a href="#idle-auto-purchaser">IdleAutoPurchaser</a></li>
+          <li><a href="#idle-statistics-tracker">IdleStatisticsTracker</a></li>
+          <li><a href="#static-utilities">Static Utilities</a></li>
+          <li><a href="#snapshot-serialization">Snapshot Serialization</a></li>
+          <li><a href="#api-hook-interfaces">API Hook Interfaces</a></li>
+          <li><a href="#events-reference">Events Reference</a></li>
+          <li><a href="#enums-reference">Enums Reference</a></li>
+        </ul>
+      </aside>
+      <main class="content">
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: GETTING STARTED WITH CODE                         -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="getting-started">Getting Started with Code</h2>
+          <p>This page is for developers who want to write C# code to integrate Simple Idle Forge's
+            runtime components into their game. If you are using the no-code wizard workflow exclusively,
+            you do not need this page &mdash; the forges handle everything. But if you want custom game
+            controllers, UI integration, save/load systems, or advanced features, this is your complete
+            reference.</p>
+          <p>All runtime classes are pure C# &mdash; not MonoBehaviours. You create them in your own
+            game controller and manage their lifecycle. Every class lives in the
+            <code>SimpleIdleForge</code> namespace.</p>
+          <h3>The Basic Game Controller Pattern</h3>
+          <p>Here is the standard pattern for wiring everything together. Your MonoBehaviour holds
+            references to the generated ScriptableObject databases (assigned in the Inspector), creates
+            the runtime trackers in <code>Start()</code>, and ticks them in <code>Update()</code>.</p>
+<pre><code>using SimpleIdleForge;
+using UnityEngine;
+using System;
+using System.Collections.Generic;
+
+public class MyIdleGame : MonoBehaviour
+{
+    [Header("Databases")]
+    public ScriptableObject[] resourceDatabases;
+    public ScriptableObject[] generatorDatabases;
+    public ScriptableObject[] upgradeDatabases;
+    public ScriptableObject[] prestigeDatabases;
+    public ScriptableObject[] achievementDatabases;
+
+    IdleResourcePool resourcePool;
+    IdleGeneratorManager generatorManager;
+    IdleUpgradeTracker upgradeTracker;
+    IdlePrestigeManager prestigeManager;
+    IdleMilestoneTracker milestoneTracker;
+    List&lt;IdleBonus&gt; bonusCache = new List&lt;IdleBonus&gt;();
+
+    void Start()
+    {
+        // Cast databases to interfaces
+        var resSources = new List&lt;IIdleResourceDataSource&gt;();
+        foreach (var db in resourceDatabases)
+            if (db is IIdleResourceDataSource src) resSources.Add(src);
+
+        var genSources = new List&lt;IIdleGeneratorDataSource&gt;();
+        foreach (var db in generatorDatabases)
+            if (db is IIdleGeneratorDataSource src) genSources.Add(src);
+
+        var upgSources = new List&lt;IIdleUpgradeDataSource&gt;();
+        foreach (var db in upgradeDatabases)
+            if (db is IIdleUpgradeDataSource src) upgSources.Add(src);
+
+        var presSources = new List&lt;IIdlePrestigeDataSource&gt;();
+        foreach (var db in prestigeDatabases)
+            if (db is IIdlePrestigeDataSource src) presSources.Add(src);
+
+        var mileSources = new List&lt;IIdleMilestoneDataSource&gt;();
+        foreach (var db in achievementDatabases)
+            if (db is IIdleMilestoneDataSource src) mileSources.Add(src);
+
+        // Initialize trackers
+        resourcePool = new IdleResourcePool();
+        resourcePool.Initialize(resSources);
+
+        generatorManager = new IdleGeneratorManager();
+        generatorManager.Initialize(genSources);
+
+        upgradeTracker = new IdleUpgradeTracker();
+        upgradeTracker.Initialize(upgSources);
+
+        prestigeManager = new IdlePrestigeManager();
+        prestigeManager.Initialize(presSources);
+
+        milestoneTracker = new IdleMilestoneTracker();
+        milestoneTracker.Initialize(mileSources);
+
+        // Apply starting amounts
+        foreach (var code in resourcePool.GetAllCodes())
+        {
+            var def = resourcePool.GetDefinition(code);
+            if (def.HasValue &amp;&amp; def.Value.startingAmount &gt; 0)
+                resourcePool.SetAmount(code, def.Value.startingAmount);
+        }
+    }
+
+    void Update()
+    {
+        float dt = Time.deltaTime;
+
+        // Collect global bonuses from all sources
+        bonusCache.Clear();
+        upgradeTracker.CollectBonusesForTarget("", bonusCache);
+        prestigeManager.CollectBonusesForTarget("", bonusCache);
+        milestoneTracker.CollectBonusesForTarget("", bonusCache);
+
+        // Tick generators (produces resources)
+        generatorManager.Tick(dt, resourcePool, bonusCache);
+
+        // Auto-collect timer generators
+        foreach (var code in generatorManager.GetAllCodes())
+        {
+            if (generatorManager.IsTimerReady(code))
+                generatorManager.CollectTimer(code, resourcePool, bonusCache);
+        }
+
+        // Periodically check conditions (every 0.5s, not every frame)
+        generatorManager.CheckUnlockConditions(GetValueProvider());
+        milestoneTracker.CheckAll(GetValueProvider(), resourcePool);
+    }
+
+    Func&lt;IdleConditionType, string, double&gt; GetValueProvider()
+    {
+        return (type, code) =&gt;
+        {
+            switch (type)
+            {
+                case IdleConditionType.ResourceAmount:
+                    return resourcePool.GetAmount(code);
+                case IdleConditionType.GeneratorLevel:
+                    return generatorManager.GetLevel(code);
+                case IdleConditionType.UpgradePurchased:
+                    return upgradeTracker.GetPurchaseCount(code);
+                case IdleConditionType.PrestigeCount:
+                    return prestigeManager.GetPrestigeCount(code);
+                default: return 0;
+            }
+        };
+    }
+}</code></pre>
+          <p>The rest of this page documents every class, method, and event in detail.</p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: IdleResourcePool                                  -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-resource-pool">IdleResourcePool</h2>
+          <p>Tracks current resource amounts at runtime. Initialize with one or more databases, then
+            add, remove, or set amounts. Respects caps and fires events on changes. This is the
+            foundation &mdash; every other tracker interacts with it.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnResourceChanged</code></td>
+                <td><code>Action&lt;string, double, double&gt;</code></td>
+                <td>Fired whenever a resource amount changes. Args: resourceCode, oldAmount, newAmount.</td>
+              </tr>
+              <tr>
+                <td><code>OnCapReached</code></td>
+                <td><code>Action&lt;string, double&gt;</code></td>
+                <td>Fired when a resource reaches its cap. Args: resourceCode, capAmount.</td>
+              </tr>
+              <tr>
+                <td><code>OnResourceDepleted</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>Fired when a resource reaches zero. Args: resourceCode.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Initialize(IIdleResourceDataSource dataSource)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from a single database. All resources are added with their startingAmount.</td>
+              </tr>
+              <tr>
+                <td><code>Initialize(IEnumerable&lt;IIdleResourceDataSource&gt; dataSources)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from multiple databases (merged, deduped by code).</td>
+              </tr>
+              <tr>
+                <td><code>GetAmount(string resourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Current amount. Returns 0 if the resource code is unknown.</td>
+              </tr>
+              <tr>
+                <td><code>HasResource(string resourceCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether a resource exists in the pool.</td>
+              </tr>
+              <tr>
+                <td><code>GetDefinition(string resourceCode)</code></td>
+                <td><code>IdleResourceDefinition?</code></td>
+                <td>The full definition struct, or null if not found.</td>
+              </tr>
+              <tr>
+                <td><code>GetAllCodes()</code></td>
+                <td><code>IEnumerable&lt;string&gt;</code></td>
+                <td>All resource codes in the pool.</td>
+              </tr>
+              <tr>
+                <td><code>GetCap(string resourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Cap value for a resource. Returns 0 if unlimited (no cap).</td>
+              </tr>
+              <tr>
+                <td><code>GetFillRatio(string resourceCode)</code></td>
+                <td><code>float</code></td>
+                <td>Fill ratio 0.0&ndash;1.0. Returns 0 if no cap is set.</td>
+              </tr>
+              <tr>
+                <td><code>CanAfford(string resourceCode, double cost)</code></td>
+                <td><code>bool</code></td>
+                <td>Single-resource affordability check.</td>
+              </tr>
+              <tr>
+                <td><code>CanAffordAll(IEnumerable&lt;KeyValuePair&lt;string, double&gt;&gt; costs)</code></td>
+                <td><code>bool</code></td>
+                <td>Multi-resource affordability check. All costs must be affordable.</td>
+              </tr>
+              <tr>
+                <td><code>GetCapEfficiency(string resourceCode)</code></td>
+                <td><code>float</code></td>
+                <td>Production efficiency at current fill level (from IdleCapBehavior). Returns 1.0 if no cap behavior.</td>
+              </tr>
+              <tr>
+                <td><code>Add(string resourceCode, double amount)</code></td>
+                <td><code>double</code></td>
+                <td>Add to a resource. Returns actual amount added (may be less due to cap).</td>
+              </tr>
+              <tr>
+                <td><code>Remove(string resourceCode, double amount)</code></td>
+                <td><code>double</code></td>
+                <td>Remove from a resource. Cannot go below 0. Returns actual amount removed.</td>
+              </tr>
+              <tr>
+                <td><code>SetAmount(string resourceCode, double amount)</code></td>
+                <td><code>void</code></td>
+                <td>Set an exact amount. Respects cap and 0 floor.</td>
+              </tr>
+              <tr>
+                <td><code>TrySpend(string resourceCode, double cost)</code></td>
+                <td><code>bool</code></td>
+                <td>Spend if affordable. Returns false if not enough.</td>
+              </tr>
+              <tr>
+                <td><code>TrySpendAll(IEnumerable&lt;KeyValuePair&lt;string, double&gt;&gt; costs)</code></td>
+                <td><code>bool</code></td>
+                <td>Atomic multi-resource spend. Checks all first, then deducts all. Returns false if any cost cannot be met.</td>
+              </tr>
+              <tr>
+                <td><code>ResetToStarting(string resourceCode)</code></td>
+                <td><code>void</code></td>
+                <td>Reset a single resource to its definition's startingAmount.</td>
+              </tr>
+              <tr>
+                <td><code>ResetAll()</code></td>
+                <td><code>void</code></td>
+                <td>Reset all resources to their starting amounts.</td>
+              </tr>
+              <tr>
+                <td><code>CreateSnapshot()</code></td>
+                <td><code>IdleResourcePoolSnapshot</code></td>
+                <td>Create a serializable snapshot of all resource amounts for save/load.</td>
+              </tr>
+              <tr>
+                <td><code>RestoreFromSnapshot(IdleResourcePoolSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Restore resource amounts from a snapshot. Unknown codes are ignored.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Usage Example</h3>
+<pre><code>// Check if the player can afford a custom purchase
+if (resourcePool.CanAfford("GOLD", 5000) &amp;&amp; resourcePool.CanAfford("GEMS", 10))
+{
+    resourcePool.Remove("GOLD", 5000);
+    resourcePool.Remove("GEMS", 10);
+    // Grant the item...
+}
+
+// Or use the atomic multi-resource spend
+var costs = new Dictionary&lt;string, double&gt; { { "GOLD", 5000 }, { "GEMS", 10 } };
+if (resourcePool.TrySpendAll(costs))
+{
+    // Both resources deducted atomically
+}
+
+// Listen for events
+resourcePool.OnResourceChanged += (code, oldVal, newVal) =&gt;
+{
+    Debug.Log($"{code}: {oldVal} -> {newVal}");
+    UpdateResourceUI(code, newVal);
+};
+
+resourcePool.OnCapReached += (code, cap) =&gt;
+{
+    ShowNotification($"{code} is full! ({cap})");
+};
+
+// Cap efficiency query for UI
+float efficiency = resourcePool.GetCapEfficiency("ENERGY");
+// 1.0 = full production, 0.5 = half production, 0.0 = stopped</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: IdleGeneratorManager                              -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-generator-manager">IdleGeneratorManager</h2>
+          <p>Tracks generator levels, handles purchases, evaluates prerequisites, and ticks production.
+            Supports both Continuous (per-frame) and Timer (batch) production modes. The workhorse of any
+            idle game.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnGeneratorLevelChanged</code></td>
+                <td><code>Action&lt;string, int, int&gt;</code></td>
+                <td>Fired when a generator is purchased or leveled. Args: generatorCode, oldLevel, newLevel.</td>
+              </tr>
+              <tr>
+                <td><code>OnGeneratorUnlocked</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>Fired when a generator is unlocked. Args: generatorCode.</td>
+              </tr>
+              <tr>
+                <td><code>OnMilestoneReached</code></td>
+                <td><code>Action&lt;string, IdleGeneratorMilestone&gt;</code></td>
+                <td>Fired when a generator milestone threshold is crossed. Args: generatorCode, milestone.</td>
+              </tr>
+              <tr>
+                <td><code>OnGeneratorAutomated</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>Fired when a generator becomes automated. Args: generatorCode.</td>
+              </tr>
+              <tr>
+                <td><code>OnTimerCompleted</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>Fired when a Timer-mode generator completes a cycle. Args: generatorCode.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Initialize(IIdleGeneratorDataSource dataSource)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from a single generator database.</td>
+              </tr>
+              <tr>
+                <td><code>Initialize(IEnumerable&lt;IIdleGeneratorDataSource&gt; dataSources)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from multiple databases (merged, deduped by code).</td>
+              </tr>
+              <tr>
+                <td><code>GetLevel(string generatorCode)</code></td>
+                <td><code>int</code></td>
+                <td>Current level. Returns 0 if unknown.</td>
+              </tr>
+              <tr>
+                <td><code>IsUnlocked(string generatorCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether the generator is unlocked (prerequisites met).</td>
+              </tr>
+              <tr>
+                <td><code>IsAutomated(string generatorCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether the generator is automated.</td>
+              </tr>
+              <tr>
+                <td><code>GetDefinition(string generatorCode)</code></td>
+                <td><code>IdleGeneratorDefinition?</code></td>
+                <td>The full definition struct, or null if not found.</td>
+              </tr>
+              <tr>
+                <td><code>GetAllCodes()</code></td>
+                <td><code>IReadOnlyList&lt;string&gt;</code></td>
+                <td>All generator codes.</td>
+              </tr>
+              <tr>
+                <td><code>HasGenerator(string generatorCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether a generator exists in the manager.</td>
+              </tr>
+              <tr>
+                <td><code>GetBaseProduction(string generatorCode, string resourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Base production per second for a generator at its current level for a specific resource. Does NOT include bonuses.</td>
+              </tr>
+              <tr>
+                <td><code>GetNextLevelCost(string generatorCode, string costResourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Cost to buy the next level for a specific resource cost entry.</td>
+              </tr>
+              <tr>
+                <td><code>CanAfford(string generatorCode, Func&lt;string, double&gt; getResourceAmount)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if a single level purchase is affordable across all cost entries.</td>
+              </tr>
+              <tr>
+                <td><code>GetMaxAffordableLevels(string generatorCode, Func&lt;string, double&gt; getResourceAmount)</code></td>
+                <td><code>int</code></td>
+                <td>Maximum levels the player can buy right now.</td>
+              </tr>
+              <tr>
+                <td><code>GetNextMilestoneLevel(string generatorCode)</code></td>
+                <td><code>int</code></td>
+                <td>Next milestone level threshold, or -1 if no more milestones.</td>
+              </tr>
+              <tr>
+                <td><code>Buy(string generatorCode, IdleResourcePool resourcePool)</code></td>
+                <td><code>bool</code></td>
+                <td>Buy one level. Deducts costs from resource pool. Returns true if successful.</td>
+              </tr>
+              <tr>
+                <td><code>BuyLevels(string generatorCode, int count, IdleResourcePool resourcePool)</code></td>
+                <td><code>bool</code></td>
+                <td>Buy multiple levels. Deducts total costs atomically. Returns true if successful.</td>
+              </tr>
+              <tr>
+                <td><code>BuyMax(string generatorCode, IdleResourcePool resourcePool)</code></td>
+                <td><code>int</code></td>
+                <td>Buy the maximum affordable levels. Returns number of levels purchased.</td>
+              </tr>
+              <tr>
+                <td><code>SetLevel(string generatorCode, int level)</code></td>
+                <td><code>void</code></td>
+                <td>Set a generator's level directly (for save/load or cheats).</td>
+              </tr>
+              <tr>
+                <td><code>Unlock(string generatorCode)</code></td>
+                <td><code>void</code></td>
+                <td>Unlock a generator manually (bypassing prerequisites).</td>
+              </tr>
+              <tr>
+                <td><code>SetAutomated(string generatorCode, bool value = true)</code></td>
+                <td><code>void</code></td>
+                <td>Set a generator as automated (or remove automation).</td>
+              </tr>
+              <tr>
+                <td><code>CheckUnlockConditions(Func&lt;IdleConditionType, string, double&gt; valueProvider)</code></td>
+                <td><code>void</code></td>
+                <td>Evaluate prerequisites against current game state and unlock qualifying generators.</td>
+              </tr>
+              <tr>
+                <td><code>Tick(float deltaSeconds, IdleResourcePool resourcePool, List&lt;IdleBonus&gt; bonusCache = null)</code></td>
+                <td><code>void</code></td>
+                <td>Tick all generators: add production to the resource pool for a time delta. Handles both Continuous and Timer modes.</td>
+              </tr>
+              <tr>
+                <td><code>GetTimerProgress(string code)</code></td>
+                <td><code>float</code></td>
+                <td>Timer progress 0.0&ndash;1.0 for UI progress bars. Returns 0 for Continuous generators.</td>
+              </tr>
+              <tr>
+                <td><code>IsTimerReady(string code)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether a Timer-mode generator has completed its cycle and is ready for manual collection.</td>
+              </tr>
+              <tr>
+                <td><code>CollectTimer(string code, IdleResourcePool resourcePool, List&lt;IdleBonus&gt; bonusCache = null)</code></td>
+                <td><code>bool</code></td>
+                <td>Manually collect a completed timer cycle. Returns true if collection happened.</td>
+              </tr>
+              <tr>
+                <td><code>GetEffectiveInterval(string code)</code></td>
+                <td><code>double</code></td>
+                <td>Effective interval in seconds for a Timer-mode generator, accounting for Speed bonuses.</td>
+              </tr>
+              <tr>
+                <td><code>ResetGenerator(string generatorCode)</code></td>
+                <td><code>void</code></td>
+                <td>Reset a single generator to level 0 and re-evaluate its locked state.</td>
+              </tr>
+              <tr>
+                <td><code>ResetAll()</code></td>
+                <td><code>void</code></td>
+                <td>Reset all generators to level 0 and locked state.</td>
+              </tr>
+              <tr>
+                <td><code>CreateSnapshot()</code></td>
+                <td><code>IdleGeneratorManagerSnapshot</code></td>
+                <td>Create a snapshot for save/load.</td>
+              </tr>
+              <tr>
+                <td><code>RestoreFromSnapshot(IdleGeneratorManagerSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Restore from a snapshot.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Important: CanAfford Signature</h3>
+          <p><code>CanAfford</code> takes a <code>Func&lt;string, double&gt;</code> delegate, not an
+            <code>IdleResourcePool</code> directly. This keeps the generator manager decoupled from any
+            specific resource source. The standard usage pattern is:</p>
+<pre><code>// Standard usage with IdleResourcePool
+bool canBuy = generatorManager.CanAfford("MINE", code =&gt; resourcePool.GetAmount(code));
+
+// Or with a shorthand lambda
+bool canBuy = generatorManager.CanAfford("MINE", resourcePool.GetAmount);</code></pre>
+
+          <h3>Timer Production Example</h3>
+          <p>Timer-mode generators (Adventure Capitalist style) produce in batches instead of
+            continuously. Automated timers collect automatically. Non-automated timers wait for
+            manual collection.</p>
+<pre><code>// Update timer progress bar UI
+float progress = generatorManager.GetTimerProgress("STEEL_FOUNDRY");
+mySlider.value = progress; // 0.0 to 1.0
+
+// Check if timer batch is ready
+if (generatorManager.IsTimerReady("STEEL_FOUNDRY"))
+    generatorManager.CollectTimer("STEEL_FOUNDRY", resourcePool, bonusCache);
+
+// Get effective interval (accounts for Speed bonuses)
+double interval = generatorManager.GetEffectiveInterval("STEEL_FOUNDRY");
+// Display: "12.0s per cycle" or faster with speed upgrades</code></pre>
+
+          <h3>Buy Max Example</h3>
+<pre><code>// Buy as many levels as the player can afford
+int levelsBought = generatorManager.BuyMax("MINE", resourcePool);
+if (levelsBought &gt; 0)
+    Debug.Log($"Bought {levelsBought} levels of MINE");
+
+// Or buy a specific number of levels
+if (generatorManager.BuyLevels("MINE", 10, resourcePool))
+    Debug.Log("Bought 10 levels of MINE");</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: IdleUpgradeTracker                                -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-upgrade-tracker">IdleUpgradeTracker</h2>
+          <p>Tracks upgrade purchase counts, evaluates prerequisites, handles cost deduction, and
+            fires special events for Automate, Unlock, and ResourceGrant effect types. Supports
+            both one-time and repeatable upgrades.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnUpgradePurchased</code></td>
+                <td><code>Action&lt;string, int&gt;</code></td>
+                <td>Fired when an upgrade is purchased. Args: upgradeCode, newPurchaseCount.</td>
+              </tr>
+              <tr>
+                <td><code>OnAutomatorPurchased</code></td>
+                <td><code>Action&lt;string, string&gt;</code></td>
+                <td>Fired when an Automate-type upgrade is purchased. Args: upgradeCode, targetCode.</td>
+              </tr>
+              <tr>
+                <td><code>OnUnlockPurchased</code></td>
+                <td><code>Action&lt;string, string&gt;</code></td>
+                <td>Fired when an Unlock-type upgrade is purchased. Args: upgradeCode, targetCode.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Initialize(IIdleUpgradeDataSource dataSource)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from a single upgrade database.</td>
+              </tr>
+              <tr>
+                <td><code>Initialize(IEnumerable&lt;IIdleUpgradeDataSource&gt; dataSources)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from multiple databases (merged, deduped by code).</td>
+              </tr>
+              <tr>
+                <td><code>GetPurchaseCount(string upgradeCode)</code></td>
+                <td><code>int</code></td>
+                <td>Number of times this upgrade has been purchased. 0 if unknown.</td>
+              </tr>
+              <tr>
+                <td><code>IsPurchased(string upgradeCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether this upgrade has been purchased at least once.</td>
+              </tr>
+              <tr>
+                <td><code>IsMaxed(string upgradeCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether this upgrade has reached its maxPurchases limit. False if unlimited (maxPurchases &lt;= 0).</td>
+              </tr>
+              <tr>
+                <td><code>CanPurchase(string upgradeCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether this upgrade can be purchased (not maxed out).</td>
+              </tr>
+              <tr>
+                <td><code>GetDefinition(string upgradeCode)</code></td>
+                <td><code>IdleUpgradeDefinition?</code></td>
+                <td>The full definition struct, or null if not found.</td>
+              </tr>
+              <tr>
+                <td><code>GetAllCodes()</code></td>
+                <td><code>IReadOnlyList&lt;string&gt;</code></td>
+                <td>All upgrade codes.</td>
+              </tr>
+              <tr>
+                <td><code>HasUpgrade(string upgradeCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether an upgrade exists in the tracker.</td>
+              </tr>
+              <tr>
+                <td><code>ArePrerequisitesMet(string upgradeCode, Func&lt;IdleConditionType, string, double&gt; valueProvider)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if all prerequisites for an upgrade are met.</td>
+              </tr>
+              <tr>
+                <td><code>CanAfford(string upgradeCode, Func&lt;string, double&gt; getResourceAmount)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if an upgrade is affordable (all cost entries).</td>
+              </tr>
+              <tr>
+                <td><code>Purchase(string upgradeCode, IdleResourcePool resourcePool)</code></td>
+                <td><code>bool</code></td>
+                <td>Purchase an upgrade. Deducts costs, increments count, fires events, handles special effects (Automate/Unlock/ResourceGrant). Returns true if successful.</td>
+              </tr>
+              <tr>
+                <td><code>SetPurchaseCount(string upgradeCode, int count)</code></td>
+                <td><code>void</code></td>
+                <td>Set purchase count directly (for save/load).</td>
+              </tr>
+              <tr>
+                <td><code>ResetAll()</code></td>
+                <td><code>void</code></td>
+                <td>Reset all purchase counts to 0.</td>
+              </tr>
+              <tr>
+                <td><code>ResetWhere(Func&lt;IdleUpgradeDefinition, bool&gt; shouldReset)</code></td>
+                <td><code>void</code></td>
+                <td>Reset only upgrades matching a predicate. Useful for selective prestige resets.</td>
+              </tr>
+              <tr>
+                <td><code>CollectBonusesForTarget(string targetCode, List&lt;IdleBonus&gt; output)</code></td>
+                <td><code>void</code></td>
+                <td>Collect all active bonuses from purchased upgrades for a target. Feed into IdleBonusResolver.</td>
+              </tr>
+              <tr>
+                <td><code>CreateSnapshot()</code></td>
+                <td><code>IdleUpgradeTrackerSnapshot</code></td>
+                <td>Create a snapshot for save/load.</td>
+              </tr>
+              <tr>
+                <td><code>RestoreFromSnapshot(IdleUpgradeTrackerSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Restore from a snapshot.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Purchase Example</h3>
+<pre><code>string code = "MINE_BOOST";
+if (!upgradeTracker.IsMaxed(code)
+    &amp;&amp; upgradeTracker.CanAfford(code, c =&gt; resourcePool.GetAmount(c))
+    &amp;&amp; upgradeTracker.ArePrerequisitesMet(code, GetValueProvider()))
+{
+    upgradeTracker.Purchase(code, resourcePool);
+    // Costs deducted, effect applied, events fired
+}</code></pre>
+
+          <h3>Selective Prestige Reset</h3>
+<pre><code>// Reset all upgrades EXCEPT those targeting "PRESTIGE_POINTS"
+upgradeTracker.ResetWhere(def =&gt; def.targetCode != "PRESTIGE_POINTS");
+
+// Reset all upgrades except those with the Automate effect type
+upgradeTracker.ResetWhere(def =&gt; def.effectType != IdleBonusType.Automate);</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: IdlePrestigeManager                               -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-prestige-manager">IdlePrestigeManager</h2>
+          <p>Manages prestige layers: counts, total currency earned, reward calculations, reset rule
+            execution, and permanent bonus collection. The prestige loop &mdash; reset progress in
+            exchange for permanent bonuses &mdash; is the core progression mechanic of most idle games.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnPrestigeExecuted</code></td>
+                <td><code>Action&lt;string, double&gt;</code></td>
+                <td>Fired when a prestige is executed. Args: prestigeCode, pointsEarned.</td>
+              </tr>
+              <tr>
+                <td><code>OnPrestigeAvailable</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>Fired when a prestige becomes available (minimum met). Args: prestigeCode.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Initialize(IIdlePrestigeDataSource dataSource)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from a single prestige database.</td>
+              </tr>
+              <tr>
+                <td><code>Initialize(IEnumerable&lt;IIdlePrestigeDataSource&gt; dataSources)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from multiple databases (merged, deduped by code).</td>
+              </tr>
+              <tr>
+                <td><code>GetPrestigeCount(string prestigeCode)</code></td>
+                <td><code>int</code></td>
+                <td>Number of times this prestige has been executed.</td>
+              </tr>
+              <tr>
+                <td><code>GetTotalCurrencyEarned(string prestigeCode)</code></td>
+                <td><code>double</code></td>
+                <td>Total prestige currency earned across all resets for this layer.</td>
+              </tr>
+              <tr>
+                <td><code>HasPrestiged(string prestigeCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether the player has prestiged at least once.</td>
+              </tr>
+              <tr>
+                <td><code>GetDefinition(string prestigeCode)</code></td>
+                <td><code>IdlePrestigeDefinition?</code></td>
+                <td>The full definition struct, or null if not found.</td>
+              </tr>
+              <tr>
+                <td><code>GetAllCodes()</code></td>
+                <td><code>IReadOnlyList&lt;string&gt;</code></td>
+                <td>All prestige layer codes.</td>
+              </tr>
+              <tr>
+                <td><code>HasPrestige(string prestigeCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether a prestige layer exists in the manager.</td>
+              </tr>
+              <tr>
+                <td><code>CanPrestige(string prestigeCode, double currentSourceAmount)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if prestige is available (source amount meets minimum and would earn points).</td>
+              </tr>
+              <tr>
+                <td><code>GetPotentialReward(string prestigeCode, double currentSourceAmount)</code></td>
+                <td><code>double</code></td>
+                <td>Get the potential reward without executing prestige.</td>
+              </tr>
+              <tr>
+                <td><code>GetNetGain(string prestigeCode, double currentSourceAmount)</code></td>
+                <td><code>double</code></td>
+                <td>Get the net gain (potential minus already earned total).</td>
+              </tr>
+              <tr>
+                <td><code>CheckAvailability(Func&lt;string, double&gt; getResourceAmount)</code></td>
+                <td><code>void</code></td>
+                <td>Check all prestige layers and fire OnPrestigeAvailable events for those that qualify.</td>
+              </tr>
+              <tr>
+                <td><code>ExecutePrestige(string prestigeCode, IdleResourcePool resources, IdleGeneratorManager generators, IdleUpgradeTracker upgrades)</code></td>
+                <td><code>double</code></td>
+                <td>Execute prestige: calculate reward, apply reset rules, grant prestige currency. Returns points earned, or 0 if prestige failed.</td>
+              </tr>
+              <tr>
+                <td><code>CollectBonusesForTarget(string targetCode, List&lt;IdleBonus&gt; output)</code></td>
+                <td><code>void</code></td>
+                <td>Collect all permanent bonuses from all prestige layers for a target. Bonuses scale with total currency earned.</td>
+              </tr>
+              <tr>
+                <td><code>GetPermanentBonus(string targetCode, IdleBonusType type)</code></td>
+                <td><code>double</code></td>
+                <td>Convenience: get the total permanent bonus value for a target and bonus type, summed across all prestige layers.</td>
+              </tr>
+              <tr>
+                <td><code>SetPrestigeCount(string prestigeCode, int count)</code></td>
+                <td><code>void</code></td>
+                <td>Set prestige count directly (for save/load).</td>
+              </tr>
+              <tr>
+                <td><code>SetTotalCurrencyEarned(string prestigeCode, double amount)</code></td>
+                <td><code>void</code></td>
+                <td>Set total currency earned directly (for save/load).</td>
+              </tr>
+              <tr>
+                <td><code>ResetAll()</code></td>
+                <td><code>void</code></td>
+                <td>Reset all prestige state to 0.</td>
+              </tr>
+              <tr>
+                <td><code>CreateSnapshot()</code></td>
+                <td><code>IdlePrestigeManagerSnapshot</code></td>
+                <td>Create a snapshot for save/load.</td>
+              </tr>
+              <tr>
+                <td><code>RestoreFromSnapshot(IdlePrestigeManagerSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Restore from a snapshot.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Prestige Example</h3>
+<pre><code>double sourceAmount = resourcePool.GetAmount("GOLD");
+if (prestigeManager.CanPrestige("REBIRTH", sourceAmount))
+{
+    double preview = prestigeManager.GetPotentialReward("REBIRTH", sourceAmount);
+    // Show confirmation dialog: "Prestige for {preview} points?"
+
+    double earned = prestigeManager.ExecutePrestige(
+        "REBIRTH", resourcePool, generatorManager, upgradeTracker);
+    // Resets applied, currency granted, permanent bonuses active
+
+    Debug.Log($"Prestiged for {earned} points!");
+}
+
+// Check permanent bonus values
+double prodBonus = prestigeManager.GetPermanentBonus("MINE", IdleBonusType.AddPercent);
+Debug.Log($"MINE has +{prodBonus * 100}% permanent production bonus");</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: IdleMilestoneTracker                              -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-milestone-tracker">IdleMilestoneTracker</h2>
+          <p>Tracks achievement and milestone completion. Evaluates conditions each tick, fires
+            completion events, auto-grants ResourceGrant rewards, and collects bonus rewards for
+            the bonus resolution pipeline. Supports both one-time and repeatable milestones, plus
+            hidden (secret) achievements.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnMilestoneCompleted</code></td>
+                <td><code>Action&lt;string, IdleMilestoneDefinition&gt;</code></td>
+                <td>Fired when a milestone is completed for the first time. Args: milestoneCode, definition.</td>
+              </tr>
+              <tr>
+                <td><code>OnMilestoneRepeated</code></td>
+                <td><code>Action&lt;string, int&gt;</code></td>
+                <td>Fired when a repeatable milestone is completed again. Args: milestoneCode, completionCount.</td>
+              </tr>
+              <tr>
+                <td><code>OnMilestoneProgress</code></td>
+                <td><code>Action&lt;string, double, double&gt;</code></td>
+                <td>Fired to report progress toward an incomplete milestone. Args: milestoneCode, currentValue, targetValue.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Initialize(IIdleMilestoneDataSource dataSource)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from a single milestone database.</td>
+              </tr>
+              <tr>
+                <td><code>Initialize(IEnumerable&lt;IIdleMilestoneDataSource&gt; dataSources)</code></td>
+                <td><code>void</code></td>
+                <td>Initialize from multiple databases (merged, deduped by code).</td>
+              </tr>
+              <tr>
+                <td><code>IsCompleted(string milestoneCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether this milestone has been completed at least once.</td>
+              </tr>
+              <tr>
+                <td><code>GetCompletionCount(string milestoneCode)</code></td>
+                <td><code>int</code></td>
+                <td>Number of times this milestone has been completed (for repeatables).</td>
+              </tr>
+              <tr>
+                <td><code>GetCompletedCount()</code></td>
+                <td><code>int</code></td>
+                <td>Total number of completed milestones.</td>
+              </tr>
+              <tr>
+                <td><code>GetTotalCount()</code></td>
+                <td><code>int</code></td>
+                <td>Total number of milestones in the tracker.</td>
+              </tr>
+              <tr>
+                <td><code>GetDefinition(string milestoneCode)</code></td>
+                <td><code>IdleMilestoneDefinition?</code></td>
+                <td>The full definition struct, or null if not found.</td>
+              </tr>
+              <tr>
+                <td><code>GetAllCodes()</code></td>
+                <td><code>IReadOnlyList&lt;string&gt;</code></td>
+                <td>All milestone codes.</td>
+              </tr>
+              <tr>
+                <td><code>HasMilestone(string milestoneCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Whether a milestone exists in the tracker.</td>
+              </tr>
+              <tr>
+                <td><code>GetCompletedMilestones()</code></td>
+                <td><code>List&lt;IdleMilestoneDefinition&gt;</code></td>
+                <td>All completed milestone definitions.</td>
+              </tr>
+              <tr>
+                <td><code>GetInProgressMilestones()</code></td>
+                <td><code>List&lt;IdleMilestoneDefinition&gt;</code></td>
+                <td>All incomplete milestone definitions.</td>
+              </tr>
+              <tr>
+                <td><code>GetCurrentProgress(string milestoneCode, Func&lt;IdleConditionType, string, double&gt; valueProvider)</code></td>
+                <td><code>double</code></td>
+                <td>Get the current progress value for a milestone's condition.</td>
+              </tr>
+              <tr>
+                <td><code>CheckAll(Func&lt;IdleConditionType, string, double&gt; valueProvider, IdleResourcePool resourcePool = null)</code></td>
+                <td><code>void</code></td>
+                <td>Check all milestones against current game state. The optional resourcePool is used for auto-granting ResourceGrant rewards.</td>
+              </tr>
+              <tr>
+                <td><code>CollectBonusesForTarget(string targetCode, List&lt;IdleBonus&gt; output)</code></td>
+                <td><code>void</code></td>
+                <td>Collect all non-ResourceGrant bonuses from completed milestones for a target. Feed into IdleBonusResolver.</td>
+              </tr>
+              <tr>
+                <td><code>SetCompleted(string milestoneCode, int count = 1)</code></td>
+                <td><code>void</code></td>
+                <td>Mark a milestone as completed directly (for save/load).</td>
+              </tr>
+              <tr>
+                <td><code>ResetAll()</code></td>
+                <td><code>void</code></td>
+                <td>Reset all milestones to incomplete.</td>
+              </tr>
+              <tr>
+                <td><code>ResetWhere(Func&lt;IdleMilestoneDefinition, bool&gt; shouldReset)</code></td>
+                <td><code>void</code></td>
+                <td>Reset milestones matching a predicate.</td>
+              </tr>
+              <tr>
+                <td><code>CreateSnapshot()</code></td>
+                <td><code>IdleMilestoneTrackerSnapshot</code></td>
+                <td>Create a snapshot for save/load.</td>
+              </tr>
+              <tr>
+                <td><code>RestoreFromSnapshot(IdleMilestoneTrackerSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Restore from a snapshot.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Achievement UI Example</h3>
+<pre><code>// Display achievement progress in a UI panel
+foreach (var code in milestoneTracker.GetAllCodes())
+{
+    var def = milestoneTracker.GetDefinition(code);
+    if (!def.HasValue) continue;
+
+    bool completed = milestoneTracker.IsCompleted(code);
+    bool hidden = def.Value.isHidden &amp;&amp; !completed;
+
+    if (hidden)
+    {
+        // Show as "???" in the UI
+        ShowHiddenAchievement();
+    }
+    else
+    {
+        double current = milestoneTracker.GetCurrentProgress(code, GetValueProvider());
+        double target = def.Value.conditionValue;
+        float ratio = target &gt; 0 ? (float)(current / target) : 0f;
+        ShowAchievement(def.Value.displayName, def.Value.description, ratio, completed);
+    }
+}
+
+// Display completion stats
+int done = milestoneTracker.GetCompletedCount();
+int total = milestoneTracker.GetTotalCount();
+achievementCountLabel.text = $"{done} / {total}";</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: IdleBuffManager                                   -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-buff-manager">IdleBuffManager</h2>
+          <p>Manages temporary boosts with durations &mdash; ad rewards, consumable potions, event
+            bonuses, and similar timed multipliers. Call <code>Tick()</code> each frame to expire
+            buffs. Use <code>CollectBonusesForTarget()</code> to feed active buffs into the bonus
+            resolution pipeline.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnBuffApplied</code></td>
+                <td><code>Action&lt;string, IdleActiveBuff&gt;</code></td>
+                <td>Fired when a buff is applied. Args: buffId, buff.</td>
+              </tr>
+              <tr>
+                <td><code>OnBuffExpired</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>Fired when a buff expires naturally (timer ran out). Args: buffId.</td>
+              </tr>
+              <tr>
+                <td><code>OnBuffRemoved</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>Fired when a buff is manually removed. Args: buffId.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ApplyBuff(string buffId, IdleTargetType targetType, string targetCode, IdleBonusType bonusType, double value, float duration)</code></td>
+                <td><code>void</code></td>
+                <td>Apply a temporary buff. Duration 0 = permanent (must be removed manually). If a buff with the same ID exists, it is replaced.</td>
+              </tr>
+              <tr>
+                <td><code>ApplyGlobalBuff(string buffId, IdleBonusType bonusType, double value, float duration)</code></td>
+                <td><code>void</code></td>
+                <td>Convenience: apply a global buff (affects all production).</td>
+              </tr>
+              <tr>
+                <td><code>RemoveBuff(string buffId)</code></td>
+                <td><code>void</code></td>
+                <td>Remove a buff manually (before it expires). Fires OnBuffRemoved.</td>
+              </tr>
+              <tr>
+                <td><code>RemoveAll()</code></td>
+                <td><code>void</code></td>
+                <td>Remove all active buffs. Fires OnBuffRemoved for each.</td>
+              </tr>
+              <tr>
+                <td><code>RefreshBuff(string buffId, float newDuration)</code></td>
+                <td><code>void</code></td>
+                <td>Restart a buff's timer with a new duration.</td>
+              </tr>
+              <tr>
+                <td><code>Tick(float deltaTime)</code></td>
+                <td><code>void</code></td>
+                <td>Update all buff timers. Call each frame with <code>Time.deltaTime</code>. Expired buffs are automatically removed.</td>
+              </tr>
+              <tr>
+                <td><code>IsActive(string buffId)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if a buff is currently active.</td>
+              </tr>
+              <tr>
+                <td><code>GetBuff(string buffId)</code></td>
+                <td><code>IdleActiveBuff</code></td>
+                <td>Get an active buff by ID, or null if not active.</td>
+              </tr>
+              <tr>
+                <td><code>GetAllActiveBuffs()</code></td>
+                <td><code>IReadOnlyCollection&lt;IdleActiveBuff&gt;</code></td>
+                <td>Get all currently active buffs.</td>
+              </tr>
+              <tr>
+                <td><code>ActiveCount</code></td>
+                <td><code>int</code></td>
+                <td>Property: number of active buffs.</td>
+              </tr>
+              <tr>
+                <td><code>GetBuffsForTarget(string targetCode)</code></td>
+                <td><code>List&lt;IdleActiveBuff&gt;</code></td>
+                <td>Get all active buffs affecting a specific target (includes global buffs).</td>
+              </tr>
+              <tr>
+                <td><code>CollectBonusesForTarget(string targetCode, List&lt;IdleBonus&gt; output)</code></td>
+                <td><code>void</code></td>
+                <td>Collect all active buff bonuses for a target. Feed into IdleBonusResolver.</td>
+              </tr>
+              <tr>
+                <td><code>CreateSnapshot()</code></td>
+                <td><code>IdleBuffManagerSnapshot</code></td>
+                <td>Create a snapshot for save/load.</td>
+              </tr>
+              <tr>
+                <td><code>RestoreFromSnapshot(IdleBuffManagerSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Restore from a snapshot. Expired buffs in the snapshot are skipped.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Buff Examples</h3>
+<pre><code>// Apply 2x global production for 120 seconds (ad reward)
+buffManager.ApplyBuff("ad_reward_2x", IdleTargetType.Global, "",
+    IdleBonusType.Multiply, 2.0, 120f);
+
+// Apply permanent +10% to a specific generator
+buffManager.ApplyBuff("passive_mine_boost", IdleTargetType.Generator, "MINE",
+    IdleBonusType.AddPercent, 0.1, 0f); // duration 0 = permanent
+
+// Apply a Speed buff (makes Timer generators faster)
+buffManager.ApplyBuff("speed_potion", IdleTargetType.Global, "",
+    IdleBonusType.Speed, 0.5, 60f); // +50% speed for 60 seconds
+
+// In Update loop
+buffManager.Tick(Time.deltaTime);
+
+// Include buffs in bonus collection
+bonusCache.Clear();
+upgradeTracker.CollectBonusesForTarget("MINE", bonusCache);
+prestigeManager.CollectBonusesForTarget("MINE", bonusCache);
+milestoneTracker.CollectBonusesForTarget("MINE", bonusCache);
+buffManager.CollectBonusesForTarget("MINE", bonusCache);
+
+// Display active buff timers in UI
+foreach (var buff in buffManager.GetAllActiveBuffs())
+{
+    if (!buff.IsPermanent)
+        ShowBuffTimer(buff.buffId, buff.remainingDuration, buff.Progress);
+}</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 8: IdleProgressCalculator                            -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-progress-calculator">IdleProgressCalculator</h2>
+          <p style="font-weight: 700; font-size: 1.1em;">This is THE killer feature. No other Asset
+            Store package provides reusable offline progress calculation as a static utility.</p>
+          <p>Calculates offline earnings, current production rates, and time-to-afford estimates.
+            All methods are static &mdash; no state, no initialization needed. Call on demand when
+            the game loads, when the player returns from the background, or when the UI needs
+            production rate data.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>static class</code></p>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>GetProductionSnapshot(IIdleGeneratorDataSource, IdleGeneratorManager, params Action&lt;string, List&lt;IdleBonus&gt;&gt;[])</code></td>
+                <td><code>IdleProductionSnapshot</code></td>
+                <td>Calculate current production rates across all generators from a single database. Pass <code>CollectBonusesForTarget</code> methods as bonus collectors.</td>
+              </tr>
+              <tr>
+                <td><code>GetProductionSnapshot(IEnumerable&lt;IIdleGeneratorDataSource&gt;, IdleGeneratorManager, params Action&lt;string, List&lt;IdleBonus&gt;&gt;[])</code></td>
+                <td><code>IdleProductionSnapshot</code></td>
+                <td>Multi-database overload. Merges production rates across all databases.</td>
+              </tr>
+              <tr>
+                <td><code>CalculateOfflineProgress(IdleProductionSnapshot, float offlineSeconds, IdleOfflineEfficiency, float maxOfflineSeconds = 0)</code></td>
+                <td><code>IdleProgressReport</code></td>
+                <td>Calculate offline earnings from a production snapshot. Applies efficiency config and optional max-time cap.</td>
+              </tr>
+              <tr>
+                <td><code>CalculateOfflineProgress(IIdleGeneratorDataSource, IdleGeneratorManager, float offlineSeconds, IdleOfflineEfficiency, float maxOfflineSeconds = 0, params Action&lt;string, List&lt;IdleBonus&gt;&gt;[])</code></td>
+                <td><code>IdleProgressReport</code></td>
+                <td>Convenience overload: builds production snapshot internally.</td>
+              </tr>
+              <tr>
+                <td><code>ApplyOfflineProgress(IdleProgressReport, IdleResourcePool)</code></td>
+                <td><code>void</code></td>
+                <td>Grant earned resources from a progress report to the resource pool.</td>
+              </tr>
+              <tr>
+                <td><code>GetTimeToAfford(string resourceCode, double amount, IdleResourcePool, IdleProductionSnapshot)</code></td>
+                <td><code>float</code></td>
+                <td>Seconds until the player can afford an amount. Returns 0 if affordable now, <code>float.PositiveInfinity</code> if no production.</td>
+              </tr>
+              <tr>
+                <td><code>GetTimeToAffordFormatted(string resourceCode, double amount, IdleResourcePool, IdleProductionSnapshot)</code></td>
+                <td><code>string</code></td>
+                <td>Formatted time-to-afford: "Now", "Never", or formatted time string.</td>
+              </tr>
+              <tr>
+                <td><code>GetTimeToAffordCosts(IdleCostEntry[], int currentLevel, IdleResourcePool, IdleProductionSnapshot)</code></td>
+                <td><code>float</code></td>
+                <td>Worst-case time across all cost entries for a multi-resource purchase.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Complete Offline Progress Example</h3>
+<pre><code>// On game load — calculate what happened while away
+float offlineSeconds = 3600f; // 1 hour away
+
+// Get current production rates with all bonuses
+var snapshot = IdleProgressCalculator.GetProductionSnapshot(
+    generatorDatabase, generatorManager,
+    upgradeTracker.CollectBonusesForTarget,
+    prestigeManager.CollectBonusesForTarget,
+    milestoneTracker.CollectBonusesForTarget);
+
+// Configure offline efficiency (step-based diminishing returns)
+var offlineConfig = new IdleOfflineEfficiency
+{
+    mode = IdleOfflineMode.Step,
+    steps = new IdleOfflineStep[]
+    {
+        new IdleOfflineStep { hoursThreshold = 0, efficiency = 0.8f },   // First hour: 80%
+        new IdleOfflineStep { hoursThreshold = 1, efficiency = 0.5f },   // 1-4 hours: 50%
+        new IdleOfflineStep { hoursThreshold = 4, efficiency = 0.25f },  // 4-12 hours: 25%
+        new IdleOfflineStep { hoursThreshold = 12, efficiency = 0.1f }   // 12+ hours: 10%
+    }
+};
+
+// Calculate and apply
+var report = IdleProgressCalculator.CalculateOfflineProgress(
+    snapshot, offlineSeconds, offlineConfig, maxOfflineSeconds: 86400f);
+
+if (report.HasProgress)
+{
+    IdleProgressCalculator.ApplyOfflineProgress(report, resourcePool);
+    Debug.Log(report.formattedSummary);
+    // "You were away for 1h 0m:\n+5.4K Gold\n+230 Wood"
+}
+
+// Time-to-afford for UI countdowns
+string timeText = IdleProgressCalculator.GetTimeToAffordFormatted(
+    "GOLD", 10000, resourcePool, snapshot);
+// "2m 34s" or "Now" or "Never"</code></pre>
+
+          <h3>IdleProductionSnapshot</h3>
+          <p>The snapshot returned by <code>GetProductionSnapshot()</code> contains production rates
+            you can use directly in your UI:</p>
+<pre><code>// Display production rates
+foreach (var kvp in snapshot.productionPerSecond)
+{
+    string rate = IdleNumberFormatter.FormatRate(kvp.Value);
+    Debug.Log($"{kvp.Key}: {rate}"); // "GOLD: 1.5M/s"
+}
+
+// Get rate for a specific resource
+double goldRate = snapshot.GetTotalRate("GOLD");</code></pre>
+
+          <h3>IdleProgressReport</h3>
+          <p>The report returned by <code>CalculateOfflineProgress()</code> contains everything needed
+            for the "welcome back" screen:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>totalSecondsOffline</code></td>
+                <td><code>float</code></td>
+                <td>Total seconds the player was offline.</td>
+              </tr>
+              <tr>
+                <td><code>efficiencyApplied</code></td>
+                <td><code>float</code></td>
+                <td>Efficiency multiplier that was applied (0.0&ndash;1.0).</td>
+              </tr>
+              <tr>
+                <td><code>earnedResources</code></td>
+                <td><code>Dictionary&lt;string, double&gt;</code></td>
+                <td>Resources earned during offline time, keyed by resource code.</td>
+              </tr>
+              <tr>
+                <td><code>formattedSummary</code></td>
+                <td><code>string</code></td>
+                <td>Pre-formatted summary for UI ("You were away for 4h 23m:...").</td>
+              </tr>
+              <tr>
+                <td><code>formattedTime</code></td>
+                <td><code>string</code></td>
+                <td>Formatted offline time ("4h 23m").</td>
+              </tr>
+              <tr>
+                <td><code>HasProgress</code></td>
+                <td><code>bool</code></td>
+                <td>Whether any meaningful progress was made.</td>
+              </tr>
+              <tr>
+                <td><code>GetEarned(string resourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Get earned amount for a specific resource, or 0.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 9: IdleAutoPurchaser                                 -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-auto-purchaser">IdleAutoPurchaser</h2>
+          <p>Handles automatic purchasing of generators and upgrades. Tracks which generators/upgrades
+            are automated (from Automate-type upgrades), and supports a configurable global auto-buy
+            strategy for generators. Processes purchases on a configurable tick interval, not every
+            frame.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnAutoPurchased</code></td>
+                <td><code>Action&lt;string, string&gt;</code></td>
+                <td>Fired when an auto-purchase occurs. Args: type ("generator" or "upgrade"), code.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SetGeneratorStrategy(IdleAutoBuyStrategy strategy)</code></td>
+                <td><code>void</code></td>
+                <td>Set the global auto-buy strategy for generators (Cheapest, MostExpensive, RoundRobin, or Disabled).</td>
+              </tr>
+              <tr>
+                <td><code>SetTickInterval(float interval)</code></td>
+                <td><code>void</code></td>
+                <td>Set how often auto-buy checks run, in seconds. Default 1s. Minimum 0.1s.</td>
+              </tr>
+              <tr>
+                <td><code>AutomateGenerator(string generatorCode)</code></td>
+                <td><code>void</code></td>
+                <td>Enable auto-buy for a specific generator.</td>
+              </tr>
+              <tr>
+                <td><code>RemoveGeneratorAutomation(string generatorCode)</code></td>
+                <td><code>void</code></td>
+                <td>Disable auto-buy for a specific generator.</td>
+              </tr>
+              <tr>
+                <td><code>AutomateUpgrade(string upgradeCode)</code></td>
+                <td><code>void</code></td>
+                <td>Enable auto-buy for a specific upgrade.</td>
+              </tr>
+              <tr>
+                <td><code>RemoveUpgradeAutomation(string upgradeCode)</code></td>
+                <td><code>void</code></td>
+                <td>Disable auto-buy for a specific upgrade.</td>
+              </tr>
+              <tr>
+                <td><code>IsGeneratorAutomated(string generatorCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if a generator is automated.</td>
+              </tr>
+              <tr>
+                <td><code>IsUpgradeAutomated(string upgradeCode)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if an upgrade is automated.</td>
+              </tr>
+              <tr>
+                <td><code>GetAutomatedGenerators()</code></td>
+                <td><code>IReadOnlyCollection&lt;string&gt;</code></td>
+                <td>Get all automated generator codes.</td>
+              </tr>
+              <tr>
+                <td><code>GetAutomatedUpgrades()</code></td>
+                <td><code>IReadOnlyCollection&lt;string&gt;</code></td>
+                <td>Get all automated upgrade codes.</td>
+              </tr>
+              <tr>
+                <td><code>WireToUpgradeTracker(IdleUpgradeTracker upgrades)</code></td>
+                <td><code>void</code></td>
+                <td>Subscribe to upgrade tracker events to auto-enable generator automation when Automate-type upgrades are purchased.</td>
+              </tr>
+              <tr>
+                <td><code>Tick(float deltaTime, IdleGeneratorManager generators, IdleUpgradeTracker upgrades, IdleResourcePool resources)</code></td>
+                <td><code>void</code></td>
+                <td>Process auto-purchases. Call each frame with deltaTime. Purchases happen at the configured tick interval.</td>
+              </tr>
+              <tr>
+                <td><code>ClearAll()</code></td>
+                <td><code>void</code></td>
+                <td>Clear all automation settings. Does not change the strategy.</td>
+              </tr>
+              <tr>
+                <td><code>ResetForPrestige()</code></td>
+                <td><code>void</code></td>
+                <td>Reset for prestige &mdash; clears automation but keeps the strategy setting.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Auto-Purchaser Example</h3>
+<pre><code>// Setup
+var autoPurchaser = new IdleAutoPurchaser();
+autoPurchaser.SetGeneratorStrategy(IdleAutoBuyStrategy.Cheapest);
+autoPurchaser.SetTickInterval(0.5f); // check every 0.5 seconds
+
+// Wire to upgrade tracker so Automate upgrades take effect automatically
+autoPurchaser.WireToUpgradeTracker(upgradeTracker);
+
+// In Update loop
+autoPurchaser.Tick(Time.deltaTime, generatorManager, upgradeTracker, resourcePool);
+
+// Listen for auto-purchases (for UI notifications)
+autoPurchaser.OnAutoPurchased += (type, code) =&gt;
+{
+    Debug.Log($"Auto-purchased {type}: {code}");
+};
+
+// On prestige: reset automation but keep strategy
+autoPurchaser.ResetForPrestige();</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 10: IdleStatisticsTracker                            -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="idle-statistics-tracker">IdleStatisticsTracker</h2>
+          <p>Tracks cumulative lifetime statistics: total earned, total spent, peak amounts,
+            purchase counts, prestige count, milestones completed, play time, and more. Wire it
+            to all other trackers for automatic recording, or call <code>Record</code> methods
+            manually. Useful for achievement conditions, stats UI, and analytics.</p>
+          <p><strong>Namespace:</strong> <code>SimpleIdleForge</code><br>
+             <strong>Type:</strong> <code>class</code> (pure C#, not a MonoBehaviour)</p>
+
+          <h3>Events</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnStatChanged</code></td>
+                <td><code>Action&lt;string, double&gt;</code></td>
+                <td>Fired when any stat changes. Args: statName (e.g., "earned:GOLD", "prestige"), newValue.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>WireToTrackers(IdleResourcePool, IdleGeneratorManager, IdleUpgradeTracker, IdlePrestigeManager, IdleMilestoneTracker, IdleBuffManager)</code></td>
+                <td><code>void</code></td>
+                <td>Subscribe to all tracker events for automatic stat recording. All parameters are optional (pass null to skip). Call once after initializing all trackers.</td>
+              </tr>
+              <tr>
+                <td><code>Tick(float deltaTime)</code></td>
+                <td><code>void</code></td>
+                <td>Call each frame to track total play time.</td>
+              </tr>
+              <tr>
+                <td><code>RecordEarned(string resourceCode, double amount)</code></td>
+                <td><code>void</code></td>
+                <td>Record resources earned (production, offline, rewards).</td>
+              </tr>
+              <tr>
+                <td><code>RecordSpent(string resourceCode, double amount)</code></td>
+                <td><code>void</code></td>
+                <td>Record resources spent (purchases, costs).</td>
+              </tr>
+              <tr>
+                <td><code>RecordPeak(string resourceCode, double currentAmount)</code></td>
+                <td><code>void</code></td>
+                <td>Record current amount to track peak (highest ever) values.</td>
+              </tr>
+              <tr>
+                <td><code>RecordGeneratorPurchase(string generatorCode)</code></td>
+                <td><code>void</code></td>
+                <td>Record a generator level-up.</td>
+              </tr>
+              <tr>
+                <td><code>RecordUpgradePurchase(string upgradeCode)</code></td>
+                <td><code>void</code></td>
+                <td>Record an upgrade purchase.</td>
+              </tr>
+              <tr>
+                <td><code>RecordPrestige()</code></td>
+                <td><code>void</code></td>
+                <td>Record a prestige execution.</td>
+              </tr>
+              <tr>
+                <td><code>RecordMilestoneCompleted()</code></td>
+                <td><code>void</code></td>
+                <td>Record a milestone/achievement completion.</td>
+              </tr>
+              <tr>
+                <td><code>RecordBuffUsed()</code></td>
+                <td><code>void</code></td>
+                <td>Record a buff being applied.</td>
+              </tr>
+              <tr>
+                <td><code>RecordOfflineTime(float seconds)</code></td>
+                <td><code>void</code></td>
+                <td>Record offline time (from IdleProgressCalculator).</td>
+              </tr>
+              <tr>
+                <td><code>GetTotalEarned(string resourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Lifetime total earned for a resource.</td>
+              </tr>
+              <tr>
+                <td><code>GetTotalSpent(string resourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Lifetime total spent for a resource.</td>
+              </tr>
+              <tr>
+                <td><code>GetPeakAmount(string resourceCode)</code></td>
+                <td><code>double</code></td>
+                <td>Highest amount ever held for a resource.</td>
+              </tr>
+              <tr>
+                <td><code>GetGeneratorPurchases(string generatorCode)</code></td>
+                <td><code>int</code></td>
+                <td>Total level-ups for a generator.</td>
+              </tr>
+              <tr>
+                <td><code>GetUpgradePurchases(string upgradeCode)</code></td>
+                <td><code>int</code></td>
+                <td>Total purchases for an upgrade.</td>
+              </tr>
+              <tr>
+                <td><code>GetTrackedResourceCodes()</code></td>
+                <td><code>IEnumerable&lt;string&gt;</code></td>
+                <td>All resource codes that have earned stats.</td>
+              </tr>
+              <tr>
+                <td><code>GetTrackedGeneratorCodes()</code></td>
+                <td><code>IEnumerable&lt;string&gt;</code></td>
+                <td>All generator codes that have purchase stats.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Properties</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>TotalPrestigeCount</code></td>
+                <td><code>int</code></td>
+                <td>Lifetime prestige count.</td>
+              </tr>
+              <tr>
+                <td><code>TotalMilestonesCompleted</code></td>
+                <td><code>int</code></td>
+                <td>Lifetime milestones completed.</td>
+              </tr>
+              <tr>
+                <td><code>TotalBuffsUsed</code></td>
+                <td><code>int</code></td>
+                <td>Lifetime buffs applied.</td>
+              </tr>
+              <tr>
+                <td><code>TotalPlayTimeSeconds</code></td>
+                <td><code>double</code></td>
+                <td>Total play time in seconds.</td>
+              </tr>
+              <tr>
+                <td><code>TotalOfflineSeconds</code></td>
+                <td><code>double</code></td>
+                <td>Total offline time in seconds.</td>
+              </tr>
+              <tr>
+                <td><code>FormattedPlayTime</code></td>
+                <td><code>string</code></td>
+                <td>Total play time as formatted string ("4d 12h 35m").</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Additional Query Methods</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>GetTotalGeneratorsPurchased()</code></td>
+                <td><code>int</code></td>
+                <td>Total generators purchased across all types.</td>
+              </tr>
+              <tr>
+                <td><code>GetTotalUpgradesPurchased()</code></td>
+                <td><code>int</code></td>
+                <td>Total upgrades purchased across all types.</td>
+              </tr>
+              <tr>
+                <td><code>ResetAll()</code></td>
+                <td><code>void</code></td>
+                <td>Reset all statistics to zero. Use with caution.</td>
+              </tr>
+              <tr>
+                <td><code>CreateSnapshot()</code></td>
+                <td><code>IdleStatisticsSnapshot</code></td>
+                <td>Create a snapshot for save/load.</td>
+              </tr>
+              <tr>
+                <td><code>RestoreFromSnapshot(IdleStatisticsSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Restore from a snapshot.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Statistics Tracker Example</h3>
+<pre><code>// Setup — wire to all trackers for automatic recording
+var stats = new IdleStatisticsTracker();
+stats.WireToTrackers(resourcePool, generatorManager, upgradeTracker,
+    prestigeManager, milestoneTracker, buffManager);
+
+// In Update loop
+stats.Tick(Time.deltaTime);
+
+// After offline progress is applied
+stats.RecordOfflineTime(offlineSeconds);
+
+// Display in Stats UI
+statsText.text = $@"Play Time: {stats.FormattedPlayTime}
+Total Gold Earned: {IdleNumberFormatter.Format(stats.GetTotalEarned("GOLD"))}
+Peak Gold: {IdleNumberFormatter.Format(stats.GetPeakAmount("GOLD"))}
+Generators Purchased: {stats.GetTotalGeneratorsPurchased()}
+Upgrades Purchased: {stats.GetTotalUpgradesPurchased()}
+Prestiges: {stats.TotalPrestigeCount}
+Achievements: {stats.TotalMilestonesCompleted}";</code></pre>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 11: Static Utilities                                 -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="static-utilities">Static Utilities</h2>
+          <p>These static classes provide core calculations used throughout the system. You can also
+            call them directly in your own code for UI formatting, cost previews, bonus resolution,
+            and condition evaluation.</p>
+
+          <h3>IdleNumberFormatter</h3>
+          <p>Formats large numbers for idle game UI. Supports suffix notation (K/M/B/T/Qa/Qi/...),
+            scientific notation, engineering notation, and full numbers with commas. Also formats
+            time durations and per-second rates.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Format(double value, IdleNumberFormat format = Short, int precision = 2)</code></td>
+                <td><code>string</code></td>
+                <td>Format a number. Examples: "1.50K", "1.50e3", "1.50x10^3", "1,500".</td>
+              </tr>
+              <tr>
+                <td><code>FormatTime(float seconds)</code></td>
+                <td><code>string</code></td>
+                <td>Format seconds as readable time. "45s", "2m 34s", "1h 23m", "4d 12h".</td>
+              </tr>
+              <tr>
+                <td><code>FormatRate(double perSecond, IdleNumberFormat format = Short, int precision = 2)</code></td>
+                <td><code>string</code></td>
+                <td>Format a per-second rate. "1.50M/s".</td>
+              </tr>
+            </tbody>
+          </table>
+<pre><code>// Number formatting
+IdleNumberFormatter.Format(1500)                              // "1.50K"
+IdleNumberFormatter.Format(1500000)                           // "1.50M"
+IdleNumberFormatter.Format(1.5e12)                            // "1.50T"
+IdleNumberFormatter.Format(1.5e15)                            // "1.50Qa"
+IdleNumberFormatter.Format(1500, IdleNumberFormat.Scientific) // "1.50e3"
+IdleNumberFormatter.Format(1500, IdleNumberFormat.Full)       // "1,500"
+
+// Time formatting
+IdleNumberFormatter.FormatTime(45)    // "45s"
+IdleNumberFormatter.FormatTime(154)   // "2m 34s"
+IdleNumberFormatter.FormatTime(5000)  // "1h 23m"
+IdleNumberFormatter.FormatTime(90000) // "1d 1h"
+
+// Rate formatting
+IdleNumberFormatter.FormatRate(1500000) // "1.50M/s"</code></pre>
+
+          <h3>IdleCostCalculator</h3>
+          <p>Computes purchase costs with scaling formulas. Handles single-level costs, bulk costs
+            (geometric series for Exponential), and max-affordable calculations (O(1) for
+            Exponential via logarithm).</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>GetCostAtLevel(double baseCost, int level, IdleCostScaling scaling, double factor)</code></td>
+                <td><code>double</code></td>
+                <td>Cost to purchase at a given level (0-based).</td>
+              </tr>
+              <tr>
+                <td><code>GetTotalCost(double baseCost, int fromLevel, int toLevel, IdleCostScaling scaling, double factor)</code></td>
+                <td><code>double</code></td>
+                <td>Total cost to purchase from fromLevel to toLevel (exclusive). Uses closed-form for Exponential/Linear.</td>
+              </tr>
+              <tr>
+                <td><code>GetMaxAffordableLevels(double baseCost, int currentLevel, double budget, IdleCostScaling scaling, double factor)</code></td>
+                <td><code>int</code></td>
+                <td>Maximum levels affordable with a budget. O(1) for Exponential via logarithm.</td>
+              </tr>
+              <tr>
+                <td><code>CanAffordGenerator(IdleGeneratorDefinition gen, int currentLevel, Func&lt;string, double&gt; getResourceAmount)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if a generator purchase is affordable across all cost entries.</td>
+              </tr>
+              <tr>
+                <td><code>CanAffordUpgrade(IdleUpgradeDefinition upgrade, int purchaseCount, Func&lt;string, double&gt; getResourceAmount)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if an upgrade purchase is affordable across all cost entries.</td>
+              </tr>
+            </tbody>
+          </table>
+<pre><code>// Cost at level 50 with exponential scaling (Cookie Clicker uses 1.15)
+double cost = IdleCostCalculator.GetCostAtLevel(10, 50, IdleCostScaling.Exponential, 1.15);
+// 10 * 1.15^50 = ~10,836
+
+// Total cost to buy levels 0 through 49 (50 levels total)
+double totalCost = IdleCostCalculator.GetTotalCost(10, 0, 50, IdleCostScaling.Exponential, 1.15);
+
+// How many levels can I afford with 100,000 gold?
+int maxLevels = IdleCostCalculator.GetMaxAffordableLevels(10, 0, 100000,
+    IdleCostScaling.Exponential, 1.15);</code></pre>
+
+          <h3>IdleBonusResolver</h3>
+          <p>Resolves stacked bonuses in a strict order. This is the single source of truth for how
+            bonuses combine. The pipeline is:</p>
+          <p><code>finalValue = (base + flatSum) * (1 + percentSum) * multiply1 * multiply2 * ...</code></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Resolve(double baseValue, List&lt;IdleBonus&gt; bonuses)</code></td>
+                <td><code>IdleBonusResult</code></td>
+                <td>Resolve a base value with a list of bonuses. Returns a result struct with baseValue, flatTotal, percentTotal, multiplyTotal, finalValue, and bonusCount.</td>
+              </tr>
+            </tbody>
+          </table>
+<pre><code>// Example: base production of 100/s with upgrades
+var bonuses = new List&lt;IdleBonus&gt;
+{
+    new IdleBonus(IdleBonusType.AddFlat, 50, "upgrade:EXTRA_MINERS"),     // +50 flat
+    new IdleBonus(IdleBonusType.AddPercent, 0.5, "upgrade:BETTER_PICKS"), // +50%
+    new IdleBonus(IdleBonusType.Multiply, 2.0, "prestige:REBIRTH"),       // x2
+};
+
+var result = IdleBonusResolver.Resolve(100, bonuses);
+// (100 + 50) * (1 + 0.5) * 2.0 = 450
+Debug.Log($"Base: {result.baseValue}, Final: {result.finalValue}"); // "Base: 100, Final: 450"</code></pre>
+
+          <h3>IdleConditionEvaluator</h3>
+          <p>Shared utility for evaluating comparison conditions. Used internally by
+            IdleMilestoneTracker, IdleUpgradeTracker, and IdleGeneratorManager, but you can
+            call it directly too.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Evaluate(double currentValue, IdleComparison comparison, double targetValue)</code></td>
+                <td><code>bool</code></td>
+                <td>Evaluate a comparison between two values.</td>
+              </tr>
+              <tr>
+                <td><code>EvaluateAllPrerequisites(IdlePrerequisite[] prerequisites, Func&lt;IdleConditionType, string, double&gt; valueProvider)</code></td>
+                <td><code>bool</code></td>
+                <td>Evaluate all prerequisites in an array. Returns true if ALL are met (empty = true).</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdlePrestigeCalculator</h3>
+          <p>Computes prestige rewards and inverse lookups. Supports four formula types: Linear,
+            Sqrt (most common), Log, and Polynomial.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>CalculatePrestigeReward(IdlePrestigeDefinition prestige, double sourceAmount)</code></td>
+                <td><code>double</code></td>
+                <td>Calculate how many prestige points would be earned from a source amount.</td>
+              </tr>
+              <tr>
+                <td><code>GetSourceAmountForReward(IdlePrestigeDefinition prestige, double desiredReward)</code></td>
+                <td><code>double</code></td>
+                <td>Inverse lookup: how much source amount is needed to earn N points.</td>
+              </tr>
+              <tr>
+                <td><code>CanPrestige(IdlePrestigeDefinition prestige, double currentSourceAmount)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if prestige is available (meets minimum and would earn points).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 12: Snapshot Serialization                           -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="snapshot-serialization">Snapshot Serialization</h2>
+          <p>Every runtime tracker has <code>CreateSnapshot()</code> and <code>RestoreFromSnapshot()</code>
+            methods. The <code>IdleGameSnapshot</code> class bundles all tracker snapshots into a
+            single serializable object. All snapshot classes are <code>[Serializable]</code> and
+            compatible with <code>JsonUtility.ToJson()</code>.</p>
+
+          <h3>Complete Save/Load Pattern</h3>
+<pre><code>// ── SAVE ──
+var gameSnapshot = new IdleGameSnapshot
+{
+    timestampTicks = DateTime.UtcNow.Ticks,
+    resources = resourcePool.CreateSnapshot(),
+    generators = generatorManager.CreateSnapshot(),
+    upgrades = upgradeTracker.CreateSnapshot(),
+    prestige = prestigeManager.CreateSnapshot(),
+    milestones = milestoneTracker.CreateSnapshot(),
+    buffs = buffManager.CreateSnapshot()
+};
+string json = JsonUtility.ToJson(gameSnapshot);
+PlayerPrefs.SetString("idle_save", json);
+
+// ── LOAD ──
+string savedJson = PlayerPrefs.GetString("idle_save", "");
+if (!string.IsNullOrEmpty(savedJson))
+{
+    var snapshot = JsonUtility.FromJson&lt;IdleGameSnapshot&gt;(savedJson);
+    resourcePool.RestoreFromSnapshot(snapshot.resources);
+    generatorManager.RestoreFromSnapshot(snapshot.generators);
+    upgradeTracker.RestoreFromSnapshot(snapshot.upgrades);
+    prestigeManager.RestoreFromSnapshot(snapshot.prestige);
+    milestoneTracker.RestoreFromSnapshot(snapshot.milestones);
+    buffManager.RestoreFromSnapshot(snapshot.buffs);
+
+    // Calculate offline progress
+    long savedTicks = snapshot.timestampTicks;
+    float offlineSeconds = (float)(DateTime.UtcNow - new DateTime(savedTicks)).TotalSeconds;
+    // ... use IdleProgressCalculator to calculate and apply offline earnings ...
+}</code></pre>
+
+          <h3>Snapshot Types</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Created By</th>
+                <th>Contents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>IdleGameSnapshot</code></td>
+                <td>You (manual construction)</td>
+                <td>timestampTicks + all per-component snapshots</td>
+              </tr>
+              <tr>
+                <td><code>IdleResourcePoolSnapshot</code></td>
+                <td><code>IdleResourcePool.CreateSnapshot()</code></td>
+                <td>List of ResourceAmountEntry (resourceCode + amount)</td>
+              </tr>
+              <tr>
+                <td><code>IdleGeneratorManagerSnapshot</code></td>
+                <td><code>IdleGeneratorManager.CreateSnapshot()</code></td>
+                <td>List of GeneratorLevelEntry (generatorCode + level + timerElapsed)</td>
+              </tr>
+              <tr>
+                <td><code>IdleUpgradeTrackerSnapshot</code></td>
+                <td><code>IdleUpgradeTracker.CreateSnapshot()</code></td>
+                <td>List of UpgradePurchaseEntry (upgradeCode + purchaseCount)</td>
+              </tr>
+              <tr>
+                <td><code>IdlePrestigeManagerSnapshot</code></td>
+                <td><code>IdlePrestigeManager.CreateSnapshot()</code></td>
+                <td>List of PrestigeStateEntry (prestigeCode + prestigeCount + totalCurrencyEarned)</td>
+              </tr>
+              <tr>
+                <td><code>IdleMilestoneTrackerSnapshot</code></td>
+                <td><code>IdleMilestoneTracker.CreateSnapshot()</code></td>
+                <td>List of completed codes + MilestoneRepeatEntry for repeatables</td>
+              </tr>
+              <tr>
+                <td><code>IdleBuffManagerSnapshot</code></td>
+                <td><code>IdleBuffManager.CreateSnapshot()</code></td>
+                <td>List of IdleBuffSnapshot (full buff state). Expired buffs skipped on restore.</td>
+              </tr>
+              <tr>
+                <td><code>IdleStatisticsSnapshot</code></td>
+                <td><code>IdleStatisticsTracker.CreateSnapshot()</code></td>
+                <td>Earned/spent/peaks per resource, purchases per generator/upgrade, lifetime counters</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 13: API Hook Interfaces                              -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="api-hook-interfaces">API Hook Interfaces</h2>
+          <p>Simple Idle Forge provides three interfaces that you implement in your own code. We
+            never touch ads, IAP, analytics, or platform-specific systems. Your implementation
+            decides <em>where</em> rewards come from, <em>how</em> data is stored, and <em>how</em>
+            notifications are displayed.</p>
+
+          <h3>IIdleSaveHandler</h3>
+          <p>Implement this to handle persistence. Your implementation decides the storage backend
+            (PlayerPrefs, JSON file, cloud save, etc.).</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SaveState(IdleGameSnapshot snapshot)</code></td>
+                <td><code>void</code></td>
+                <td>Save the complete game state.</td>
+              </tr>
+              <tr>
+                <td><code>LoadState()</code></td>
+                <td><code>IdleGameSnapshot</code></td>
+                <td>Load the complete game state. Returns null if no save exists.</td>
+              </tr>
+              <tr>
+                <td><code>GetOfflineSeconds()</code></td>
+                <td><code>float</code></td>
+                <td>Get the number of seconds since the last save (for offline progress).</td>
+              </tr>
+              <tr>
+                <td><code>HasSave()</code></td>
+                <td><code>bool</code></td>
+                <td>Check if a save exists.</td>
+              </tr>
+              <tr>
+                <td><code>DeleteSave()</code></td>
+                <td><code>void</code></td>
+                <td>Delete the saved state.</td>
+              </tr>
+            </tbody>
+          </table>
+<pre><code>public class MyPlayerPrefsSaveHandler : IIdleSaveHandler
+{
+    private const string SaveKey = "idle_game_save";
+    private const string TimestampKey = "idle_game_timestamp";
+
+    public void SaveState(IdleGameSnapshot snapshot)
+    {
+        string json = JsonUtility.ToJson(snapshot);
+        PlayerPrefs.SetString(SaveKey, json);
+        PlayerPrefs.SetString(TimestampKey, DateTime.UtcNow.Ticks.ToString());
+        PlayerPrefs.Save();
+    }
+
+    public IdleGameSnapshot LoadState()
+    {
+        string json = PlayerPrefs.GetString(SaveKey, "");
+        if (string.IsNullOrEmpty(json)) return null;
+        return JsonUtility.FromJson&lt;IdleGameSnapshot&gt;(json);
+    }
+
+    public float GetOfflineSeconds()
+    {
+        string ticksStr = PlayerPrefs.GetString(TimestampKey, "");
+        if (string.IsNullOrEmpty(ticksStr)) return 0;
+        long ticks = long.Parse(ticksStr);
+        return (float)(DateTime.UtcNow - new DateTime(ticks)).TotalSeconds;
+    }
+
+    public bool HasSave() =&gt; PlayerPrefs.HasKey(SaveKey);
+    public void DeleteSave() { PlayerPrefs.DeleteKey(SaveKey); PlayerPrefs.DeleteKey(TimestampKey); }
+}</code></pre>
+
+          <h3>IIdleRewardHandler</h3>
+          <p>Implement this to handle ad rewards, IAP boosts, daily logins, or any external reward
+            source. The idle system calls your implementation when rewards are processed.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnRewardClaimed(string rewardType, string resourceCode, double amount)</code></td>
+                <td><code>void</code></td>
+                <td>Called when a reward is claimed and applied to the game state.</td>
+              </tr>
+              <tr>
+                <td><code>IsRewardAvailable(string rewardType)</code></td>
+                <td><code>bool</code></td>
+                <td>Check if a reward type is currently available (e.g., ad loaded, IAP owned).</td>
+              </tr>
+              <tr>
+                <td><code>GetRewardMultiplier(string rewardType)</code></td>
+                <td><code>double</code></td>
+                <td>Get the multiplier for a reward type (e.g., 2.0 for "double production" ad).</td>
+              </tr>
+              <tr>
+                <td><code>GetRewardDuration(string rewardType)</code></td>
+                <td><code>float</code></td>
+                <td>Get the duration in seconds for a timed reward (e.g., 120 for "2 minute boost").</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IIdleNotificationHandler</h3>
+          <p>Implement this to handle game notifications and UI updates. Your implementation
+            decides how notifications are displayed (toast, popup, log, HUD, etc.).</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Returns</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OnMilestoneReached(string milestoneCode, string displayName, string description)</code></td>
+                <td><code>void</code></td>
+                <td>Called when a milestone is completed.</td>
+              </tr>
+              <tr>
+                <td><code>OnPrestigeAvailable(string prestigeCode, double potentialReward)</code></td>
+                <td><code>void</code></td>
+                <td>Called when prestige becomes available for the first time.</td>
+              </tr>
+              <tr>
+                <td><code>OnOfflineProgressReady(IdleProgressReport report)</code></td>
+                <td><code>void</code></td>
+                <td>Called when offline progress has been calculated and is ready to display.</td>
+              </tr>
+              <tr>
+                <td><code>OnGeneratorMilestoneReached(string generatorCode, int level, string milestoneDescription)</code></td>
+                <td><code>void</code></td>
+                <td>Called when a generator milestone threshold is reached.</td>
+              </tr>
+              <tr>
+                <td><code>OnBuffExpired(string buffId)</code></td>
+                <td><code>void</code></td>
+                <td>Called when a temporary buff expires.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 14: Events Reference                                 -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="events-reference">Events Reference</h2>
+          <p>Complete table of every event across all runtime trackers. Subscribe to these in your
+            game controller for UI updates, sound effects, analytics, and state synchronization.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Event</th>
+                <th>Signature</th>
+                <th>When Fired</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>IdleResourcePool</code></td>
+                <td><code>OnResourceChanged</code></td>
+                <td><code>Action&lt;string, double, double&gt;</code></td>
+                <td>Any resource amount changes (resourceCode, oldAmount, newAmount)</td>
+              </tr>
+              <tr>
+                <td><code>IdleResourcePool</code></td>
+                <td><code>OnCapReached</code></td>
+                <td><code>Action&lt;string, double&gt;</code></td>
+                <td>A resource hits its cap (resourceCode, capAmount)</td>
+              </tr>
+              <tr>
+                <td><code>IdleResourcePool</code></td>
+                <td><code>OnResourceDepleted</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>A resource reaches zero (resourceCode)</td>
+              </tr>
+              <tr>
+                <td><code>IdleGeneratorManager</code></td>
+                <td><code>OnGeneratorLevelChanged</code></td>
+                <td><code>Action&lt;string, int, int&gt;</code></td>
+                <td>A generator is purchased or leveled (code, oldLevel, newLevel)</td>
+              </tr>
+              <tr>
+                <td><code>IdleGeneratorManager</code></td>
+                <td><code>OnGeneratorUnlocked</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>A generator is unlocked (code)</td>
+              </tr>
+              <tr>
+                <td><code>IdleGeneratorManager</code></td>
+                <td><code>OnMilestoneReached</code></td>
+                <td><code>Action&lt;string, IdleGeneratorMilestone&gt;</code></td>
+                <td>A generator milestone threshold is crossed (code, milestone)</td>
+              </tr>
+              <tr>
+                <td><code>IdleGeneratorManager</code></td>
+                <td><code>OnGeneratorAutomated</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>A generator becomes automated (code)</td>
+              </tr>
+              <tr>
+                <td><code>IdleGeneratorManager</code></td>
+                <td><code>OnTimerCompleted</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>A Timer-mode generator completes a cycle (code)</td>
+              </tr>
+              <tr>
+                <td><code>IdleUpgradeTracker</code></td>
+                <td><code>OnUpgradePurchased</code></td>
+                <td><code>Action&lt;string, int&gt;</code></td>
+                <td>An upgrade is purchased (code, newPurchaseCount)</td>
+              </tr>
+              <tr>
+                <td><code>IdleUpgradeTracker</code></td>
+                <td><code>OnAutomatorPurchased</code></td>
+                <td><code>Action&lt;string, string&gt;</code></td>
+                <td>An Automate-type upgrade is purchased (upgradeCode, targetCode)</td>
+              </tr>
+              <tr>
+                <td><code>IdleUpgradeTracker</code></td>
+                <td><code>OnUnlockPurchased</code></td>
+                <td><code>Action&lt;string, string&gt;</code></td>
+                <td>An Unlock-type upgrade is purchased (upgradeCode, targetCode)</td>
+              </tr>
+              <tr>
+                <td><code>IdlePrestigeManager</code></td>
+                <td><code>OnPrestigeExecuted</code></td>
+                <td><code>Action&lt;string, double&gt;</code></td>
+                <td>A prestige is executed (prestigeCode, pointsEarned)</td>
+              </tr>
+              <tr>
+                <td><code>IdlePrestigeManager</code></td>
+                <td><code>OnPrestigeAvailable</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>A prestige becomes available (prestigeCode)</td>
+              </tr>
+              <tr>
+                <td><code>IdleMilestoneTracker</code></td>
+                <td><code>OnMilestoneCompleted</code></td>
+                <td><code>Action&lt;string, IdleMilestoneDefinition&gt;</code></td>
+                <td>A milestone is completed for the first time (code, definition)</td>
+              </tr>
+              <tr>
+                <td><code>IdleMilestoneTracker</code></td>
+                <td><code>OnMilestoneRepeated</code></td>
+                <td><code>Action&lt;string, int&gt;</code></td>
+                <td>A repeatable milestone is completed again (code, completionCount)</td>
+              </tr>
+              <tr>
+                <td><code>IdleMilestoneTracker</code></td>
+                <td><code>OnMilestoneProgress</code></td>
+                <td><code>Action&lt;string, double, double&gt;</code></td>
+                <td>Progress reported for an incomplete milestone (code, currentValue, targetValue)</td>
+              </tr>
+              <tr>
+                <td><code>IdleBuffManager</code></td>
+                <td><code>OnBuffApplied</code></td>
+                <td><code>Action&lt;string, IdleActiveBuff&gt;</code></td>
+                <td>A buff is applied (buffId, buff)</td>
+              </tr>
+              <tr>
+                <td><code>IdleBuffManager</code></td>
+                <td><code>OnBuffExpired</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>A buff expires naturally (buffId)</td>
+              </tr>
+              <tr>
+                <td><code>IdleBuffManager</code></td>
+                <td><code>OnBuffRemoved</code></td>
+                <td><code>Action&lt;string&gt;</code></td>
+                <td>A buff is manually removed (buffId)</td>
+              </tr>
+              <tr>
+                <td><code>IdleAutoPurchaser</code></td>
+                <td><code>OnAutoPurchased</code></td>
+                <td><code>Action&lt;string, string&gt;</code></td>
+                <td>An auto-purchase occurs (type "generator"/"upgrade", code)</td>
+              </tr>
+              <tr>
+                <td><code>IdleStatisticsTracker</code></td>
+                <td><code>OnStatChanged</code></td>
+                <td><code>Action&lt;string, double&gt;</code></td>
+                <td>Any stat changes (statName, newValue)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 15: Enums Reference                                  -->
+        <!-- ============================================================ -->
+
+        <div class="section">
+          <h2 id="enums-reference">Enums Reference</h2>
+          <p>All enums in the <code>SimpleIdleForge</code> namespace with every value and its meaning.</p>
+
+          <h3>IdleCostScaling</h3>
+          <p>Cost scaling formula type for generators and repeatable upgrades.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Formula</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>None</code></td>
+                <td><code>cost(n) = baseCost</code></td>
+                <td>No scaling &mdash; cost stays constant.</td>
+              </tr>
+              <tr>
+                <td><code>Linear</code></td>
+                <td><code>cost(n) = baseCost + (n * factor)</code></td>
+                <td>Linear increase per level.</td>
+              </tr>
+              <tr>
+                <td><code>Exponential</code></td>
+                <td><code>cost(n) = baseCost * factor^n</code></td>
+                <td>The most common idle game formula. Cookie Clicker uses factor = 1.15.</td>
+              </tr>
+              <tr>
+                <td><code>Polynomial</code></td>
+                <td><code>cost(n) = baseCost * n^factor</code></td>
+                <td>Power curve. Factor 2 = quadratic, factor 0.5 = sub-quadratic.</td>
+              </tr>
+              <tr>
+                <td><code>Logarithmic</code></td>
+                <td><code>cost(n) = baseCost * (1 + factor * ln(n+1))</code></td>
+                <td>Gentle late-game curve. Costs grow very slowly at high levels.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleBonusType</h3>
+          <p>Bonus and effect type for upgrades, milestones, prestige bonuses, and buffs.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Multiply</code></td>
+                <td>Multiply the target value. Applied last in the bonus pipeline. Each multiplier stacks multiplicatively.</td>
+              </tr>
+              <tr>
+                <td><code>AddFlat</code></td>
+                <td>Add a flat amount to the base value. Applied first in the bonus pipeline.</td>
+              </tr>
+              <tr>
+                <td><code>AddPercent</code></td>
+                <td>Add a percentage of the base value. All percents are summed before multiplying. 0.5 = +50%.</td>
+              </tr>
+              <tr>
+                <td><code>Unlock</code></td>
+                <td>Unlock a previously locked feature, generator, or upgrade. Not a numeric bonus.</td>
+              </tr>
+              <tr>
+                <td><code>Automate</code></td>
+                <td>Automate purchasing of a target generator. Not a numeric bonus.</td>
+              </tr>
+              <tr>
+                <td><code>ResourceGrant</code></td>
+                <td>Grant a one-time resource amount (from milestones or prestige rewards). Not a production bonus.</td>
+              </tr>
+              <tr>
+                <td><code>Speed</code></td>
+                <td>Modify timer interval for Timer-mode generators. Formula: interval / (1 + totalSpeed). Positive = faster.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleProductionMode</h3>
+          <p>Production mode for generators.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Continuous</code></td>
+                <td>Produces resources every frame at a continuous rate (X per second). Classic Cookie Clicker style.</td>
+              </tr>
+              <tr>
+                <td><code>Timer</code></td>
+                <td>Produces resources in batches every N seconds. Adventure Capitalist style. Requires manual collection unless automated.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleTargetType</h3>
+          <p>Target type for upgrades, bonuses, and buffs.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Generator</code></td>
+                <td>Affects a specific generator (identified by targetCode).</td>
+              </tr>
+              <tr>
+                <td><code>Resource</code></td>
+                <td>Affects a specific resource (identified by targetCode).</td>
+              </tr>
+              <tr>
+                <td><code>Global</code></td>
+                <td>Affects everything globally. targetCode is ignored or empty.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleResetTarget</h3>
+          <p>Target type for prestige reset rules.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Resource</code></td>
+                <td>Reset a resource amount. targetCode = specific code or "ALL".</td>
+              </tr>
+              <tr>
+                <td><code>Generator</code></td>
+                <td>Reset generator levels. targetCode = specific code or "ALL".</td>
+              </tr>
+              <tr>
+                <td><code>Upgrade</code></td>
+                <td>Reset upgrade purchase counts. targetCode = specific code or "ALL".</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleConditionType</h3>
+          <p>Condition type for prerequisites and milestone conditions.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ResourceAmount</code></td>
+                <td>Check a resource's current amount.</td>
+              </tr>
+              <tr>
+                <td><code>GeneratorLevel</code></td>
+                <td>Check a generator's current level.</td>
+              </tr>
+              <tr>
+                <td><code>TotalGenerators</code></td>
+                <td>Check total generators owned across all types.</td>
+              </tr>
+              <tr>
+                <td><code>UpgradePurchased</code></td>
+                <td>Check if an upgrade has been purchased (count &gt; 0).</td>
+              </tr>
+              <tr>
+                <td><code>PrestigeCount</code></td>
+                <td>Check prestige count for a layer.</td>
+              </tr>
+              <tr>
+                <td><code>TotalProduction</code></td>
+                <td>Check total production rate for a resource.</td>
+              </tr>
+              <tr>
+                <td><code>MilestoneCompleted</code></td>
+                <td>Check if a milestone/achievement has been completed.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleComparison</h3>
+          <p>Comparison operator for prerequisites and milestone conditions.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Operator</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Equals</code></td>
+                <td><code>==</code></td>
+                <td>Current value equals target (with epsilon tolerance).</td>
+              </tr>
+              <tr>
+                <td><code>NotEquals</code></td>
+                <td><code>!=</code></td>
+                <td>Current value does not equal target.</td>
+              </tr>
+              <tr>
+                <td><code>GreaterThan</code></td>
+                <td><code>&gt;</code></td>
+                <td>Current value is strictly greater than target.</td>
+              </tr>
+              <tr>
+                <td><code>LessThan</code></td>
+                <td><code>&lt;</code></td>
+                <td>Current value is strictly less than target.</td>
+              </tr>
+              <tr>
+                <td><code>GreaterOrEqual</code></td>
+                <td><code>&gt;=</code></td>
+                <td>Current value is greater than or equal to target. The most common operator for milestones.</td>
+              </tr>
+              <tr>
+                <td><code>LessOrEqual</code></td>
+                <td><code>&lt;=</code></td>
+                <td>Current value is less than or equal to target.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdlePrestigeFormula</h3>
+          <p>Prestige reward formula type. Controls how prestige points scale with source amount.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Formula</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Linear</code></td>
+                <td><code>floor(scale * (source / base))</code></td>
+                <td>Points grow linearly. Simple but rarely used &mdash; too generous at high amounts.</td>
+              </tr>
+              <tr>
+                <td><code>Sqrt</code></td>
+                <td><code>floor(scale * sqrt(source / base))</code></td>
+                <td>The most common formula. Diminishing returns encourage repeated prestiges.</td>
+              </tr>
+              <tr>
+                <td><code>Log</code></td>
+                <td><code>floor(scale * log10(source / base + 1))</code></td>
+                <td>Very aggressive diminishing returns. Points grow extremely slowly.</td>
+              </tr>
+              <tr>
+                <td><code>Polynomial</code></td>
+                <td><code>floor(scale * (source / base)^exponent)</code></td>
+                <td>Configurable curve. exponent &lt; 1 for diminishing, &gt; 1 for accelerating.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleNumberFormat</h3>
+          <p>Number display format for idle game UI.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Example Output</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Short</code></td>
+                <td>1.50K, 1.50M, 1.50B, 1.50T, 1.50Qa</td>
+                <td>Suffix notation. The most common format for idle games.</td>
+              </tr>
+              <tr>
+                <td><code>Scientific</code></td>
+                <td>1.50e3, 1.50e6, 1.50e9</td>
+                <td>Scientific notation. Compact for extremely large numbers.</td>
+              </tr>
+              <tr>
+                <td><code>Engineering</code></td>
+                <td>1.50x10^3, 1.50x10^6</td>
+                <td>Engineering notation. Exponent always a multiple of 3.</td>
+              </tr>
+              <tr>
+                <td><code>Full</code></td>
+                <td>1,500 / 1,500,000</td>
+                <td>Full number with comma separators. Falls back to scientific for very large values.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleAutoBuyStrategy</h3>
+          <p>Strategy for the IdleAutoPurchaser's global generator auto-buy behavior.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Cheapest</code></td>
+                <td>Buy the cheapest affordable generator first. Efficient for steady growth.</td>
+              </tr>
+              <tr>
+                <td><code>MostExpensive</code></td>
+                <td>Buy the most expensive affordable generator first. Best value per purchase.</td>
+              </tr>
+              <tr>
+                <td><code>RoundRobin</code></td>
+                <td>Buy generators in round-robin order. Keeps levels balanced.</td>
+              </tr>
+              <tr>
+                <td><code>Disabled</code></td>
+                <td>No global auto-buying. Individual generators can still be automated via Automate upgrades.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>IdleOfflineMode</h3>
+          <p>How offline efficiency scales with time away. Used by <code>IdleOfflineEfficiency</code>.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Value</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Flat</code></td>
+                <td>Constant efficiency regardless of time (e.g., always 50%). Simplest option.</td>
+              </tr>
+              <tr>
+                <td><code>Curve</code></td>
+                <td>Efficiency follows a Unity AnimationCurve over hours offline. Full designer control.</td>
+              </tr>
+              <tr>
+                <td><code>Step</code></td>
+                <td>Efficiency changes at defined hour breakpoints. Easy to configure with clear tiers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </main>
+    </div>
+
+    <div class="footer">
+      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
+      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
+    </div>
+
+  </div>
+
+</body>
+</html>

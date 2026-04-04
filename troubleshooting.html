@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Troubleshooting - Simple Idle Forge</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <div class="page-wrap">
+
+    <div class="format-selector" id="top">
+      <span class="format-label">View Format:</span>
+      <a href="index.html" class="format-link active">Multi-Page</a>
+      <a href="single-page.html" class="format-link">Single Page</a>
+    </div>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="quick-start.html">Quick Start</a></li>
+        <li><a href="resource-forge.html">Resources</a></li>
+        <li><a href="generator-forge.html">Generators</a></li>
+        <li><a href="upgrade-forge.html">Upgrades</a></li>
+        <li><a href="prestige-forge.html">Prestige</a></li>
+        <li><a href="achievement-forge.html">Achievements</a></li>
+        <li><a href="schema-export.html">JSON Workflow</a></li>
+        <li><a href="api-reference.html">API Reference</a></li>
+        <li><a href="demos.html">Demos</a></li>
+        <li><a href="troubleshooting.html" class="active">Troubleshooting</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Troubleshooting</h1>
+      <p class="tagline">Quick Fixes for Common Questions and Unexpected Behavior.</p>
+    </div>
+
+    <div class="page-layout">
+      <aside class="toc">
+        <h3>On This Page</h3>
+        <ul>
+          <li><a href="#common-issues">Common Issues</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+          <li><a href="#getting-help">Getting Help</a></li>
+        </ul>
+      </aside>
+      <main class="content">
+
+        <div class="section">
+          <h2 id="common-issues">Common Issues</h2>
+          <p>These are the problems that come up most often, along with their solutions. If you are stuck on
+            something, start here &mdash; there is a good chance your issue is one of these.</p>
+
+          <h3>My database did not generate</h3>
+          <p>After clicking Generate, the toolkit writes new script files to your project. Unity must recompile
+            these scripts before the database asset can be created. This happens automatically through a process
+            called domain reload &mdash; you will see a small spinner in the bottom-right corner of the Unity
+            Editor while it is working.</p>
+          <p>If the spinner seems stuck or the database asset never appears, try forcing a refresh: go to
+            <strong>Assets &rarr; Refresh</strong> (or press <strong>Ctrl+R</strong>). This tells Unity to
+            re-scan for new files and trigger compilation. In most cases, this resolves the issue immediately.</p>
+          <p>If the database still does not appear after a refresh, check the Console window
+            (<strong>Window &rarr; General &rarr; Console</strong>) for red error messages. A compilation error
+            in any script &mdash; even one unrelated to Simple Idle Forge &mdash; will block the domain reload
+            and prevent the database from being created. Fix the compilation error first, then try generating
+            again.</p>
+
+          <h3>The Generate button is greyed out</h3>
+          <p>The Generate button stays disabled until your wizard data passes all validation checks. Look at the
+            validation panel above the Generate button &mdash; it lists every issue that needs to be resolved.
+            The most common causes are:</p>
+          <ul>
+            <li><strong>Empty database name.</strong> Go back to Step 1 and give your database a name. The name
+              is used to generate file names and class names, so it cannot be blank.</li>
+            <li><strong>No entries.</strong> You need at least one entry to generate a database. Go to Step 3 and
+              create at least one entry, or import entries from JSON in Step 2.</li>
+            <li><strong>Duplicate codes.</strong> Every entry must have a unique code. If two entries share the
+              same code, the validation will flag both of them. Go to Step 3, find the duplicates (the validation
+              message tells you which codes are duplicated), and rename one of them.</li>
+            <li><strong>Invalid characters in codes.</strong> Codes must use <code>UPPER_SNAKE_CASE</code> &mdash;
+              uppercase letters, digits, and underscores only. No spaces, no hyphens, no special characters. A code
+              like <code>Gold Mine</code> or <code>gold-mine</code> will fail validation. Use
+              <code>GOLD_MINE</code> instead.</li>
+          </ul>
+
+          <h3>My resource codes do not appear in the Generator Forge</h3>
+          <p>The Generator Forge does not scan your entire project for resource databases. It only knows about
+            databases that you have explicitly linked in Step 1 of the Generator Forge wizard. Open the Generator
+            Forge, go to Step 1, and scroll down to the <strong>Linked Resource Databases</strong> section. Drag
+            your generated resource database asset into the list. Once linked, every resource code from that
+            database will appear in the resource code dropdowns throughout the Generator Forge's builder.</p>
+          <p>The same applies to the Upgrade Forge (which needs both resource and generator databases linked),
+            the Prestige Forge (resource, generator, and upgrade databases), and the Achievement Forge (all
+            four). Each forge only sees the databases you have explicitly connected.</p>
+
+          <h3>Timer production does not show progress bars</h3>
+          <p>Timer production requires two things to work correctly. First, the generator's
+            <strong>Production Mode</strong> must be set to <strong>Timer</strong> (not Continuous) in the
+            Generator Forge builder. Second, the <strong>Production Interval</strong> must be greater than zero
+            &mdash; this is the number of seconds each production cycle takes. If the interval is zero,
+            there is no timer to display.</p>
+          <p>If you have set both correctly and still do not see progress bars, check your runtime UI code. The
+            demo games read each generator's production mode from the database and only render a progress bar
+            for Timer generators. Your UI needs to check the production mode and render accordingly. Look at
+            any demo's runtime manager for an example of how this is handled.</p>
+
+          <h3>The prestige button is always disabled</h3>
+          <p>The prestige system requires two conditions to be met before a prestige can be executed. First, the
+            source resource amount (the resource the prestige formula reads from) must exceed the
+            <strong>Minimum to Prestige</strong> value defined in the Prestige Forge. If your minimum is set to
+            1,000,000 and the player only has 500,000, the prestige is unavailable.</p>
+          <p>Second, the calculated reward from the prestige formula must be greater than zero. Even if the player
+            has enough of the source resource to exceed the minimum, a formula with a very high base divisor might
+            produce a reward of zero at that level. Open the Prestige Forge builder, look at the formula preview
+            slider, and check what reward the formula produces at the source amounts your players are reaching.
+            If the reward is 0 at realistic source amounts, your formula needs tuning &mdash; try lowering the
+            divisor or switching to a more generous formula type.</p>
+
+          <h3>Achievements are not completing</h3>
+          <p>Achievement conditions are evaluated periodically, not continuously. In the demo games, the milestone
+            tracker checks conditions every 0.5 seconds. If your own implementation uses a different interval,
+            or if conditions are only checked on specific events, make sure the checking is actually happening.</p>
+          <p>Beyond timing, the most common issue is a mismatch between the condition's comparison operator and
+            the intended threshold. If your achievement says "Reach 1,000,000 Gold" and uses
+            <strong>Greater Than</strong> (&gt;) as the operator, the player needs <em>more than</em> 1,000,000
+            &mdash; exactly 1,000,000 will not trigger it. Use <strong>Greater or Equal</strong> (&gt;=) if you
+            want exact thresholds to count. Also verify that the condition type and target code are correct &mdash;
+            a condition checking <code>GeneratorLevel</code> against a resource code, for example, will never
+            evaluate to true.</p>
+
+          <h3>Cross-forge codes do not appear</h3>
+          <p>Cross-forge integration requires two things. First, the companion package must be installed in your
+            project. Simple Idle Forge detects companion packages automatically through both UPM version defines
+            and reflection-based type probing &mdash; you do not need to enable anything manually. If the companion
+            package is installed and Unity has recompiled, the bridge is active.</p>
+          <p>Second, you must link the companion's databases in the <strong>Cross-Forge Databases</strong> section
+            of Step 1 in the forge wizard you are working in. Bridges are detected automatically, but databases
+            must be linked manually. Drag the companion database into the appropriate slot, and its codes will
+            appear in the relevant dropdowns throughout the builder.</p>
+
+          <h3>My JSON import has errors</h3>
+          <p>The import validation checks every cross-reference in your JSON against the databases you have linked
+            in the forge wizard. The most common cause of import errors is resource codes in your JSON that do not
+            match any code in your linked resource databases. For example, if your generator JSON references a
+            resource code <code>GEMS</code>, but your linked resource database does not contain an entry with the
+            code <code>GEMS</code>, the import will flag it.</p>
+          <p>Check the error messages &mdash; they tell you exactly which entry, which field, and which code
+            failed validation. Common fixes include:</p>
+          <ul>
+            <li>Correcting typos in resource codes (the JSON says <code>GOLDD</code>, the database has
+              <code>GOLD</code>)</li>
+            <li>Linking missing databases in Step 1 before importing</li>
+            <li>Fixing invalid enum values (the JSON says <code>Exponetial</code>, the valid value is
+              <code>Exponential</code>)</li>
+            <li>Adding missing required fields (every entry needs at least a <code>code</code> and a
+              <code>name</code>)</li>
+          </ul>
+
+          <h3>Numbers display as scientific notation</h3>
+          <p>If your resource amounts are showing up as values like <code>1.5E+06</code> instead of
+            <code>1.5M</code>, the resource's display format is set to Scientific. Open the Resource Forge
+            wizard, go to Step 3 (Builder), find the resource, and change its <strong>Display Format</strong>
+            from <strong>Scientific</strong> to <strong>Short</strong>. The Short format uses the K/M/B/T/Qa/Qi
+            suffix system that players expect in idle games. Regenerate the database after making the change.</p>
+
+          <h3>The domain reload takes too long</h3>
+          <p>The first time you generate from any forge, Unity needs to compile entirely new script files (the
+            enum, the database class, and the custom editor class). This triggers a full domain reload, which
+            can take several seconds depending on the size of your project. This is normal.</p>
+          <p>Subsequent generations are faster because the script files already exist &mdash; Unity only needs
+            to recompile the changed files and update the database asset. If domain reloads are consistently slow,
+            it is usually because your overall project has many scripts that Unity recompiles on every change. This
+            is a Unity-wide issue, not specific to Simple Idle Forge. Reducing your project's total script count
+            or using assembly definitions to isolate frequently-changing code can help.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="faq">Frequently Asked Questions</h2>
+
+          <h3>Can I modify generated databases after generation?</h3>
+          <p>Yes. Your generated database is a standard Unity asset that you can select in the Project window and
+            edit directly in the Inspector. The custom editor provides search, filtering, and pagination to make
+            this comfortable even for large databases. Any changes you make in the Inspector are saved to the
+            asset immediately.</p>
+          <p>However, if you regenerate from the forge wizard, your Inspector changes will be overwritten with
+            whatever is currently in the wizard. The wizard is the source of truth during generation. If you want
+            a change to persist through regeneration, make it in the wizard data (Step 3) and regenerate. For
+            quick one-off tweaks that you do not plan to regenerate over, editing in the Inspector is perfectly
+            fine.</p>
+
+          <h3>Can I use multiple resource databases in one game?</h3>
+          <p>Yes. All runtime components &mdash; the resource pool, generator manager, upgrade tracker, prestige
+            manager, and milestone tracker &mdash; support initialization from multiple databases. When you initialize
+            a component with multiple databases, their entries are merged into a single working set. Resources are
+            deduplicated by code, so if two databases both define a <code>GOLD</code> resource, only one will be
+            used (the first one encountered).</p>
+          <p>This is useful when you want to split your game data into logical modules &mdash; one database for
+            base game resources, another for expansion resources, another for seasonal event resources. Each can
+            be authored and managed independently in its own forge wizard, then merged at runtime.</p>
+
+          <h3>Do I need all five forges?</h3>
+          <p>No. Use only the forges your game needs. The forges are designed to work independently, with optional
+            connections between them.</p>
+          <p>A simple clicker game might only need the <strong>Resource Forge</strong> (to define currencies) and
+            the <strong>Generator Forge</strong> (to define producers). An idle game with upgrades adds the
+            <strong>Upgrade Forge</strong>. A game with reset mechanics adds the <strong>Prestige Forge</strong>.
+            And achievements are always optional &mdash; add the <strong>Achievement Forge</strong> when you want
+            milestone goals and challenges.</p>
+          <p>You can also add forges later. Start with Resources and Generators, build your core loop, play-test
+            it, and then add Upgrades and Prestige when you are ready to deepen the progression. Each new forge
+            links to your existing databases and builds on what you have already created.</p>
+
+          <h3>Does Simple Idle Forge handle save and load?</h3>
+          <p>It handles the data side &mdash; every runtime component (resource pool, generator manager, upgrade
+            tracker, prestige manager, milestone tracker, buff manager, auto-purchaser, and statistics tracker)
+            can export its complete state as a snapshot object and restore from one. Snapshots are plain data
+            structures that are easy to serialize.</p>
+          <p>The actual persistence &mdash; where the save data goes and how it gets there &mdash; is up to you.
+            The toolkit defines the <code>IIdleSaveHandler</code> interface with Save, Load, Delete, and HasSave
+            methods that you implement with whatever storage backend your game uses: PlayerPrefs for simple games,
+            a JSON file for portability, cloud saves for cross-device sync, or any other approach. The toolkit
+            never makes assumptions about your save infrastructure.</p>
+
+          <h3>Can I use this for a non-idle game?</h3>
+          <p>The toolkit is designed and optimized for idle and incremental games, but many of its components are
+            generic enough to work in other genres. The resource tracking system works in any game with currencies
+            or inventories. The upgrade system works in any game with purchasable boosts. The achievement system
+            works anywhere you want milestone-based goals. The number formatting and cost scaling utilities are
+            useful whenever you have large numbers or escalating costs.</p>
+          <p>What makes it specifically "idle" is the combination of offline progress calculation, prestige reset
+            cycles, auto-purchase automation, continuous and timer production modes, and the bonus stacking pipeline.
+            If your game uses some of these mechanics (RPGs with idle farming, tycoon games, strategy games with
+            production chains), Simple Idle Forge will feel right at home. If your game has none of these mechanics,
+            you might be better served by a more general-purpose data toolkit.</p>
+
+          <h3>What Unity versions are supported?</h3>
+          <p>Simple Idle Forge supports <strong>Unity 2021.3</strong> (the Long-Term Support release) and every
+            version after it, including Unity 2022, Unity 2023, and Unity 6. The toolkit uses stable, well-tested
+            Unity features and avoids experimental or version-specific functionality. If your project compiles on
+            Unity 2021.3 or later, Simple Idle Forge will work.</p>
+          <p>Both the <strong>Mono</strong> and <strong>IL2CPP</strong> scripting backends are fully supported, on
+            every platform Unity targets &mdash; Windows, macOS, Linux, Android, iOS, WebGL, and consoles.</p>
+
+          <h3>Are there any dependencies?</h3>
+          <p>None. Simple Idle Forge is completely standalone. It does not depend on any third-party plugins,
+            any Unity packages beyond the core engine, or any paid add-ons. Import it and it works.</p>
+          <p>The five companion forge packages (Simple Attribute Forge, Simple Item Forge, Simple Enemy Forge,
+            Simple Quest Forge, and Simple Skill Forge) are entirely optional. They enrich the wizard dropdowns
+            with cross-forge codes when present, but Simple Idle Forge has full functionality without any of
+            them installed. The bridges detect companion packages at compile time and gracefully do nothing
+            when they are absent.</p>
+        </div>
+
+        <div class="section">
+          <h2 id="getting-help">Getting Help</h2>
+          <p>If you have run through the troubleshooting list and the FAQ and your issue is not covered, here
+            is how to get support.</p>
+
+          <h3>Email Support</h3>
+          <p>Reach out directly at
+            <a href="mailto:livingfailuregames@gmail.com"><strong>livingfailuregames@gmail.com</strong></a>.
+            Include the following information to help resolve your issue quickly:</p>
+          <ul>
+            <li>Your Unity version (e.g., 2022.3.18f1)</li>
+            <li>Your Simple Idle Forge version (check <code>package.json</code> in the package folder)</li>
+            <li>Which forge you are working with (Resource, Generator, Upgrade, Prestige, or Achievement)</li>
+            <li>What step you are on (Setup, Definitions, Builder, Settings, or Generate)</li>
+            <li>What you expected to happen and what happened instead</li>
+            <li>Any error messages from the Unity Console (copy the full text, not just the first line)</li>
+          </ul>
+
+          <h3>Asset Store Reviews</h3>
+          <p>If Simple Idle Forge helped you build something, consider leaving a review on the
+            <strong>Unity Asset Store</strong> page. Reviews help other developers find the toolkit and let us
+            know what is working well. If something is not working, a review is also a valid way to flag it &mdash;
+            but emailing directly will get you a faster response.</p>
+
+          <h3>Documentation</h3>
+          <p>You are already here, but just in case: the full documentation is included offline in the package
+            and is always available without an internet connection. Start at the
+            <a href="index.html">Home</a> page for an overview, follow the
+            <a href="quick-start.html">Quick Start</a> for a hands-on tutorial, read the individual forge pages
+            (<a href="resource-forge.html">Resources</a>,
+            <a href="generator-forge.html">Generators</a>,
+            <a href="upgrade-forge.html">Upgrades</a>,
+            <a href="prestige-forge.html">Prestige</a>,
+            <a href="achievement-forge.html">Achievements</a>) for detailed feature guides, and check the
+            <a href="api-reference.html">API Reference</a> for runtime component documentation.</p>
+        </div>
+
+      </main>
+    </div>
+
+    <div class="footer">
+      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
+      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
+    </div>
+
+  </div>
+
+</body>
+</html>
