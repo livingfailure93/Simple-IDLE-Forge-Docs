@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrading from 1.x - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<a href="upgrading.html" class="on" aria-current="page" data-k="before you import what keeps working files left over from 1.x fixes that can change your numbers moving a game into the studio the old wizards">Upgrading from 1.x</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">Start</p>
+<h1>Upgrading from 1.x</h1>
+<p class="lead">2.0 is a free update for everyone who owns 1.x. Import it over your project and your 1.x game keeps compiling and running as it did. This page covers what to do before you import, what's left over afterwards, the bug fixes that can change your numbers, and how to move a game into the Studio when you're ready.</p>
+<h2 id="before">Before you import</h2>
+<ol class="steps">
+<li><b>Back up your project.</b> Commit it to version control or copy the project folder, so you can go back.</li>
+<li><b>Use Unity 2022.3 LTS or later.</b> 2.0 is tested on Unity 2022.3 LTS and Unity 6. Upgrade an older project's Unity first, and check that it runs, before you bring in 2.0.</li>
+<li><b>Import 2.0 over 1.x.</b> In <span class="path">Window &gt; Package Manager &gt; My Assets</span>, find Simple Idle Forge, press <b>Update</b>, then <b>Import</b>, and import everything.</li>
+<li><b>Read the Console.</b> The project should compile with no errors. The What's New window opens once to show what's new.</li>
+</ol>
+
+<h2 id="keeps-working">What keeps working</h2>
+<p>Keeping 1.x projects working was a hard rule for 2.0, and it's tested on every change.</p>
+<ul>
+<li><b>Your generated databases</b> and the code the wizards generated for them, such as their enums, keep compiling and working. The 1.x demos' generated code is compiled and played against 2.0 by the tests.</li>
+<li><b>Your scripts.</b> No public type, method, property or event of 1.x was removed or renamed. Five methods gained optional parameters at the end (<code>IdleNumberFormatter.Format</code> and <code>FormatRate</code>, and <code>IdleBonusResolver</code>'s three <code>Build...Collector</code> methods), so calls to them compile as before. Five enums gained values at the end, and none of the old values moved.</li>
+<li><b>Your saves.</b> 1.x saves load in 2.0, including the old Idle CEO and RPG demos' save files. Amounts past 1.8e308 are new, so a 2.0 save also writes the 1.x number fields, capped at the largest double.</li>
+<li><b>The six wizards</b> are still in the menu and still generate databases as they did. See <a href="#wizards">The old wizards</a>.</li>
+</ul>
+<p>Amounts, costs and production are now <code>IdleNumber</code>, which goes far past a double's 1.8e308. Every 1.x method kept its <code>double</code> version and gives the same results as before below 1e300. The <code>Big</code> versions, such as <code>GetAmountBig</code>, are there for when your game needs more.</p>
+
+<h2 id="leftovers">Files left over from 1.x</h2>
+<p>Importing a package adds and updates files but never deletes any, so the files 2.0 retired stay in your project. They still compile next to 2.0, and they're tested that way, so nothing breaks if you leave them. On Unity 6 the retired demo scripts give a dozen warnings about <code>FindFirstObjectByType</code>, as they did in 1.x, and deleting them clears those. You can delete them when you're sure your game doesn't use them:</p>
+<div class="tw"><table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td><span class="path">Scenes</span></td><td>SimpleKingdomScene, SimpleFactoryTycoonScene, SimpleIdleSurvivalScene, SimpleIdleCEO and SimpleIdleRPGScenes. The 2.0 demos are the scenes ending in <code>2Scene</code>, opened from the hub.</td></tr>
+<tr><td><span class="path">Runtime/Demo</span></td><td>SimpleKingdomDemo, FactoryTycoonDemo, SurvivalIdleDemo, SimpleIdleCEODemo, SimpleIdleCEOSaveManager, RPGIdleDemo, RPGIdleSaveManager, RPGIdleDataSources and HubController.</td></tr>
+<tr><td><span class="path">Editor/Demo</span></td><td>SimpleKingdomDemoGenerator, FactoryTycoonDemoGenerator, SurvivalIdleDemoGenerator, SimpleIdleCEODemoGenerator, RPGIdleDemoGenerator and HubGenerator. Their items under <span class="path">Dev</span> in the menu go with them.</td></tr>
+<tr><td><span class="path">Documentation</span></td><td>The 1.x pages: resource-forge, generator-forge, upgrade-forge, manager-forge, prestige-forge, achievement-forge and schema-export, and <span class="path">assets/styles.css</span>.</td></tr>
+</table></div>
+<div class="warn"><p><b>Built on a demo script?</b> If your game uses one of those scripts, such as a copy of the CEO demo's save manager, keep it. They're yours now, and they keep working, but 2.0 won't update them.</p></div>
+<p>Keep <span class="path">Generated</span>: the 2.0 demos are built from the 1.x demos' data in it.</p>
+
+<h2 id="changes">Fixes that can change your numbers</h2>
+<p>2.0 fixes bugs in the 1.x runtime, and a few of them change what a game does when it relied on the old behaviour. If your game has any of these, play it or run it on the <a href="balance.html">Balance</a> page after you import.</p>
+<div class="tw"><table>
+<tr><th>What</th><th>1.x</th><th>2.0</th></tr>
+<tr><td>Generator level milestones ("level 25: production x2")</td><td>Raised an event and did nothing else</td><td>Apply their bonus</td></tr>
+<tr><td>Bonuses aimed at a resource ("Gold x2")</td><td>Never applied</td><td>Apply</td></tr>
+<tr><td>Production bonuses aimed at an upgrade or a manager</td><td>Also boosted a generator with the same code</td><td>Reach only what they're aimed at. Offline bonuses got the same fix.</td></tr>
+<tr><td>Repeatable achievements</td><td>Paid their reward every frame while the goal held</td><td>An "at least" goal steps up: the second time needs twice the target, the third three times. A yes-or-no goal repeats each time it comes true again.</td></tr>
+<tr><td>Polynomial prestige requirement scaling</td><td>The second prestige needed as much as the first</td><td>Minimum × (runs + 1) to the power of the factor: 1M, 4M, 9M with a factor of 2. Linear is unchanged.</td></tr>
+<tr><td><code>OnPrestigeAvailable</code></td><td>Fired on every check</td><td>Fires once each time a layer becomes ready</td></tr>
+<tr><td>Cap mode None</td><td>Clamped at the cap anyway</td><td>Shows the cap without limiting the amount, as documented</td></tr>
+<tr><td>Cap and offline step tables whose first step is above 0</td><td>Used the first step from the start</td><td>Run at full speed until the first step</td></tr>
+<tr><td>A resource listed twice in one cost</td><td>Each line checked alone, so 150 Gold paid for 100 + 100</td><td>Charged in full</td></tr>
+<tr><td>Linear cost scaling with a negative factor</td><td>Later levels paid the player</td><td>Costs never go below 0</td></tr>
+<tr><td>Max on a generator with no cost</td><td>Bought nothing</td><td>Buys it one level at a time, up to its level limit</td></tr>
+<tr><td>Number formatting</td><td>Followed the device's language ("1,50K" on a German phone)</td><td>The same everywhere ("1.50K"), and a value that rounds up moves to the next unit</td></tr>
+<tr><td>The lifetime "spent" statistic</td><td>Counted what a prestige reset as spent</td><td>Counts only real spending</td></tr>
+<tr><td>Comparisons in conditions</td><td>A fixed tolerance, which meant nothing for big numbers</td><td>A tolerance relative to the target, the same for prerequisites, unlocks and achievements</td></tr>
+</table></div>
+<p>Saves, the freezes the 1.x demos could hit and the other fixes don't change a working game's numbers. The full list is in <span class="path">CHANGELOG.md</span>.</p>
+
+<h2 id="studio">Moving a game into the Studio</h2>
+<p>Nothing forces you to move. A 1.x game can stay as it is and keep its wizards. Moving it into the Studio gives it every 2.0 system, the charts, the problem check and the Balance page, and an Idle Game component that runs it with a ready-made screen.</p>
+<ol class="steps">
+<li><b>Open the Studio.</b> Choose <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Idle Forge Studio</span>. With no game open it shows the start page; with one open, choose <b>Game &gt; Bring in a v1 game</b>.</li>
+<li><b>Pick the folder with your v1 databases.</b> The card names the game it found and the databases in the folder.</li>
+<li><b>Bring it in.</b> Pick where the 2.0 game goes, outside the folder of your v1 files, and press <b>Bring it in</b>. The Studio copies every database into a 2.0 asset with all its entries and custom properties, makes a Game Data asset for them and opens the game. Your v1 files aren't changed.</li>
+<li><b>Read the notes.</b> They list anything the copy had to guess, such as a property default 1.x didn't keep, or values outside their range. Research is one: an upgrade with "Is Research" ticked and a "Research Time" gets that time as a real research time.</li>
+<li><b>Make a scene to play it.</b> Choose <b>Game &gt; Make a scene to play it</b>. It makes a scene next to the game's data with the Idle Game and the kit's screen, and a save slot of its own. Open it and press Play.</li>
+</ol>
+<figure>
+<img loading="lazy" width="1280" height="920" src="images/install-start.jpg" alt="The Idle Forge Studio's start page with three columns: New game, Open a game and Bring in a v1 game">
+<figcaption>The Studio's start page. Bring in a v1 game is the right-hand card.</figcaption>
+</figure>
+<p>To copy a single database instead, use <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Import from v1</span>, or right-click a database or a folder and choose <span class="path">Simple Idle Forge &gt; Import from v1</span>.</p>
+<p>After the move, the 2.0 assets and your v1 databases are separate copies. Edit the game in the Studio from then on, because a change made in a wizard doesn't reach the 2.0 assets.</p>
+
+<h3>Your own code after the move</h3>
+<p>Code that reads the game through the 1.x interfaces, such as <code>IIdleResourceDataSource</code>, works on the 2.0 assets as it did on the generated databases: each 2.0 asset answers them the same way. Code that used the generated enums can switch to the constants from <b>Tools &gt; Export constants for your scripts</b>, which gives every code as a name, such as <code>GameIds.Resources.Gold</code>.</p>
+<p>If your 1.x game built its own trackers and wired them together, the Idle Game component can take that over. See <a href="runtime.html">The game at runtime</a>. It also runs v1 databases without bringing them in: list them in its <b>Extra Databases</b> field.</p>
+
+<h3>Keeping your players' saves</h3>
+<p>The Idle Game reads 1.x saves. If your 1.x game wrote its <code>IdleGameSnapshot</code> as JSON somewhere of your own, read that text once and give it to the game. From then on the game saves in its own slot:</p>
+<pre><code>// Once, when a player of the 1.x version first starts the 2.0 one.
+string old = PlayerPrefs.GetString("MySave", "");
+if (old != "" &amp;&amp; !game.HasSave())
+{
+    if (game.LoadFromJson(old)) game.Save();
+}</code></pre>
+<p>If you renamed any codes on the way, rename them in the save as it loads. See <a href="saves.html#migrating">When you rename a code</a>.</p>
+
+<h2 id="wizards">The old wizards</h2>
+<p>The six 1.x wizards, Resource Forge, Generator Forge, Upgrade Forge, Manager Forge, Prestige Forge and Achievement Forge, are still in <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge</span>. They generate databases and code as they did in 1.x, with the 2.0 fixes, so a game made with them can go on with them. They don't know the 2.0 systems, such as research, expeditions, artifacts or live-ops, and they have no pages in these docs. New work belongs in the Studio, which does everything the wizards did:</p>
+<div class="tw"><table>
+<tr><th>In a wizard</th><th>In the Studio</th></tr>
+<tr><td>Each of the six wizards</td><td>One window, with the six systems in its sidebar and the 2.0 systems below them. See <a href="studio.html">The Studio</a>.</td></tr>
+<tr><td>Setup: a name, a genre template and the linked databases</td><td>One Game Data asset holds the whole game, so nothing has to be linked. New game offers four starter templates. See <a href="templates.html">Starter templates</a>.</td></tr>
+<tr><td>Definitions: custom properties</td><td>The <b>Properties</b> tab of each system. See <a href="studio.html#properties">Properties</a>.</td></tr>
+<tr><td>Builder: the entries</td><td>The entry list and each entry's form, with live cost and income charts</td></tr>
+<tr><td>Generate, then wait for Unity to compile</td><td>Nothing to generate. Edits are saved in the asset at once, with Undo.</td></tr>
+<tr><td>The generated enums</td><td><b>Tools &gt; Export constants for your scripts</b></td></tr>
+<tr><td>The JSON workflow: export, then import</td><td><b>Tools &gt; Export for an AI or a backup</b> and <b>Import from JSON</b>. See <a href="ai-and-json.html">AI and JSON</a>.</td></tr>
+<tr><td>Checking the data before generating</td><td>The <b>Problems</b> list, which checks the whole game as you edit</td></tr>
+</table></div>
+<p>Export Database and Batch Icon Assignment still work, on v1 databases and 2.0 assets alike.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="quick-start.html"><span>Previous</span>Quick start</a>
+<a class="next" href="studio.html"><span>Next</span>The Studio</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#before">Before you import</a><a href="#keeps-working">What keeps working</a><a href="#leftovers">Files left over from 1.x</a><a href="#changes">Fixes that can change your numbers</a><a href="#studio">Moving a game into the Studio</a><a href="#wizards">The old wizards</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

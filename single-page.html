@@ -22,6 +22,7 @@
 <a href="#index" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
 <a href="#installation" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
 <a href="#quick-start" data-k="make the game play it change it next steps">Quick start</a>
+<a href="#upgrading" data-k="before you import what keeps working files left over from 1.x fixes that can change your numbers moving a game into the studio the old wizards">Upgrading from 1.x</a>
 <h6>The Studio</h6>
 <a href="#studio" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
 <a href="#resources" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
@@ -76,7 +77,7 @@
 </ul>
 
 <h2 id="index--what-s-new-in-2-0">What's new in 2.0</h2>
-<p>2.0 is a free update for everyone who owns 1.x. It replaces the six wizards with the Studio and rebuilds the runtime, the UI and the demos. Your 1.x data and code keep working, and <b>Import from v1</b> copies 1.x databases into the Studio. See <span class="soon" title="This page comes in a later update of the docs">Upgrading from 1.x</span> for the details.</p>
+<p>2.0 is a free update for everyone who owns 1.x. It replaces the six wizards with the Studio and rebuilds the runtime, the UI and the demos. Your 1.x data and code keep working, and <b>Import from v1</b> copies 1.x databases into the Studio. See <a href="#upgrading">Upgrading from 1.x</a> for the details.</p>
 <ul>
 <li><b>The Studio,</b> with live cost and income charts, a problems list, an unlock map, JSON and AI export, and the same forms in the Inspector.</li>
 <li><b>Numbers past 1e308,</b> with short suffixes, letter notation (aa, ab) or scientific notation, in five languages.</li>
@@ -93,7 +94,7 @@
 <a href="#installation"><b>Installation</b><span>What you need, and the first window to open.</span></a>
 <a class="g" href="#quick-start"><b>Quick start</b><span>A playable game from a template in ten minutes.</span></a>
 <a class="o" href="#studio"><b>The Studio</b><span>A tour of the window you'll use most.</span></a>
-<span class="soon" title="This page comes in a later update of the docs"><b>Upgrading from 1.x</b><span>What changes and what keeps working.</span></span>
+<a class="p" href="#upgrading"><b>Upgrading from 1.x</b><span>What changes and what keeps working.</span></a>
 </div>
 
 <h2 id="index--play-the-demos">Play the demos</h2>
@@ -130,7 +131,7 @@
 <li><b>Download and import.</b> Press <b>Download</b>, then <b>Import</b>, and import everything.</li>
 <li><b>Read what's new.</b> The What's New window opens once after an install or an update. You can open it again from <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; What's New</span>.</li>
 </ol>
-<div class="note"><p><b>Updating from 1.x?</b> Import 2.0 over your project as you would any update. Your 1.x databases, scenes and code keep working. Read <span class="soon" title="This page comes in a later update of the docs">Upgrading from 1.x</span> first, and back up your project or commit it to version control before you import.</p></div>
+<div class="note"><p><b>Updating from 1.x?</b> Import 2.0 over your project as you would any update. Your 1.x databases, scenes and code keep working. Read <a href="#upgrading">Upgrading from 1.x</a> first, and back up your project or commit it to version control before you import.</p></div>
 
 <h2 id="installation--what-goes-where">What goes where</h2>
 <p>Everything goes into <span class="path">Assets/Simple IDLE Forge</span>.</p>
@@ -214,6 +215,106 @@
 <li>See what the other templates give you in <a href="#templates">Starter templates</a>.</li>
 <li>To put the game in a build, add its scene to your build list yourself. New game never changes your build list.</li>
 </ul>
+</section>
+<section class="doc" id="upgrading">
+<p class="crumb">Start</p>
+<h1>Upgrading from 1.x</h1>
+<p class="lead">2.0 is a free update for everyone who owns 1.x. Import it over your project and your 1.x game keeps compiling and running as it did. This page covers what to do before you import, what's left over afterwards, the bug fixes that can change your numbers, and how to move a game into the Studio when you're ready.</p>
+<h2 id="upgrading--before">Before you import</h2>
+<ol class="steps">
+<li><b>Back up your project.</b> Commit it to version control or copy the project folder, so you can go back.</li>
+<li><b>Use Unity 2022.3 LTS or later.</b> 2.0 is tested on Unity 2022.3 LTS and Unity 6. Upgrade an older project's Unity first, and check that it runs, before you bring in 2.0.</li>
+<li><b>Import 2.0 over 1.x.</b> In <span class="path">Window &gt; Package Manager &gt; My Assets</span>, find Simple Idle Forge, press <b>Update</b>, then <b>Import</b>, and import everything.</li>
+<li><b>Read the Console.</b> The project should compile with no errors. The What's New window opens once to show what's new.</li>
+</ol>
+
+<h2 id="upgrading--keeps-working">What keeps working</h2>
+<p>Keeping 1.x projects working was a hard rule for 2.0, and it's tested on every change.</p>
+<ul>
+<li><b>Your generated databases</b> and the code the wizards generated for them, such as their enums, keep compiling and working. The 1.x demos' generated code is compiled and played against 2.0 by the tests.</li>
+<li><b>Your scripts.</b> No public type, method, property or event of 1.x was removed or renamed. Five methods gained optional parameters at the end (<code>IdleNumberFormatter.Format</code> and <code>FormatRate</code>, and <code>IdleBonusResolver</code>'s three <code>Build...Collector</code> methods), so calls to them compile as before. Five enums gained values at the end, and none of the old values moved.</li>
+<li><b>Your saves.</b> 1.x saves load in 2.0, including the old Idle CEO and RPG demos' save files. Amounts past 1.8e308 are new, so a 2.0 save also writes the 1.x number fields, capped at the largest double.</li>
+<li><b>The six wizards</b> are still in the menu and still generate databases as they did. See <a href="#upgrading--wizards">The old wizards</a>.</li>
+</ul>
+<p>Amounts, costs and production are now <code>IdleNumber</code>, which goes far past a double's 1.8e308. Every 1.x method kept its <code>double</code> version and gives the same results as before below 1e300. The <code>Big</code> versions, such as <code>GetAmountBig</code>, are there for when your game needs more.</p>
+
+<h2 id="upgrading--leftovers">Files left over from 1.x</h2>
+<p>Importing a package adds and updates files but never deletes any, so the files 2.0 retired stay in your project. They still compile next to 2.0, and they're tested that way, so nothing breaks if you leave them. On Unity 6 the retired demo scripts give a dozen warnings about <code>FindFirstObjectByType</code>, as they did in 1.x, and deleting them clears those. You can delete them when you're sure your game doesn't use them:</p>
+<div class="tw"><table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td><span class="path">Scenes</span></td><td>SimpleKingdomScene, SimpleFactoryTycoonScene, SimpleIdleSurvivalScene, SimpleIdleCEO and SimpleIdleRPGScenes. The 2.0 demos are the scenes ending in <code>2Scene</code>, opened from the hub.</td></tr>
+<tr><td><span class="path">Runtime/Demo</span></td><td>SimpleKingdomDemo, FactoryTycoonDemo, SurvivalIdleDemo, SimpleIdleCEODemo, SimpleIdleCEOSaveManager, RPGIdleDemo, RPGIdleSaveManager, RPGIdleDataSources and HubController.</td></tr>
+<tr><td><span class="path">Editor/Demo</span></td><td>SimpleKingdomDemoGenerator, FactoryTycoonDemoGenerator, SurvivalIdleDemoGenerator, SimpleIdleCEODemoGenerator, RPGIdleDemoGenerator and HubGenerator. Their items under <span class="path">Dev</span> in the menu go with them.</td></tr>
+<tr><td><span class="path">Documentation</span></td><td>The 1.x pages: resource-forge, generator-forge, upgrade-forge, manager-forge, prestige-forge, achievement-forge and schema-export, and <span class="path">assets/styles.css</span>.</td></tr>
+</table></div>
+<div class="warn"><p><b>Built on a demo script?</b> If your game uses one of those scripts, such as a copy of the CEO demo's save manager, keep it. They're yours now, and they keep working, but 2.0 won't update them.</p></div>
+<p>Keep <span class="path">Generated</span>: the 2.0 demos are built from the 1.x demos' data in it.</p>
+
+<h2 id="upgrading--changes">Fixes that can change your numbers</h2>
+<p>2.0 fixes bugs in the 1.x runtime, and a few of them change what a game does when it relied on the old behaviour. If your game has any of these, play it or run it on the <a href="#balance">Balance</a> page after you import.</p>
+<div class="tw"><table>
+<tr><th>What</th><th>1.x</th><th>2.0</th></tr>
+<tr><td>Generator level milestones ("level 25: production x2")</td><td>Raised an event and did nothing else</td><td>Apply their bonus</td></tr>
+<tr><td>Bonuses aimed at a resource ("Gold x2")</td><td>Never applied</td><td>Apply</td></tr>
+<tr><td>Production bonuses aimed at an upgrade or a manager</td><td>Also boosted a generator with the same code</td><td>Reach only what they're aimed at. Offline bonuses got the same fix.</td></tr>
+<tr><td>Repeatable achievements</td><td>Paid their reward every frame while the goal held</td><td>An "at least" goal steps up: the second time needs twice the target, the third three times. A yes-or-no goal repeats each time it comes true again.</td></tr>
+<tr><td>Polynomial prestige requirement scaling</td><td>The second prestige needed as much as the first</td><td>Minimum × (runs + 1) to the power of the factor: 1M, 4M, 9M with a factor of 2. Linear is unchanged.</td></tr>
+<tr><td><code>OnPrestigeAvailable</code></td><td>Fired on every check</td><td>Fires once each time a layer becomes ready</td></tr>
+<tr><td>Cap mode None</td><td>Clamped at the cap anyway</td><td>Shows the cap without limiting the amount, as documented</td></tr>
+<tr><td>Cap and offline step tables whose first step is above 0</td><td>Used the first step from the start</td><td>Run at full speed until the first step</td></tr>
+<tr><td>A resource listed twice in one cost</td><td>Each line checked alone, so 150 Gold paid for 100 + 100</td><td>Charged in full</td></tr>
+<tr><td>Linear cost scaling with a negative factor</td><td>Later levels paid the player</td><td>Costs never go below 0</td></tr>
+<tr><td>Max on a generator with no cost</td><td>Bought nothing</td><td>Buys it one level at a time, up to its level limit</td></tr>
+<tr><td>Number formatting</td><td>Followed the device's language ("1,50K" on a German phone)</td><td>The same everywhere ("1.50K"), and a value that rounds up moves to the next unit</td></tr>
+<tr><td>The lifetime "spent" statistic</td><td>Counted what a prestige reset as spent</td><td>Counts only real spending</td></tr>
+<tr><td>Comparisons in conditions</td><td>A fixed tolerance, which meant nothing for big numbers</td><td>A tolerance relative to the target, the same for prerequisites, unlocks and achievements</td></tr>
+</table></div>
+<p>Saves, the freezes the 1.x demos could hit and the other fixes don't change a working game's numbers. The full list is in <span class="path">CHANGELOG.md</span>.</p>
+
+<h2 id="upgrading--studio">Moving a game into the Studio</h2>
+<p>Nothing forces you to move. A 1.x game can stay as it is and keep its wizards. Moving it into the Studio gives it every 2.0 system, the charts, the problem check and the Balance page, and an Idle Game component that runs it with a ready-made screen.</p>
+<ol class="steps">
+<li><b>Open the Studio.</b> Choose <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Idle Forge Studio</span>. With no game open it shows the start page; with one open, choose <b>Game &gt; Bring in a v1 game</b>.</li>
+<li><b>Pick the folder with your v1 databases.</b> The card names the game it found and the databases in the folder.</li>
+<li><b>Bring it in.</b> Pick where the 2.0 game goes, outside the folder of your v1 files, and press <b>Bring it in</b>. The Studio copies every database into a 2.0 asset with all its entries and custom properties, makes a Game Data asset for them and opens the game. Your v1 files aren't changed.</li>
+<li><b>Read the notes.</b> They list anything the copy had to guess, such as a property default 1.x didn't keep, or values outside their range. Research is one: an upgrade with "Is Research" ticked and a "Research Time" gets that time as a real research time.</li>
+<li><b>Make a scene to play it.</b> Choose <b>Game &gt; Make a scene to play it</b>. It makes a scene next to the game's data with the Idle Game and the kit's screen, and a save slot of its own. Open it and press Play.</li>
+</ol>
+<figure>
+<img loading="lazy" width="1280" height="920" src="images/install-start.jpg" alt="The Idle Forge Studio's start page with three columns: New game, Open a game and Bring in a v1 game">
+<figcaption>The Studio's start page. Bring in a v1 game is the right-hand card.</figcaption>
+</figure>
+<p>To copy a single database instead, use <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Import from v1</span>, or right-click a database or a folder and choose <span class="path">Simple Idle Forge &gt; Import from v1</span>.</p>
+<p>After the move, the 2.0 assets and your v1 databases are separate copies. Edit the game in the Studio from then on, because a change made in a wizard doesn't reach the 2.0 assets.</p>
+
+<h3>Your own code after the move</h3>
+<p>Code that reads the game through the 1.x interfaces, such as <code>IIdleResourceDataSource</code>, works on the 2.0 assets as it did on the generated databases: each 2.0 asset answers them the same way. Code that used the generated enums can switch to the constants from <b>Tools &gt; Export constants for your scripts</b>, which gives every code as a name, such as <code>GameIds.Resources.Gold</code>.</p>
+<p>If your 1.x game built its own trackers and wired them together, the Idle Game component can take that over. See <a href="#runtime">The game at runtime</a>. It also runs v1 databases without bringing them in: list them in its <b>Extra Databases</b> field.</p>
+
+<h3>Keeping your players' saves</h3>
+<p>The Idle Game reads 1.x saves. If your 1.x game wrote its <code>IdleGameSnapshot</code> as JSON somewhere of your own, read that text once and give it to the game. From then on the game saves in its own slot:</p>
+<pre><code>// Once, when a player of the 1.x version first starts the 2.0 one.
+string old = PlayerPrefs.GetString("MySave", "");
+if (old != "" &amp;&amp; !game.HasSave())
+{
+    if (game.LoadFromJson(old)) game.Save();
+}</code></pre>
+<p>If you renamed any codes on the way, rename them in the save as it loads. See <a href="#saves--migrating">When you rename a code</a>.</p>
+
+<h2 id="upgrading--wizards">The old wizards</h2>
+<p>The six 1.x wizards, Resource Forge, Generator Forge, Upgrade Forge, Manager Forge, Prestige Forge and Achievement Forge, are still in <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge</span>. They generate databases and code as they did in 1.x, with the 2.0 fixes, so a game made with them can go on with them. They don't know the 2.0 systems, such as research, expeditions, artifacts or live-ops, and they have no pages in these docs. New work belongs in the Studio, which does everything the wizards did:</p>
+<div class="tw"><table>
+<tr><th>In a wizard</th><th>In the Studio</th></tr>
+<tr><td>Each of the six wizards</td><td>One window, with the six systems in its sidebar and the 2.0 systems below them. See <a href="#studio">The Studio</a>.</td></tr>
+<tr><td>Setup: a name, a genre template and the linked databases</td><td>One Game Data asset holds the whole game, so nothing has to be linked. New game offers four starter templates. See <a href="#templates">Starter templates</a>.</td></tr>
+<tr><td>Definitions: custom properties</td><td>The <b>Properties</b> tab of each system. See <a href="#studio--properties">Properties</a>.</td></tr>
+<tr><td>Builder: the entries</td><td>The entry list and each entry's form, with live cost and income charts</td></tr>
+<tr><td>Generate, then wait for Unity to compile</td><td>Nothing to generate. Edits are saved in the asset at once, with Undo.</td></tr>
+<tr><td>The generated enums</td><td><b>Tools &gt; Export constants for your scripts</b></td></tr>
+<tr><td>The JSON workflow: export, then import</td><td><b>Tools &gt; Export for an AI or a backup</b> and <b>Import from JSON</b>. See <a href="#ai-and-json">AI and JSON</a>.</td></tr>
+<tr><td>Checking the data before generating</td><td>The <b>Problems</b> list, which checks the whole game as you edit</td></tr>
+</table></div>
+<p>Export Database and Batch Icon Assignment still work, on v1 databases and 2.0 assets alike.</p>
 </section>
 <section class="doc" id="studio">
 <p class="crumb">The Studio</p>
@@ -2338,7 +2439,7 @@ game.ApplyOfflineTime(3600);</code></pre>
 <p><b>The sibling forges.</b> With Simple Quest Forge, Simple Enemy Forge (and its scaling profiles), Simple Item Forge (and its loot tables and crafting recipes), Simple Skill Forge or Simple Attribute Forge installed, drag their databases onto the screen's <b>Sibling forges</b> fields: their quests, enemies, items, loot, recipes, skills, class lore and formulas replace the built-in ones. The Journal's forges card says which are connected. Without them the demo uses its built-in data.</p>
 
 <h2 id="demos--retired">What changed from 1.x</h2>
-<p>The 1.x demo scenes and their scripts were retired in 2.0, and each demo was rebuilt on the kit from its 1.x data. That data stays in <span class="path">Assets/Simple IDLE Forge/Generated</span>, because the builders read it. The retired scenes are SimpleFactoryTycoonScene, SimpleIdleSurvivalScene, SimpleIdleCEO and SimpleIdleRPGScenes, with their demo scripts. The RPG demo's forge bridges and its built-in data (<code>RPGIdleFallbackData</code>) stay. See <span class="soon" title="This page comes in a later update of the docs">Upgrading from 1.x</span>.</p>
+<p>The 1.x demo scenes and their scripts were retired in 2.0, and each demo was rebuilt on the kit from its 1.x data. That data stays in <span class="path">Assets/Simple IDLE Forge/Generated</span>, because the builders read it. The retired scenes are SimpleKingdomScene, SimpleFactoryTycoonScene, SimpleIdleSurvivalScene, SimpleIdleCEO and SimpleIdleRPGScenes, with their demo scripts. The RPG demo's forge bridges and its built-in data (<code>RPGIdleFallbackData</code>) stay. See <a href="#upgrading">Upgrading from 1.x</a>.</p>
 </section>
 <section class="doc" id="api-reference">
 <p class="crumb">Reference</p>
