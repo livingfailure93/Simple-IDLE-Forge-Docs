@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live-ops - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" class="on" aria-current="page" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Live-ops</h1>
+<p class="lead">Live-ops are the things that bring a player back each day: a daily gift, daily and weekly challenges, timed events and phone reminders, all run by one clock.</p>
+<h2 id="page">The Live-ops page</h2>
+<p>Pick <b>Live-ops</b> in the Studio's sidebar. A sentence block at the top reads everything back in plain words, and the cards below set it, in this order: the clock, the daily gifts, the challenges, the timed events, the ads and products, and the reminders. Ads and products have a page of their own here: see <a href="ads-and-purchases.html">Ads and purchases</a>.</p>
+
+<h2 id="clock">The clock</h2>
+<p>Daily gifts, challenges and events all go by the same clock. Its three cards say when a day starts and what happens when a player sets their phone's clock back:</p>
+<ul>
+<li><b>The Day:</b> <b>Day starts in</b> is the player's own time or UTC (the same moment for everyone), <b>At</b> is the hour a day starts (midnight unless you change it), and <b>Week starts on</b> is the weekday a new week starts (Monday unless you change it). A line under them says when the next day and week start on your computer.</li>
+<li><b>A Clock Set Back:</b> setting the clock back never brings a day back. With <b>Wait for real time</b>, the default, no new day comes until real time passes the latest time the game has seen, so a player who moves the clock forward to claim tomorrow early loses those days. With <b>Forgive after some hours</b>, days carry on from the corrected time once the clock has been behind for that many hours (24 unless you change it).</li>
+<li><b>Your Own Time:</b> how to stop clock changes altogether. Put a script that implements <code>IIdleTimeSource</code> in the <b>Time Source</b> field of the <code>IdleGame</code> component, and the game takes its time from your server, Firebase or a platform instead of the phone.</li>
+</ul>
+<figure>
+<img loading="lazy" width="1280" height="770" src="images/live-ops-clock.jpg" alt="The Kingdom demo's clock cards: a day starts at midnight in the player's own time, a week starts on Monday, and a clock set back waits for real time">
+<figcaption>The Kingdom demo starts each day at the player's midnight.</figcaption>
+</figure>
+<pre><code>public class ServerTime : MonoBehaviour, IIdleTimeSource
+{
+    DateTime? lastServerTime;  // set it from your server's answer
+    public DateTime? UtcNow() =&gt; lastServerTime;  // null until it's known
+}
+
+game.OnNewDay += (day, passed) =&gt; Debug.Log("Day " + day);</code></pre>
+<div class="tip"><p>To test a new day without waiting, open the debug panel in play mode and press <b>Next day</b>.</p></div>
+
+<h2 id="gifts">Daily gifts</h2>
+<p>Daily gifts are a calendar with a gift for each day. The <b>Daily Gifts</b> card sets the rules:</p>
+<ul>
+<li><b>A missed day</b> either keeps the player's place, so they get the next gift in line (the default), or starts the calendar over at day 1.</li>
+<li><b>After the last day</b> the calendar either starts again at day 1 (the default) or keeps giving the last day's gift.</li>
+<li><b>Gifts start</b> holds conditions, such as a generator's level, for a game that wants the gifts to start later than the first day of play.</li>
+</ul>
+<p>The <b>Calendar</b> card holds the days. Each day has one or more gift lines, and each line gives one of these:</p>
+<ul>
+<li>an amount of a resource,</li>
+<li>minutes of a resource's income, worked out when the gift is claimed (without temporary boosts), so it keeps its worth as the game grows,</li>
+<li>copies of an artifact,</li>
+<li>a production boost, such as x2 for 30 minutes,</li>
+<li>or a time warp, which pays that many minutes of steady income at once and moves research and expeditions on too.</li>
+</ul>
+<p><b>Duplicate the last day</b> copies the last day so you can change it.</p>
+<figure>
+<img loading="lazy" width="1280" height="1170" src="images/live-ops-gifts.jpg" alt="The Kingdom demo's daily gifts: a missed day keeps the player's place, the calendar starts again after the last day, and seven days from 10 Gems to the Golden Scepter and 30 Gems">
+<figcaption>The Kingdom demo's week of gifts ends with an artifact on day 7.</figcaption>
+</figure>
+<p>A gift is ready when a new day starts. The game also counts a streak: the days in a row a gift was claimed. Gifts go by real time, so a prestige never touches them.</p>
+<p>In the kit, a gift button sits in the top bar once the gifts have started, and the calendar opens by itself when the player comes in with a gift waiting. A gift that becomes ready during play gets a toast instead. With the kit screen's <b>Double Rewards</b> on, <b>Double it</b> plays an ad and gives twice the amounts and copies, and makes a boost last twice as long.</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="730" src="images/live-ops-gift-kit.jpg" alt="The Kingdom demo's daily gift on day 3: days 1 and 2 claimed, today 1 hour of Gold worth 8.14 million, with Double it and Claim buttons, and a 2-day streak">
+<figcaption>The daily gift on day 3, with a 2-day streak.</figcaption>
+</figure>
+
+<h2 id="challenges">Challenges</h2>
+<p>Challenges are small goals with a reward, such as "Tap 150 times" or "Earn 30 minutes of Gold". The game has a pool of them, and draws a set of daily ones each day and a set of weekly ones each week. The <b>Challenges</b> card sets the rules:</p>
+<ul>
+<li><b>Each day</b> and <b>Each week</b> are how many challenges a set has. 0 turns that period off.</li>
+<li><b>At the reset</b> says what a challenge that's done but not claimed does when its day or week ends: it's paid by itself (the default), or it's lost.</li>
+<li><b>Swaps a day</b> is how many times a day the player can trade a challenge that isn't done for another one. 0 turns swaps off.</li>
+</ul>
+<p>The <b>Daily Challenges</b> and <b>Weekly Challenges</b> cards each hold a <b>Bonus for all</b>, paid once every challenge in a full set is claimed, and <b>The pool</b>. Each challenge in the pool has:</p>
+<ul>
+<li>a <b>Goal</b>: earn or spend a resource, buy generator levels or upgrades, hire or level managers, tap, land critical taps, prestige, finish research, send or bring back expeditions, find artifacts, claim the daily gift, or play for some minutes,</li>
+<li><b>Which</b> one it counts, or any,</li>
+<li>how many, or for earning, either an amount or <b>Minutes of its income</b>, worked out when the challenge is drawn so it stays fair as the game grows,</li>
+<li>a <b>Name</b> (left empty, it's written from the goal), a description and a code,</li>
+<li>what it <b>Pays</b>, with the same kinds of lines as a daily gift,</li>
+<li><b>Drawn when</b> conditions, and a <b>Weight</b>: 2 is drawn twice as often as 1, and 0 never.</li>
+</ul>
+<figure>
+<img loading="lazy" width="1280" height="1070" src="images/live-ops-challenges.jpg" alt="The Kingdom demo's challenge rules and its daily pool, with Finish a research opened: 1 research, pays 30 minutes of Gold income, drawn when the Peasant Hut is at level 5">
+<figcaption>Kingdom's "Finish a research" challenge is only drawn once the Peasant Hut reaches level 5.</figcaption>
+</figure>
+<p>How the draw works:</p>
+<ul>
+<li>A set is fixed for its day or week, so reloading brings back the same one. A new set prefers challenges the last one didn't have.</li>
+<li>Only challenges that fit the player's progress are drawn. The game leaves out the ones that can't be done yet, such as taps while tapping is off, or a generator that isn't built. A new game may have few that fit, so its set fills up as more come to fit, and a short set pays no bonus.</li>
+<li>A challenge counts from when it's drawn and stops at its goal. Earning counts what production and taps bring, not time away or rewards, and play time doesn't count time away.</li>
+<li>Challenges go by real time, so a prestige never touches them.</li>
+</ul>
+<p>The kit shows a <b>Today</b> card and a <b>This week</b> card at the top of the Goals tab, each with how many are done and when new ones come. Each challenge has a bar, its reward, and <b>Claim</b> or <b>Swap</b>. Tapping a card's title folds it.</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="730" src="images/live-ops-challenges-kit.jpg" alt="The Kingdom demo's Goals tab: today's three challenges with one ready to claim and a swap left, and this week's three challenges">
+<figcaption>Today's and this week's challenges at the top of the Goals tab.</figcaption>
+</figure>
+
+<h2 id="events">Timed events</h2>
+<p>A timed event is a boost on a schedule, such as x2 production every weekend or a happy hour every evening. Open the <b>Events</b> card and add one, or start from <b>Weekend double</b>, <b>Happy hour</b> or <b>Holiday</b>. Each event has:</p>
+<ul>
+<li>a name, a description and a code,</li>
+<li><b>When</b>: every week on the days you pick, or from one date to another (both included, written like 2026-12-24),</li>
+<li><b>Hours</b>: all day, or between two hours of each of its days,</li>
+<li>what it <b>Boosts</b>: all production, one generator, one resource, taps, research speed, costs (cheaper) or earnings while away, and by how much,</li>
+<li>whether a phone <b>Reminder</b> goes out when it starts,</li>
+<li>and <b>Runs when</b> conditions: it only runs while they hold.</li>
+</ul>
+<p>A line under each event says when it next runs on your computer.</p>
+<figure>
+<img loading="lazy" width="1280" height="540" src="images/live-ops-events.jpg" alt="The Kingdom demo's Weekend Double opened: every week on Saturday and Sunday, all day, production x2, with a reminder when it starts">
+<figcaption>Kingdom's Weekend Double doubles all production every Saturday and Sunday.</figcaption>
+</figure>
+<p>Events follow the clock's days and hours, so they start in each player's own time, or at the same moment for everyone with UTC. Nothing about them is saved: the calendar decides, so a reload or a clock set back can't run one twice. Events stack: two x2 events together give x4, and they multiply with a gift's boost too. Time away earns an event's boost only for the part of it the event ran.</p>
+<p>In the kit, a strip under the resource bar shows each boost that's running and until when. Tapping it lists them, with the next event to come.</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="620" src="images/live-ops-events-kit.jpg" alt="The Kingdom demo on a Saturday evening: the Weekend Double and the Market Hour both running, listed with when they end, and the next Market Hour tomorrow at 18:00">
+<figcaption>Two events running on a Saturday evening.</figcaption>
+</figure>
+
+<h2 id="reminders">Reminders</h2>
+<p>Reminders are phone notifications, planned when the player leaves and cancelled when they come back. The <b>Reminders</b> card sets them:</p>
+<ul>
+<li><b>Sends</b> picks the kinds: a new day (the daily gift and today's challenges), earnings full (the time away has reached the most that's earned), an event starts (for events with a reminder), an expedition back, and research done (once, when the last research finishes).</li>
+<li><b>Quiet hours</b>: a reminder that falls in them waits until they end (22:00 to 8:00 unless you change them).</li>
+<li><b>Merge within</b>: reminders this close together become one (30 minutes unless you change it).</li>
+<li><b>At most</b> a number a day, keeping the more important ones (2 unless you change it), <b>Plan ahead</b> some days (3 unless you change it), and nothing in the first few minutes after leaving (10 unless you change it).</li>
+</ul>
+<p>A preview under the card shows what a player who leaves now would get.</p>
+<figure>
+<img loading="lazy" width="1280" height="390" src="images/live-ops-reminders.jpg" alt="The Kingdom demo's Reminders card: all five kinds on, quiet from 22:00 to 8:00, merged within 30 minutes, at most 2 a day, and a preview of what a player who leaves now gets">
+<figcaption>The Kingdom demo sends all five kinds, at most two a day.</figcaption>
+</figure>
+<p>Reminders reach a phone through Unity's Mobile Notifications package and the kit's Mobile Notifications component. See <a href="stores-and-phones.html">Stores and phones</a> for the setup. The player can turn them off in the kit's settings.</p>
+
+<h2 id="code">In code</h2>
+<pre><code>game.OnDailyGiftReady += day =&gt; ShowMyGiftPanel();
+var gift = game.ClaimDailyGift();
+game.ClaimChallenge(IdleChallengePeriod.Daily, "D_TAPS");
+game.ClaimChallengeBonus(IdleChallengePeriod.Daily);
+game.SwapChallenge(IdleChallengePeriod.Weekly, "W_TAPS");
+game.OnEventStarted += e =&gt; Debug.Log(e.displayName + " started");
+game.ReplaceEvents(eventsFromMyServer);          // swap the events at runtime</code></pre>
+<p>See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="artifacts.html"><span>Previous</span>Artifacts</a>
+<a class="next" href="ads-and-purchases.html"><span>Next</span>Ads and purchases</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#page">The Live-ops page</a><a href="#clock">The clock</a><a href="#gifts">Daily gifts</a><a href="#challenges">Challenges</a><a href="#events">Timed events</a><a href="#reminders">Reminders</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

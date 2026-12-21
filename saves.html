@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saves and offline progress - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" class="on" aria-current="page" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">In your scene</p>
+<h1>Saves and offline progress</h1>
+<p class="lead">The game saves itself and pays the player for the time they were away. You choose where saves go, how much time away is worth and how much of it counts.</p>
+<h2 id="saving">Saving</h2>
+<p>The Idle Game component saves on its own. Its <b>Saving</b> fields:</p>
+<ul>
+<li><b>Save Slot</b> is the name the save goes under, "main" unless you change it. A game with several saves gives each slot its own name.</li>
+<li><b>Save To</b> is <b>File</b> or <b>PlayerPrefs</b>. A file goes under <code>Application.persistentDataPath/Saves</code> and is written crash-safe: the new save is written in full first, and only then replaces the old one, which is kept as a backup. PlayerPrefs keeps the previous save as a backup too, and suits WebGL.</li>
+<li><b>Load On Start</b> loads the slot when the scene starts.</li>
+<li><b>Auto Save Seconds</b> saves every so often while the player plays, 30 seconds unless you change it. 0 turns it off.</li>
+<li><b>Save When Leaving</b> saves when the app goes to the background on a phone, when it closes and when the scene changes.</li>
+</ul>
+<p>A save holds the whole game: amounts, levels, upgrades, managers, achievements, prestige, research, expeditions, artifacts, the clock, gifts, challenges, ads, purchases and reminders. If a save can't be read, the backup loads instead, and <code>game.LoadedFromBackup</code> says so. If neither can, <code>OnLoadFailed</code> tells you why, and the game starts fresh.</p>
+<p>Saves from version 1.x still load, including the old CEO and RPG demos' save files, so players keep their progress when your game moves to 2.0.</p>
+
+<h2 id="own-data">Your own data in the save</h2>
+<p>Anything of your own rides along in the same save, under a key. Put it in as the game saves and read it back as it loads:</p>
+<pre><code>[Serializable] class MySettings { public bool music = true; }
+MySettings settings = new MySettings();
+
+void OnEnable()
+{
+    game.OnSaving += WriteMine;
+    game.OnLoaded += ReadMine;
+}
+
+void OnDisable()
+{
+    game.OnSaving -= WriteMine;
+    game.OnLoaded -= ReadMine;
+}
+
+void WriteMine(IdleSaveFile file) =&gt; file.SetExtra("settings", settings);
+
+void ReadMine(IdleSaveFile file)
+{
+    if (file.TryGetExtra("settings", out MySettings saved))
+        settings = saved;
+}</code></pre>
+<p>The value is stored with Unity's <code>JsonUtility</code>, so use a class it can serialize. Listen to <code>OnRestarted</code> too, to set your data back when the game starts over.</p>
+
+<h2 id="slots">Slots, cloud saves and your own storage</h2>
+<pre><code>game.Save();                       // the Save Slot
+game.Save("slot2");                // another slot
+game.Load("slot2");
+bool any = game.HasSave("slot2");
+game.DeleteSave("slot2");
+foreach (var slot in game.Saves.Slots()) Debug.Log(slot);
+
+string json = game.SaveToJson();   // upload it to your cloud
+game.LoadFromJson(json);           // and load it on another phone</code></pre>
+<p>To keep saves somewhere else entirely, such as an encrypted file or a cloud service, write a class that implements <code>IIdleSaveStorage</code>. It has five methods: <code>Exists</code>, <code>ReadCopies</code>, <code>Write</code>, <code>Delete</code> and <code>Slots</code>. Then set <code>game.Saves = new IdleSaveSlots(new MyStorage());</code> before the game loads. <code>IdleMemorySaveStorage</code> keeps saves in memory only, for tests.</p>
+
+<h2 id="migrating">When you rename a code</h2>
+<p>Codes are what a save keys everything by. If you rename a generator from <code>MINE</code> to <code>GOLD_MINE</code> after release, old saves would lose its levels. A migration step renames it in each save as it loads:</p>
+<pre><code>game.Saves.Migrate = file =&gt;
+    file.RenameCode(IdleDataKind.Generator, "MINE", "GOLD_MINE");</code></pre>
+<p>Each save is stamped with your game's version (<code>Application.version</code>) as <code>file.gameVersion</code>, so a migration can check which version wrote it.</p>
+
+<h2 id="offline">Offline progress</h2>
+<p>When the player comes back, after closing the game or after it sat in the background on a phone, the time away earns what the generators make. The <b>Offline</b> fields set how much:</p>
+<ul>
+<li><b>Offline Progress</b> turns it on or off.</li>
+<li><b>Offline Efficiency</b> is the share of the usual amount that time away earns. <b>Flat</b> is one share for the whole time, 50% unless you change it. <b>Curve</b> draws the share over the hours. <b>Step</b> is a table, such as 80% for the first hour, then 50%, then 25% after 4 hours and 10% after 12.</li>
+<li><b>Max Offline Hours</b> is the most hours that count, 24 unless you change it. 0 means no limit.</li>
+</ul>
+<p>Bonuses of the <b>Offline Multiplier</b> kind raise what time away earns. In the Kingdom demo, the Night Watch research gives 25% more.</p>
+<p>Time away is paid honestly. Boosts count only for as long as they lasted, and a research that finished while the player was gone earns from the moment it finished. Research, expeditions, boosts and timers keep running for the whole time, even past the Max Offline Hours. A clock set back earns nothing, and the same time can't be earned twice. For a clock the player can't change at all, give the game a <a href="live-ops.html#clock">Time Source</a>.</p>
+
+<h3 id="welcome">Welcome Back</h3>
+<p>The UI kit's Welcome Back popup shows what time away earned, opening by itself after a minute or more away. It lists each resource and says what shaped it: the share, the hours that counted, a research that finished and an expedition that came back. <b>Double it</b> doubles the earnings, through an ad in a game with ads (see <a href="ads-and-purchases.html#placements">Ads and purchases</a>).</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="700" src="images/saves-welcome.jpg" alt="Welcome back after 1 day and 6 hours: Gold, Wood and Iron earned, a note that buildings made 50% and only the first 24 hours count, Royal Ledgers finished and Forest Road back, with Double it and Collect">
+<figcaption>Back after 30 hours, with only the first 24 counted.</figcaption>
+</figure>
+<p>For a popup of your own, listen to <code>game.OnOfflineProgress</code>. Its report has the same numbers the kit shows: <code>totalSecondsOffline</code>, <code>secondsCounted</code>, <code>efficiencyApplied</code>, <code>GetEarnedBig(code)</code>, <code>researchFinished</code>, <code>expeditionsBack</code> and whether the clock went back.</p>
+<div class="note">A time warp, from a daily gift, an ad or a product, is different: it pays at the full rate, at once, and opens no Welcome Back.</div>
+<nav class="pn" aria-label="Previous and next">
+<a href="runtime.html"><span>Previous</span>The game at runtime</a>
+<a class="next" href="ui-kit.html"><span>Next</span>The UI kit</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#saving">Saving</a><a href="#own-data">Your own data in the save</a><a href="#slots">Slots, cloud saves and your own storage</a><a href="#migrating">When you rename a code</a><a href="#offline">Offline progress</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

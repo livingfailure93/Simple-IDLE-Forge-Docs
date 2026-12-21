@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stores and phones - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" class="on" aria-current="page" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">In your scene</p>
+<h1>Stores and phones</h1>
+<p class="lead">Your achievements can also be Steam, Game Center and Google Play achievements, and the game can send reminders to the player's phone while they're away. The game does the work; you add one small script or component that hands it to the store or the phone.</p>
+<h2 id="achievements">Store achievements</h2>
+<p>Every achievement you make in the Studio can also be a store achievement, the kind the player sees in Steam's overlay, in Game Center or in Google Play Games. You don't build anything twice: the game already knows when an achievement is earned and how close the player is to the next one, and it hands both to one small script of yours that passes them on to the store.</p>
+
+<h3 id="sends">What the game sends</h3>
+<ul>
+<li><b>An unlock</b>, the first time an achievement is earned. A repeatable achievement unlocks once on the store, because stores unlock once.</li>
+<li><b>Progress</b>, as the player gets closer, in steps of 10% (10, 20 and so on up to 90). A step is only sent when it's higher than the last one, so progress never goes backwards. You set the step with <b>Platform Progress Step</b> on the Idle Game: 25 or 50 sends fewer, and 0 sends unlocks only. Progress goes only for an "at least" goal above 1, such as "Reach 10,000 Gold". A goal of 1 is either done or not, and a hidden achievement sends no progress, because the progress would give it away.</li>
+<li><b>Everything again</b>, when you call <code>game.PlatformAchievements.Sync()</code>. Call it once the player has signed in to the store: whatever they earned before signing in, or on another device, is sent again, and stores ignore an unlock they already have. The game also does it itself after a load.</li>
+</ul>
+
+<h3 id="ids">The ID each store hears</h3>
+<p>Each achievement goes out under its <b>Platform ID</b> (a field on the achievement in the Studio), or under its code when that's empty. Steam and Game Center let you choose your own IDs, so the codes usually work as they are. Google Play gives each achievement its own ID, which looks like <code>CgkI...</code>. If Google Play is your game's only store, paste those into the Platform ID fields. If you're on several stores, leave Platform ID empty and let your Google Play script turn each code into Google's ID, as the example below does.</p>
+
+<h3 id="script">Your script</h3>
+<p>The script has the two methods of <code>IIdleAchievementPlatform</code>, and the game calls them:</p>
+<pre><code>void Unlock(string id);                    // unlock this achievement
+void Progress(string id, double percent);  // this far: 10, 20 ... 90</code></pre>
+<p>Put the script on the same GameObject as the Idle Game and the game finds it, or drag it into the Idle Game's <b>Achievement Platform</b> field. Each store's example below is complete: copy it into your project, install that store's plugin, and it works. The tests that ship with the asset compile and play all three against stand-ins of each store's own code, so the calls they make are the real ones.</p>
+<div class="tw"><table>
+<tr><th>Store</th><th>Plugin it needs</th></tr>
+<tr><td>Steam</td><td>Steamworks.NET, with its SteamManager in your first scene</td></tr>
+<tr><td>Game Center (iPhone, iPad, Mac)</td><td>Apple's Unity plug-ins: Apple.Core and Apple.GameKit</td></tr>
+<tr><td>Google Play Games</td><td>The Google Play Games plugin for Unity, version 11 or later</td></tr>
+</table></div>
+<p>What each one does with progress is different, because the stores are:</p>
+<ul>
+<li><b>Steam</b> keeps no progress for an achievement unless it's tied to a stat, so the example shows the player Steam's progress pop-up ("Gold Hoarder 40%") once for each new step. It remembers which steps it has shown, so the pop-ups don't come back every time the game starts. It sends all of a frame's unlocks with one <code>StoreStats</code>, which is also what makes Steam show its unlock pop-up.</li>
+<li><b>Game Center</b> keeps an achievement's percent, so each step is reported, as a whole number. Reports that come in the same frame, such as everything Sync sends, go together in one call. It signs the player in first and keeps reports until they have.</li>
+<li><b>Google Play</b> counts progress in steps. The store export makes every achievement with progress an incremental one of 100 steps, so 40% is 40 steps, and the example sets the steps to at least that. Sending the same step twice does nothing.</li>
+</ul>
+
+<h3 id="steam">Steam</h3>
+<pre><code>// Simple Idle Forge 2.0 example: achievements on Steam, with Steamworks.NET.
+// Needs Steamworks.NET (github.com/rlabrecque/Steamworks.NET) and its
+// SteamManager in the first scene. Put this on the GameObject with the
+// Idle Game (or in its Achievement Platform field).
+//
+// IDs: an achievement goes to Steam under its Platform ID, or its code when
+// that's empty. Steam's API Names are yours to choose, so the codes usually
+// work as they are (the Studio's Tools &gt; Export achievements for the stores
+// writes them into Steam's import files).
+//
+// Progress: Steam keeps no progress for an achievement unless it's tied to a
+// stat; IndicateAchievementProgress only shows the player a pop-up ("Gold
+// Hoarder 40%"). So this shows a pop-up only for a step it hasn't shown
+// before, kept between sessions, and the pop-ups don't come back each time
+// the game starts. Set the Idle Game's Platform Progress Step to 25 or 50
+// for fewer of them, or 0 for unlocks only.
+
+using System.Collections.Generic;
+using SimpleIdleForge;
+using Steamworks;
+using UnityEngine;
+
+public class SteamAchievements : MonoBehaviour, IIdleAchievementPlatform
+{
+    [SerializeField] private IdleGame game;
+
+    private bool storeWaiting;
+    private bool synced;
+
+    private void Awake()
+    {
+        if (game == null) game = GetComponent&lt;IdleGame&gt;();
+    }
+
+    private void Update()
+    {
+        // Steam is ready once SteamManager has started it: send everything
+        // earned so far, once.
+        if (synced || !SteamManager.Initialized) return;
+        if (game == null || !game.IsInitialized) return;
+        synced = true;
+        game.PlatformAchievements.Sync();
+    }
+
+    public void Unlock(string id)
+    {
+        if (!SteamManager.Initialized) return;
+        SteamUserStats.SetAchievement(id);
+        // One StoreStats for everything unlocked this frame (Sync can
+        // unlock many).
+        storeWaiting = true;
+    }
+
+    public void Progress(string id, double percent)
+    {
+        if (!SteamManager.Initialized) return;
+        int step = Mathf.RoundToInt((float)percent);
+        string key = "steam.progress." + id;
+        if (step &lt;= 0 || step &gt;= 100) return;
+        if (step &lt;= PlayerPrefs.GetInt(key, 0)) return; // shown already
+        PlayerPrefs.SetInt(key, step);
+        SteamUserStats.IndicateAchievementProgress(id, (uint)step, 100);
+    }
+
+    private void LateUpdate()
+    {
+        if (!storeWaiting || !SteamManager.Initialized) return;
+        storeWaiting = false;
+        // Sends the unlocks and shows Steam's own unlock pop-up.
+        SteamUserStats.StoreStats();
+    }
+}</code></pre>
+
+<h3 id="game-center">Game Center</h3>
+<pre><code>// Simple Idle Forge 2.0 example: achievements on Game Center, with Apple's
+// GameKit plug-in for Unity. Needs Apple's Unity plug-ins
+// (github.com/apple/unityplugins: Apple.Core and Apple.GameKit).
+// Put this on the GameObject with the Idle Game (or in its Achievement
+// Platform field).
+//
+// IDs: an achievement goes to Game Center under its Platform ID, or its code
+// when that's empty. Game Center's achievement IDs are yours to choose in
+// App Store Connect, so the codes usually work as they are.
+//
+// Progress: Game Center keeps an achievement's percent, so each step the
+// game sends is reported. Reports made in the same frame (Sync sends
+// everything at once) go together in one call.
+
+using System;
+using System.Collections.Generic;
+using Apple.GameKit;
+using SimpleIdleForge;
+using UnityEngine;
+
+public class GameCenterAchievements : MonoBehaviour, IIdleAchievementPlatform
+{
+    [SerializeField] private IdleGame game;
+
+    private readonly Dictionary&lt;string, double&gt; waiting =
+        new Dictionary&lt;string, double&gt;();
+
+    private async void Start()
+    {
+        if (game == null) game = GetComponent&lt;IdleGame&gt;();
+        try
+        {
+            await GKLocalPlayer.Authenticate(); // Game Center's sign-in
+            game.PlatformAchievements.Sync();   // then everything so far
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("Game Center sign-in failed: " + e.Message);
+        }
+    }
+
+    public void Unlock(string id) =&gt; waiting[id] = 100;
+
+    public void Progress(string id, double percent)
+    {
+        if (!waiting.TryGetValue(id, out var was) || percent &gt; was)
+            waiting[id] = percent;
+    }
+
+    private async void LateUpdate()
+    {
+        if (waiting.Count == 0 || !GKLocalPlayer.Local.IsAuthenticated)
+            return;
+        var batch = new List&lt;GKAchievement&gt;();
+        foreach (var pair in waiting)
+        {
+            var a = GKAchievement.Init(pair.Key);
+            // Game Center takes whole numbers, 0 to 100.
+            a.PercentComplete = Math.Round(pair.Value);
+            a.ShowCompletionBanner = pair.Value &gt;= 100;
+            batch.Add(a);
+        }
+        waiting.Clear();
+        try
+        {
+            await GKAchievement.Report(batch.ToArray());
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("Game Center report failed: " + e.Message);
+        }
+    }
+}</code></pre>
+
+<h3 id="google-play">Google Play Games</h3>
+<pre><code>// Simple Idle Forge 2.0 example: achievements on Google Play Games, with the
+// Google Play Games plugin for Unity (v11 or later:
+// github.com/playgameservices/play-games-plugin-for-unity).
+// Put this on the GameObject with the Idle Game (or in its Achievement
+// Platform field).
+//
+// IDs: Google gives each achievement its own ID when you create or import it
+// ("CgkI..."), so list them here against your codes (the plugin's setup
+// window also writes them into a constants class). An ID with no entry is
+// sent as it is, so a game only on Google Play can paste Google's IDs into
+// the Platform ID fields instead.
+//
+// Progress: the Studio's export makes every achievement with progress an
+// incremental one of 100 steps, so a step of 40% is 40 steps.
+// SetStepsAtLeast never takes steps away, so sending a step twice (Sync
+// does) is harmless.
+
+using System;
+using System.Collections.Generic;
+using GooglePlayGames;
+using GooglePlayGames.BasicApi;
+using SimpleIdleForge;
+using UnityEngine;
+
+public class GooglePlayAchievements : MonoBehaviour, IIdleAchievementPlatform
+{
+    [Serializable]
+    public struct GoogleId
+    {
+        public string code;     // the achievement's code in Simple Idle Forge
+        public string googleId; // its ID on Google Play ("CgkI...")
+    }
+
+    [SerializeField] private IdleGame game;
+    [SerializeField] private List&lt;GoogleId&gt; ids = new List&lt;GoogleId&gt;();
+
+    private void Start()
+    {
+        if (game == null) game = GetComponent&lt;IdleGame&gt;();
+        // The plugin signs the player in at launch; once it has, send
+        // everything earned so far.
+        PlayGamesPlatform.Instance.Authenticate(status =&gt;
+        {
+            if (status == SignInStatus.Success)
+                game.PlatformAchievements.Sync();
+        });
+    }
+
+    private string Google(string id)
+    {
+        foreach (var pair in ids) if (pair.code == id) return pair.googleId;
+        return id;
+    }
+
+    public void Unlock(string id)
+    {
+        PlayGamesPlatform.Instance.UnlockAchievement(Google(id), ok =&gt;
+        {
+            if (!ok)
+                Debug.LogWarning("Google Play didn't take the unlock of " +
+                                 id + " (not signed in?)");
+        });
+    }
+
+    public void Progress(string id, double percent)
+    {
+        int steps = (int)Math.Round(percent);
+        PlayGamesPlatform.Instance.SetStepsAtLeast(
+            Google(id), steps, ok =&gt; { });
+    }
+}</code></pre>
+
+<h2 id="export">Setting them up on each store</h2>
+<p>In the Studio, <span class="path">Tools &gt; Export achievements for the stores...</span> writes your game's achievements in the formats each store imports, into one folder outside your project:</p>
+<ul>
+<li><b>Google Play Games</b>: a zip to upload in Play Console, under Play Games Services, Achievements, Import achievements. It holds every achievement's name, description and a 512 by 512 icon. Hidden ones start hidden, the 1,000 points are shared out evenly, and those with progress are incremental with 100 steps. Google can't take commas in names or descriptions, so they're taken out, and the Studio's message says if any were.</li>
+<li><b>Steam</b>: the definitions, the text and a 256 by 256 icon each, for the Bulk Import tab under Stats &amp; Achievements. Hidden ones go in as spoilers.</li>
+<li><b>Unity's Platform Toolkit</b>: its CSV, with each achievement's Steam and Game Center IDs.</li>
+</ul>
+<p>A <b>How to import.txt</b> in the same folder walks through each store's steps.</p>
+
+<h2 id="reminders">Reminders on the player's phone</h2>
+<p>An idle game keeps going while the player is away, so a well-timed note brings them back: "Your earnings are full", "A new day: your daily gift is ready", "Research done", "Your expedition is back" or "Double Gold weekend starts now". When the player leaves, the game works out what will happen while they're gone and plans those notes. When they come back, it takes the plan down again.</p>
+<p>You choose which kinds send a reminder, and the rules that keep them polite (quiet hours, merging, the most a day), in the <a href="live-ops.html#reminders">Reminders card on the Live-ops page</a>. Every reminder is written in the player's language, from the kit's words, and an event's own description is used when it goes out on its own.</p>
+
+<h3 id="mobile-notifications">The Mobile Notifications component</h3>
+<p>Simple Idle Forge plans the reminders, and the phone shows them. To show them:</p>
+<ol class="steps">
+<li><b>Install the package.</b> In <span class="path">Window &gt; Package Manager</span>, under Unity Registry, install <b>Mobile Notifications</b>, version 2.4.3 or later. The Studio's Reminders card says whether it's installed.</li>
+<li><b>Add the component.</b> Choose <span class="path">Add Component &gt; Simple Idle Forge &gt; Mobile Notifications</span> on the Idle Game's GameObject, or drag it into the Idle Game's <b>Reminder Handler</b> field.</li>
+<li><b>Give Android its icon.</b> Add a small icon in <span class="path">Project Settings &gt; Mobile Notifications</span> and type its identifier into <b>Android Small Icon</b>.</li>
+</ol>
+<p>Its settings:</p>
+<ul>
+<li><b>Channel ID</b>, <b>Channel Name</b> and <b>Channel Description</b> (Android) are the notification channel the reminders go to. Players see the name and description in the phone's settings, and can turn the channel off there.</li>
+<li><b>Android Small Icon</b> and <b>Android Large Icon</b> are the identifiers of icons you add in Project Settings. Android needs a small icon of its own for the status bar; without one it uses the app's icon, which often shows as a plain white square.</li>
+<li><b>Ask Permission</b> is when to ask the player for permission to post notifications, on Android 13 and later and on iOS. <b>At Start</b> asks as the game starts. <b>When Asked</b> waits until you call <code>AskPermission()</code>, so you can ask at a better moment, such as after the player's first expedition.</li>
+<li><b>First ID</b>: the reminders use 56 notification IDs from this one, 9300 unless you change it. Change it only if your game sends notifications of its own with the same IDs.</li>
+<li><b>Clear Shown On Return</b> also clears the reminders still showing in the notification shade when the player comes back.</li>
+<li><b>Write To Console</b>: in the Editor or a PC build, where there's no phone, each reminder is written to the Console instead, with when it would show. This is how you check reminders without a phone.</li>
+</ul>
+<p>To send reminders some other way, such as your own push service, write a script that implements <code>IIdleReminderHandler</code>, with its two methods <code>Schedule(IdleReminder reminder)</code> and <code>CancelAll()</code>, and put it in the Reminder Handler field instead.</p>
+
+<h3 id="trying">Trying them out</h3>
+<p>The Kingdom demo shows reminders without a phone. With <b>Pretend Reminders</b> on, as it is in the demo, each reminder is written to the Console as the game plans it. The debug panel's <b>Reminders</b> section lists the plan as it stands, with <b>Leave now</b> (plan as if the player left), <b>Come back</b> and <b>Turn off</b> buttons.</p>
+<figure>
+<img loading="lazy" width="1080" height="320" src="images/stores-reminders-debug.jpg" alt="The debug panel's Reminders section: four planned reminders from Saturday to Monday, with Leave now, Come back and Turn off buttons">
+<figcaption>The plan as it stands, with the time and words of each reminder.</figcaption>
+</figure>
+
+<h3 id="switch">The player's own switch</h3>
+<p>A player who doesn't want reminders must be able to turn them off. The kit's <a href="ui-kit.html#popups">settings popup</a> has a <b>Reminders</b> switch whenever the game has a Reminder Handler. The choice is saved with the game, and a player who turns reminders off gets none. A game with its own settings screen can untick the popup's <b>Show Reminders</b> and set <code>game.Reminders.Enabled</code> from its own switch.</p>
+<p>The switch belongs to your game, and the phone has the last word. On iOS, and on Android 13 and later, the player can turn notifications off for your app in the phone's settings, or turn down the permission when it's asked for. Then the switch can say On while nothing arrives. Players who wonder where their reminders went usually find the answer in the phone's settings, so give them a way there. With the Mobile Notifications package installed:</p>
+<pre><code>using Unity.Notifications;
+
+// Opens this app's notification settings on the phone (the notifications
+// page itself on Android 8 and later and on iOS 15.4 and later; the app's
+// settings page on older phones).
+NotificationCenter.OpenNotificationSettings();</code></pre>
+<p>A good place for it is a small "Phone settings" line in the same popup, or a note shown the first time the player turns reminders on.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="text.html"><span>Previous</span>Text and languages</a>
+<a class="next" href="scripting.html"><span>Next</span>Scripting</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#achievements">Store achievements</a><a href="#export">Setting them up on each store</a><a href="#reminders">Reminders on the player's phone</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

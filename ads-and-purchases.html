@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ads and purchases - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" class="on" aria-current="page" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Ads and purchases</h1>
+<p class="lead">Rewarded ads give the player something for watching, and products sell gems, time warps or "x2 forever" for real money. The game keeps the rules, and a small script of yours connects your ad network and your store.</p>
+<h2 id="how">How it fits together</h2>
+<p>You set up two lists in the Studio: the <b>ad placements</b>, the places the game offers a rewarded ad, and the <b>products</b>, what it sells. The game keeps their rules: how often an ad can play, what it gives, what the player owns and what a purchase pays.</p>
+<p>The asset doesn't include an ad network or a store. Your project talks to those through two small scripts that you write: an <b>Ad Handler</b> that plays an ad and says whether it was watched, and a <b>Purchase Handler</b> that buys a product and says whether it was paid for. Until you add them, the game still works. An ad counts as watched at once, and products are free in the Editor, so you can try everything before adding an SDK.</p>
+<p>Both lists sit on the <b>Live-ops</b> page, in the <b>Ads</b> and <b>Products</b> cards under the events. The sentence block at the top of the page names them too.</p>
+
+<h2 id="placements">Ad placements</h2>
+<p>Each placement opens to a short form:</p>
+<ul>
+<li><b>Name</b> is what players see, on the shop and the boost strip.</li>
+<li><b>Code</b> is what your ad script and the kit's buttons ask for, such as <code>ROYAL_FANFARE</code>.</li>
+<li><b>Wait between</b> is the minutes after a watched ad before this one can play again. 0 means no wait.</li>
+<li><b>A day, at most</b> is how many can be watched each day. 0 means no limit.</li>
+<li><b>A watched ad gives</b> is a list of gift lines, the same kinds a daily gift has: an amount of a resource, some minutes of income, artifact copies, a production boost or a time warp.</li>
+</ul>
+<p>A line under the form says what a player meets, such as "at most 3 a day, then come back tomorrow. After each one, the next waits 5 min." The buttons under the list add the usual ones: <b>Double the gift</b>, <b>Double away earnings</b>, <b>Ad boost</b> (x2 production for 30 minutes, 3 a day, 5 minutes apart) and <b>Free time warp</b> (1 hour, once a day).</p>
+<figure>
+<img loading="lazy" width="804" height="495" src="images/ads-placements.jpg" alt="The Kingdom demo's Ads card with four placements, and Royal Fanfare open: code ROYAL_FANFARE, 5 minutes between, 3 a day, giving 2x production for 30 minutes">
+<figcaption>The Kingdom demo's four placements, with Royal Fanfare open.</figcaption>
+</figure>
+<p>The day follows the game's clock, set on the <a href="live-ops.html#clock">Live-ops</a> page. Setting the phone's clock back can't give the player more ads that day, and it never makes the wait longer than the whole wait.</p>
+
+<h3 id="kit-codes">The two codes the kit uses</h3>
+<p>Two codes belong to buttons the kit already has. <code>daily_gift</code> is the daily gift's <b>Double it</b> button, which doubles the gift. <code>offline</code> is Welcome Back's <b>Double it</b> button, which doubles what the player earned while away. Give such a placement a day limit and a wait, and leave its gift list empty: the button pays its own reward. Any gift lines you add come on top.</p>
+<p>When a game has one of these placements, its button follows the placement's rules. It reads "Double it in 3m 12s" while it waits, and it hides once today's are used or while no ad is loaded. Without one, the button still works and simply doubles, so a game without ads needs nothing here. The kit screen's <b>Double Rewards</b> switch turns both buttons off.</p>
+
+<h2 id="products">Products</h2>
+<p>Each product opens to its form:</p>
+<ul>
+<li><b>Name</b> and <b>Description</b> are what the player sees. The description is an optional line under the name.</li>
+<li><b>Store id</b> is the product's id exactly as your store knows it, such as <code>kingdom.gems_small</code>.</li>
+<li><b>Bought</b> is either <b>Again and again</b>, like a pack of gems that pays each time, or <b>Once, kept and restored</b>, like Remove Ads. A product bought once can't be bought twice, and a restore on a new device brings it back.</li>
+<li><b>Removes ads</b> makes every ad's reward come at once, with no ad. The ads' limits still count.</li>
+<li><b>Forever</b> multiplies every generator's output for good, once owned. 2 is "x2 forever", and 1 means none.</li>
+<li><b>Each purchase gives</b> is a list of gift lines, as for an ad.</li>
+</ul>
+<p>There's no price field. Prices come from your store, in each player's own currency. The buttons under the list add the usual ones: <b>Gem pack</b>, <b>Remove ads</b>, <b>x2 forever</b> and <b>Time warp pack</b>.</p>
+<figure>
+<img loading="lazy" width="804" height="490" src="images/ads-products.jpg" alt="The Kingdom demo's Products card with four products, and Royal Charter open: bought once, removes ads, and x2 production forever">
+<figcaption>Royal Charter is bought once, removes ads and doubles production for good.</figcaption>
+</figure>
+<p>What a player owns is saved with the game and kept through every prestige. A "Forever" multiplier counts as a bonus on every generator, so the kit's income lines include it.</p>
+<div class="warn">A product that removes ads or lasts forever should be bought once. If it can be bought again and again, a restore can't bring it back on a new device, and the Studio flags it as a problem.</div>
+<p>The Studio also flags a placement or product with no code, two with the same code, a product that gives nothing, and a placement that gives nothing (apart from the two kit codes).</p>
+
+<h2 id="kit">In the game</h2>
+<p>The kit's <b>Shop</b> button sits in the top bar whenever there's something to offer. It has no badge, so it never nags. It opens a popup in two parts:</p>
+<ul>
+<li><b>Free, with an ad</b> lists the placements that give something. Each says what it gives and how many are left today, and its button reads <b>Watch</b>, "Ready in 4m 52s", <b>Tomorrow</b>, <b>Loading</b> or <b>Playing</b>. The two kit codes aren't here, because they live on their own buttons.</li>
+<li><b>Buy</b> lists the products with the store's price on each button. A product bought once and owned reads <b>Owned</b>, with a tick. <b>Restore purchases</b> sits at the bottom when any product is bought once.</li>
+</ul>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="720" src="images/ads-shop-kit.jpg" alt="The Kingdom demo's shop: two ads to watch, Royal Fanfare and A free hour, then four products with prices from 0.99 to 4.99 dollars, and Restore purchases">
+<figcaption>The shop, with prices from a store.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="720" src="images/ads-owned-kit.jpg" alt="The same shop after buying the Royal Charter: the ads section reads Free, its buttons say Get, and the Royal Charter reads Owned">
+<figcaption>Once Royal Charter is owned, the ads' rewards are free.</figcaption>
+</figure>
+</div>
+<p>The Kingdom demo has no ad network, so the kit plays a <b>pretend ad</b> instead: a screen that counts down 5 seconds. <b>Collect reward</b> pays once the count ends, and <b>Skip, no reward</b> before then pays nothing. It stands in only while the game has no Ad Handler of its own, and the kit screen's <b>Pretend Ads</b> switch turns it off. Turn its <b>Ready</b> off to see how the buttons look when no ad is loaded.</p>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/ads-pretend-kit.jpg" alt="The pretend ad: A pretend ad, for Royal Fanfare, reward in 5 seconds, and a Skip, no reward button">
+<figcaption>The pretend ad, for trying the buttons.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="670" src="images/ads-welcome-kit.jpg" alt="Welcome back after 2 hours and 13 minutes away, with Gold, Wood and Iron earned, a Double it button with a play mark, and Collect">
+<figcaption>Welcome Back's Double it goes through the offline placement.</figcaption>
+</figure>
+</div>
+<p>A button with a play mark means it plays an ad. Once the player owns a product that removes ads, the marks go away and the rewards come at once.</p>
+
+<h2 id="ad-handler">Connecting your ad network</h2>
+<p>Write a script that implements <code>IIdleAdHandler</code> with your SDK, such as Unity Ads, AdMob or LevelPlay. Put it on the game's GameObject, or drag it into the <b>Ad Handler</b> field of the <code>IdleGame</code> component. It has two methods:</p>
+<pre><code>using System;
+using SimpleIdleForge;
+using UnityEngine;
+
+public class MyAds : MonoBehaviour, IIdleAdHandler
+{
+    public bool IsReady(string placement)
+    {
+        // Ask your SDK whether a rewarded ad is loaded.
+        return true;
+    }
+
+    public void Show(string placement, Action&lt;bool&gt; finished)
+    {
+        // Show your SDK's rewarded ad. When it closes, call
+        // finished(true) if the player earned the reward,
+        // or finished(false) if they skipped it or it failed.
+        finished(true);
+    }
+}</code></pre>
+<p>The placement is the code from the Studio, so you can map each one to an ad unit of your network. Call <code>finished</code> exactly once. On <code>true</code> the game counts the ad, pays the placement's gift lines and tells the button. On <code>false</code> nothing is paid or counted.</p>
+<p>If your script never calls back, the game lets another ad play after 3 minutes. A late <code>true</code> still pays, unless another ad has started since.</p>
+
+<h2 id="store">Connecting your store</h2>
+<p>Write a script that implements <code>IIdlePurchaseHandler</code> with your store, such as Unity IAP, and put it in the <b>Purchase Handler</b> field the same way:</p>
+<pre><code>using System;
+using System.Collections.Generic;
+using SimpleIdleForge;
+using UnityEngine;
+
+public class MyStore : MonoBehaviour, IIdlePurchaseHandler
+{
+    public string Price(string product)
+    {
+        // The price your store gives, such as "$1.99",
+        // or null while it hasn't said yet.
+        return null;
+    }
+
+    public void Buy(string product, Action&lt;bool&gt; finished)
+    {
+        // Start the purchase. Check the receipt, then call
+        // finished(true) when it was paid for, else false.
+    }
+
+    public void Restore(Action&lt;IEnumerable&lt;string&gt;&gt; owned)
+    {
+        // Ask the store which products this player owns,
+        // then call owned with their store ids.
+    }
+}</code></pre>
+<p>Check receipts in <code>Buy</code>, or on your server, before you call <code>finished(true)</code>, because the game grants the product on that word. A restore marks one-time products owned again without paying their gift lines a second time, so Remove Ads and "x2 forever" come back on a new phone.</p>
+<p>Without a Purchase Handler, products are granted free in the Editor and in development builds, with a warning, and the shop's buttons say <b>Free here</b>. In a release build they can't be bought, and the shop says the store isn't available. A purchase holds up other purchases for at most 10 minutes if your script never calls back, but its callback still grants the product whenever it comes, because the player paid.</p>
+
+<h2 id="code">In code</h2>
+<pre><code>// None, or why not: CoolingDown, NoneLeftToday, NotLoaded...
+var why = game.CanShowAd("ROYAL_FANFARE");
+game.ShowAd("ROYAL_FANFARE", watched =&gt; Debug.Log(watched));
+int left = game.Ads.LeftToday("ROYAL_FANFARE");  // -1: no limit
+double wait = game.Ads.SecondsUntilReady("ROYAL_FANFARE");
+
+game.Buy("kingdom.royal_charter", ok =&gt; Debug.Log(ok));
+string price = game.PriceText("kingdom.gems_small");  // or null
+bool owned = game.Products.Owns("kingdom.royal_charter");
+bool noAds = game.AdsRemoved;
+game.RestorePurchases(n =&gt; Debug.Log(n + " came back"));
+game.GrantProduct("kingdom.gems_small");  // a promo code, say
+
+game.OnAdFinished += r =&gt; Debug.Log(r.placement + " " + r.watched);
+game.OnProductGranted += r =&gt; Debug.Log(r.product);</code></pre>
+<p><code>GrantProduct</code> grants a product without the store, for a promo code or a purchase your own server checked. The <a href="balance.html">Balance</a> page's simulated players never watch ads or buy products, so it shows the pace of a player who doesn't pay. See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="live-ops.html"><span>Previous</span>Live-ops</a>
+<a class="next" href="balance.html"><span>Next</span>Balance</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#how">How it fits together</a><a href="#placements">Ad placements</a><a href="#products">Products</a><a href="#kit">In the game</a><a href="#ad-handler">Connecting your ad network</a><a href="#store">Connecting your store</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

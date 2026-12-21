@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifacts - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" class="on" aria-current="page" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Artifacts</h1>
+<p class="lead">Artifacts are things the player finds and keeps. Each one gives bonuses that grow as more copies turn up, and a set of them pays extra as more of its pieces work.</p>
+<h2 id="how">How artifacts work</h2>
+<ul>
+<li>The player finds an artifact on an expedition, as an achievement's reward, in a daily gift, as a challenge's reward, from an ad or a product, or from your own code.</li>
+<li>The first copy finds it at level 1, and each copy after that raises its level by one, up to its <b>Max level</b>.</li>
+<li>A copy past the max level turns into the game's spare resource, by the artifact's rarity, or into nothing when the game has none.</li>
+<li>Every artifact found works, unless the game has slots. Then only the ones the player equips work.</li>
+</ul>
+
+<h2 id="page">The Artifacts page</h2>
+<p>Pick <b>Artifacts</b> in the Studio's sidebar. A sentence at the top reads the rules back, and four cards set them:</p>
+<ul>
+<li><b>Slots:</b> 0 means every artifact found works, with nothing to equip. Give it a number (the quick picks are 3, 5 and 8) and the player equips up to that many. A new find goes into a free slot by itself.</li>
+<li><b>Spare Copies:</b> what a copy past the max level <b>Turns into</b>, and how much of it for each rarity, from Common to Legendary (1, 2, 5, 10 and 25 unless you change them).</li>
+<li><b>Artifacts in This Game</b> lists every artifact with its rarity, its set, what it gives and where it comes from. Click one to open it.</li>
+<li><b>Sets</b> lists the sets, each with its steps in a sentence.</li>
+</ul>
+<figure>
+<img loading="lazy" width="1280" height="1150" src="images/artifacts-page.jpg" alt="The Kingdom demo's Artifacts page: no slots, spare copies turn into Gems, nine artifacts and two sets, Royal Regalia and Dragon Hoard">
+<figcaption>Every Kingdom artifact works once found, and spare copies turn into Gems.</figcaption>
+</figure>
+
+<h2 id="form">An artifact</h2>
+<p>An artifact's form has five cards:</p>
+<ul>
+<li><b>Identity:</b> its name, code, description, icon and <b>Rarity</b>. Rarity sets its colour in the kit and what a spare copy of it gives.</li>
+<li><b>Levels:</b> its <b>Max level</b>, with what every bonus adds up to at each level.</li>
+<li><b>Bonuses:</b> what it does. Each bonus has a value at level 1, plus what <b>Each level adds</b>, as a manager's effects do (see <a href="managers.html#effects">Managers</a>). An artifact can raise production, a resource, taps, prestige points or research speed, cut prices or raise offline earnings. The <b>Quick add</b> buttons fill in <b>Double production</b>, <b>+25% output</b>, <b>Cost cut</b> and <b>Offline boost</b>.</li>
+<li><b>Set:</b> the set it's a piece of, if any.</li>
+<li><b>Where It Comes From:</b> every expedition, achievement, daily gift, challenge, ad and product that gives it, each a link. The card warns when nothing gives it yet.</li>
+</ul>
+<figure>
+<img loading="lazy" width="1280" height="1000" src="images/artifacts-form.jpg" alt="The Signet Ring: Common, up to level 5, +5% Gold at level 1 and 5% more each level, a piece of Royal Regalia, found on Forest Road 10% of the time">
+<figcaption>The Signet Ring adds 5% Gold for each level, and turns up on Forest Road.</figcaption>
+</figure>
+
+<h2 id="sets">Sets</h2>
+<p>A set pays extra bonuses in steps as more of its pieces work. Open a set from the <b>Sets</b> card. Its <b>Pieces</b> card lists the artifacts that belong to it; an artifact is a piece of one set at most, so adding it to one takes it out of any other. Each line of its <b>Steps</b> card says how many pieces must work and what the set then does. Every step reached pays, not only the highest. In a game with slots, only equipped pieces count.</p>
+<figure>
+<img loading="lazy" width="1280" height="640" src="images/artifacts-set.jpg" alt="The Royal Regalia set: four pieces, with 2 pieces working adds 10% to every generator's production, and with 4 pieces working multiplies the Gold every generator makes by 2">
+<figcaption>Royal Regalia pays at 2 pieces and again at 4.</figcaption>
+</figure>
+
+<h2 id="prestige">Artifacts and prestige</h2>
+<p>A prestige keeps every artifact unless its <b>Resets</b> card names artifacts (see <a href="prestige.html#resets">Prestige</a>). The Artifacts page says which prestige keeps them. The Kingdom demo's Royal Rebirth keeps them all.</p>
+
+<h2 id="kit">In the game</h2>
+<p>In a game with expeditions, the kit shows the collection on the Expeditions tab, under the expeditions to send. Turn on <b>Artifacts Own Tab</b> on the kit screen to give them a tab of their own, named by <b>Artifacts Title</b> (the Guild calls them Relics). A game with artifacts and no expeditions gets the tab anyway.</p>
+<ul>
+<li>Each set is a group, with its pieces counted and its steps written out, and a step that's reached says so. Artifacts in no set come last, under "Other finds".</li>
+<li>Each artifact is a tile in a frame of its rarity's colour, with its rarity's name and its level, so rarity never rests on colour alone. One not found yet is a dark silhouette that keeps its name and rarity, so the player knows what to look for. A new find says NEW until it's tapped.</li>
+<li>Tapping a tile opens a card with what it gives now and at the next level, what a spare copy becomes and where it comes from.</li>
+<li>In a game with slots, a strip of the slots comes first, and the card has <b>Put on</b>, <b>Take off</b> or <b>Swap</b>.</li>
+</ul>
+<figure class="phone">
+<img loading="lazy" width="540" height="960" src="images/artifacts-kit.jpg" alt="The Kingdom demo's artifacts under the Send list: Royal Regalia with three of four pieces and its 2-piece step reached, Dragon Hoard with one of three, and the Lucky Horseshoe under Other finds">
+<figcaption>Three Royal Regalia pieces found, so its 2-piece step pays.</figcaption>
+</figure>
+
+<h2 id="code">In code</h2>
+<pre><code>// what the copy did: new, levelled up, or spare
+var found = game.FindArtifact("SIGNET_RING");
+int level = game.GetArtifactLevel("SIGNET_RING");  // 0 until it's found
+bool works = game.IsArtifactWorking("SIGNET_RING");
+game.EquipArtifact("DRAGON_EGG");                  // in a game with slots
+game.SwapArtifact("SIGNET_RING", "DRAGON_EGG");
+game.OnArtifactFound += f =&gt; Debug.Log(f.code + " is level " + f.level);</code></pre>
+<p>See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="expeditions.html"><span>Previous</span>Expeditions</a>
+<a class="next" href="live-ops.html"><span>Next</span>Live-ops</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#how">How artifacts work</a><a href="#page">The Artifacts page</a><a href="#form">An artifact</a><a href="#sets">Sets</a><a href="#prestige">Artifacts and prestige</a><a href="#kit">In the game</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

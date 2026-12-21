@@ -1,306 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Troubleshooting - Simple Idle Forge</title>
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
 <body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" class="on" aria-current="page" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">Reference</p>
+<h1>Troubleshooting</h1>
+<p class="lead">The problems people run into most, what causes each and how to fix it. Most of them come with a message in the Console that starts with [IdleGame], quoted here so you can search the page for it.</p>
+<p>Two places find most problems before you press Play. The Studio's <a href="studio.html#problems">Problems</a> list checks the whole game every time you change it, and the <a href="balance.html">Balance</a> page plays it for you and points out where it stalls or runs away.</p>
 
-  <div class="page-wrap">
+<h2 id="setting-up">Setting up</h2>
 
-    <div class="format-selector" id="top">
-      <span class="format-label">View Format:</span>
-      <a href="index.html" class="format-link active">Multi-Page</a>
-      <a href="single-page.html" class="format-link">Single Page</a>
-    </div>
+<h3>Nothing happens when I press Play</h3>
+<p>The Console says <code>'Game' has no game data, so it has nothing to run</code>. The Idle Game component needs a Game Data asset to run. Select the object with the Idle Game component and drag your game's Game Data asset onto its <b>Game Data</b> field. Scenes made by the Studio's <b>New game</b> already have it.</p>
 
-    <nav class="navbar">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="installation.html">Installation</a></li>
-        <li><a href="quick-start.html">Quick Start</a></li>
-        <li><a href="resource-forge.html">Resources</a></li>
-        <li><a href="generator-forge.html">Generators</a></li>
-        <li><a href="upgrade-forge.html">Upgrades</a></li>
-        <li><a href="prestige-forge.html">Prestige</a></li>
-        <li><a href="achievement-forge.html">Achievements</a></li>
-        <li><a href="schema-export.html">JSON Workflow</a></li>
-        <li><a href="api-reference.html">API Reference</a></li>
-        <li><a href="demos.html">Demos</a></li>
-        <li><a href="troubleshooting.html" class="active">Troubleshooting</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-    </nav>
+<h3>The text is missing, or the Console asks for TMP Essentials</h3>
+<p>The UI kit writes with TextMeshPro, which needs its essential resources in the project once. Press <b>Import TMP Essentials</b> when Unity offers it, or choose <span class="path">Window &gt; TextMeshPro &gt; Import TMP Essential Resources</span>, then press Play again.</p>
 
-    <div class="hero">
-      <h1>Troubleshooting</h1>
-      <p class="tagline">Quick Fixes for Common Questions and Unexpected Behavior.</p>
-    </div>
+<h3>A demos hub card says "Add its scene to the build"</h3>
+<p>The hub opens each demo by loading its scene, and Unity can only load scenes in the build list. When you open the hub scene in the Editor, it adds itself and the demo scenes to the end of <span class="path">File &gt; Build Settings</span>, once each. It never re-enables a scene you turned off there, so tick the demo's scene in that list if its card still says this.</p>
 
-    <div class="page-layout">
-      <aside class="toc">
-        <h3>On This Page</h3>
-        <ul>
-          <li><a href="#common-issues">Common Issues</a></li>
-          <li><a href="#faq">Frequently Asked Questions</a></li>
-          <li><a href="#getting-help">Getting Help</a></li>
-        </ul>
-      </aside>
-      <main class="content">
+<h3>A Hooks field is ignored</h3>
+<p>The Console says something like <code>MyAds doesn't implement IIdleAdHandler</code>. Each field under <b>Hooks</b> on the Idle Game takes a script that implements one interface, such as <code>IIdleAdHandler</code> for the Ad Handler or <code>IIdleTextSource</code> for the Text Source. A script that doesn't is left out and the game runs as if the field were empty. See <a href="scripting.html">Scripting</a> for every hook and its interface.</p>
 
-        <div class="section">
-          <h2 id="common-issues">Common Issues</h2>
-          <p>These are the problems that come up most often, along with their solutions. If you are stuck on
-            something, start here &mdash; there is a good chance your issue is one of these.</p>
+<h3>I changed the Game Data while the game was running</h3>
+<p>Setting <code>GameData</code> from code after the game has started only takes effect at the next <code>Restart()</code>, and the Console says so. Changes you make in the Studio during Play Mode are kept when you stop, because they change the asset itself, not the scene.</p>
 
-          <h3>My database did not generate</h3>
-          <p>After clicking Generate, the toolkit writes new script files to your project. Unity must recompile
-            these scripts before the database asset can be created. This happens automatically through a process
-            called domain reload &mdash; you will see a small spinner in the bottom-right corner of the Unity
-            Editor while it is working.</p>
-          <p>If the spinner seems stuck or the database asset never appears, try forcing a refresh: go to
-            <strong>Assets &rarr; Refresh</strong> (or press <strong>Ctrl+R</strong>). This tells Unity to
-            re-scan for new files and trigger compilation. In most cases, this resolves the issue immediately.</p>
-          <p>If the database still does not appear after a refresh, check the Console window
-            (<strong>Window &rarr; General &rarr; Console</strong>) for red error messages. A compilation error
-            in any script &mdash; even one unrelated to Simple Idle Forge &mdash; will block the domain reload
-            and prevent the database from being created. Fix the compilation error first, then try generating
-            again.</p>
+<h2 id="playing">Playing</h2>
 
-          <h3>The Generate button is greyed out</h3>
-          <p>The Generate button stays disabled until your wizard data passes all validation checks. Look at the
-            validation panel above the Generate button &mdash; it lists every issue that needs to be resolved.
-            The most common causes are:</p>
-          <ul>
-            <li><strong>Empty database name.</strong> Go back to Step 1 and give your database a name. The name
-              is used to generate file names and class names, so it cannot be blank.</li>
-            <li><strong>No entries.</strong> You need at least one entry to generate a database. Go to Step 3 and
-              create at least one entry, or import entries from JSON in Step 2.</li>
-            <li><strong>Duplicate codes.</strong> Every entry must have a unique code. If two entries share the
-              same code, the validation will flag both of them. Go to Step 3, find the duplicates (the validation
-              message tells you which codes are duplicated), and rename one of them.</li>
-            <li><strong>Invalid characters in codes.</strong> Codes must use <code>UPPER_SNAKE_CASE</code> &mdash;
-              uppercase letters, digits, and underscores only. No spaces, no hyphens, no special characters. A code
-              like <code>Gold Mine</code> or <code>gold-mine</code> will fail validation. Use
-              <code>GOLD_MINE</code> instead.</li>
-          </ul>
+<h3>A generator, upgrade or manager never unlocks</h3>
+<p>Open it in the Studio and look at its unlock conditions, then at the <b>unlock map</b>, which shows what unlocks what. The usual cause is a condition on something the player can't reach yet, or on a code that was renamed. The Problems list names conditions whose code doesn't exist. To see a player's real numbers, open the debug panel in play and add the resources you need.</p>
 
-          <h3>My resource codes do not appear in the Generator Forge</h3>
-          <p>The Generator Forge does not scan your entire project for resource databases. It only knows about
-            databases that you have explicitly linked in Step 1 of the Generator Forge wizard. Open the Generator
-            Forge, go to Step 1, and scroll down to the <strong>Linked Resource Databases</strong> section. Drag
-            your generated resource database asset into the list. Once linked, every resource code from that
-            database will appear in the resource code dropdowns throughout the Generator Forge's builder.</p>
-          <p>The same applies to the Upgrade Forge (which needs both resource and generator databases linked),
-            the Prestige Forge (resource, generator, and upgrade databases), and the Achievement Forge (all
-            four). Each forge only sees the databases you have explicitly connected.</p>
+<h3>The prestige never becomes ready</h3>
+<p>A layer is ready when the player has its minimum of the source resource and also enough to pay at least one point. If its requirement rises each run, the second and later runs need more. The <a href="prestige.html#requirement">Requirement</a> section and the Studio's preview show what each run needs, and the Balance page shows when a simulated player first gets there.</p>
 
-          <h3>Timer production does not show progress bars</h3>
-          <p>Timer production requires two things to work correctly. First, the generator's
-            <strong>Production Mode</strong> must be set to <strong>Timer</strong> (not Continuous) in the
-            Generator Forge builder. Second, the <strong>Production Interval</strong> must be greater than zero
-            &mdash; this is the number of seconds each production cycle takes. If the interval is zero,
-            there is no timer to display.</p>
-          <p>If you have set both correctly and still do not see progress bars, check your runtime UI code. The
-            demo games read each generator's production mode from the database and only render a progress bar
-            for Timer generators. Your UI needs to check the production mode and render accordingly. Look at
-            any demo's runtime manager for an example of how this is handled.</p>
+<h3>Achievements don't count something</h3>
+<p>Achievements are checked five times a second (the Idle Game's <b>Check Interval</b>, 0.2 seconds), not every frame, so one can arrive a moment after its goal. Check the goal's comparison too: "more than 1,000" isn't met at exactly 1,000, while "at least 1,000" is.</p>
 
-          <h3>The prestige button is always disabled</h3>
-          <p>The prestige system requires two conditions to be met before a prestige can be executed. First, the
-            source resource amount (the resource the prestige formula reads from) must exceed the
-            <strong>Minimum to Prestige</strong> value defined in the Prestige Forge. If your minimum is set to
-            1,000,000 and the player only has 500,000, the prestige is unavailable.</p>
-          <p>Second, the calculated reward from the prestige formula must be greater than zero. Even if the player
-            has enough of the source resource to exceed the minimum, a formula with a very high base divisor might
-            produce a reward of zero at that level. Open the Prestige Forge builder, look at the formula preview
-            slider, and check what reward the formula produces at the source amounts your players are reaching.
-            If the reward is 0 at realistic source amounts, your formula needs tuning &mdash; try lowering the
-            divisor or switching to a more generous formula type.</p>
+<h3>Two games in my project share their progress</h3>
+<p>Each Idle Game saves to its <b>Save Slot</b>, and two games with the same slot read each other's saves. Scenes made by the Studio get a slot named after the game, and the demos have their own, but an Idle Game you add by hand starts on <code>main</code>. Give each game a slot of its own.</p>
 
-          <h3>Achievements are not completing</h3>
-          <p>Achievement conditions are evaluated periodically, not continuously. In the demo games, the milestone
-            tracker checks conditions every 0.5 seconds. If your own implementation uses a different interval,
-            or if conditions are only checked on specific events, make sure the checking is actually happening.</p>
-          <p>Beyond timing, the most common issue is a mismatch between the condition's comparison operator and
-            the intended threshold. If your achievement says "Reach 1,000,000 Gold" and uses
-            <strong>Greater Than</strong> (&gt;) as the operator, the player needs <em>more than</em> 1,000,000
-            &mdash; exactly 1,000,000 will not trigger it. Use <strong>Greater or Equal</strong> (&gt;=) if you
-            want exact thresholds to count. Also verify that the condition type and target code are correct &mdash;
-            a condition checking <code>GeneratorLevel</code> against a resource code, for example, will never
-            evaluate to true.</p>
+<h3>I want to start the game over while testing</h3>
+<p>Open the debug panel and press <b>Start a new game</b> twice: the second press deletes the save and starts over. From code, <code>ResetProgress()</code> does the same and <code>Restart()</code> starts over but keeps the save.</p>
 
-          <h3>Cross-forge codes do not appear</h3>
-          <p>Cross-forge integration requires two things. First, the companion package must be installed in your
-            project. Simple Idle Forge detects companion packages automatically through both UPM version defines
-            and reflection-based type probing &mdash; you do not need to enable anything manually. If the companion
-            package is installed and Unity has recompiled, the bridge is active.</p>
-          <p>Second, you must link the companion's databases in the <strong>Cross-Forge Databases</strong> section
-            of Step 1 in the forge wizard you are working in. Bridges are detected automatically, but databases
-            must be linked manually. Drag the companion database into the appropriate slot, and its codes will
-            appear in the relevant dropdowns throughout the builder.</p>
+<h2 id="saves-and-time-away">Saves and time away</h2>
 
-          <h3>My JSON import has errors</h3>
-          <p>The import validation checks every cross-reference in your JSON against the databases you have linked
-            in the forge wizard. The most common cause of import errors is resource codes in your JSON that do not
-            match any code in your linked resource databases. For example, if your generator JSON references a
-            resource code <code>GEMS</code>, but your linked resource database does not contain an entry with the
-            code <code>GEMS</code>, the import will flag it.</p>
-          <p>Check the error messages &mdash; they tell you exactly which entry, which field, and which code
-            failed validation. Common fixes include:</p>
-          <ul>
-            <li>Correcting typos in resource codes (the JSON says <code>GOLDD</code>, the database has
-              <code>GOLD</code>)</li>
-            <li>Linking missing databases in Step 1 before importing</li>
-            <li>Fixing invalid enum values (the JSON says <code>Exponetial</code>, the valid value is
-              <code>Exponential</code>)</li>
-            <li>Adding missing required fields (every entry needs at least a <code>code</code> and a
-              <code>name</code>)</li>
-          </ul>
+<h3>Time away earned nothing</h3>
+<p>Time away is paid when a save loads, for the time since it was written. Check that the Idle Game has <b>Offline Progress</b> on, that <b>Load On Start</b> is on, and that the game saved when you left (<b>Save When Leaving</b>, or an autosave). <b>Max Offline Hours</b> caps how much counts. If the device's clock was set back while the player was away, the game pays nothing, so changing the clock can't be used to cheat. In the Editor, the debug panel's <b>Away</b> buttons spend time away without waiting.</p>
 
-          <h3>Numbers display as scientific notation</h3>
-          <p>If your resource amounts are showing up as values like <code>1.5E+06</code> instead of
-            <code>1.5M</code>, the resource's display format is set to Scientific. Open the Resource Forge
-            wizard, go to Step 3 (Builder), find the resource, and change its <strong>Display Format</strong>
-            from <strong>Scientific</strong> to <strong>Short</strong>. The Short format uses the K/M/B/T/Qa/Qi
-            suffix system that players expect in idle games. Regenerate the database after making the change.</p>
+<h3>The Console says a save was broken</h3>
+<p><code>The save in slot 'main' was broken (...); its backup was loaded</code> means the last save couldn't be read, so the one before it was loaded and the player lost only what happened between the two. The storage keeps that backup for this reason. <code>can't be read</code> means the backup couldn't be read either: the game starts fresh and raises <code>OnLoadFailed</code>, so your game can tell the player. See <a href="saves.html">Saves and offline progress</a>.</p>
 
-          <h3>The domain reload takes too long</h3>
-          <p>The first time you generate from any forge, Unity needs to compile entirely new script files (the
-            enum, the database class, and the custom editor class). This triggers a full domain reload, which
-            can take several seconds depending on the size of your project. This is normal.</p>
-          <p>Subsequent generations are faster because the script files already exist &mdash; Unity only needs
-            to recompile the changed files and update the database asset. If domain reloads are consistently slow,
-            it is usually because your overall project has many scripts that Unity recompiles on every change. This
-            is a Unity-wide issue, not specific to Simple Idle Forge. Reducing your project's total script count
-            or using assembly definitions to isolate frequently-changing code can help.</p>
-        </div>
+<h3>Players lost progress after I renamed a code</h3>
+<p>A save keeps everything under its codes, so a renamed code looks new and its old progress is left behind. Rename it in the save as it loads, as <a href="saves.html#migrating">When you rename a code</a> shows, and in your game data at the same time.</p>
 
-        <div class="section">
-          <h2 id="faq">Frequently Asked Questions</h2>
+<h2 id="ads-purchases-and-phones">Ads, purchases and phones</h2>
 
-          <h3>Can I modify generated databases after generation?</h3>
-          <p>Yes. Your generated database is a standard Unity asset that you can select in the Project window and
-            edit directly in the Inspector. The custom editor provides search, filtering, and pagination to make
-            this comfortable even for large databases. Any changes you make in the Inspector are saved to the
-            asset immediately.</p>
-          <p>However, if you regenerate from the forge wizard, your Inspector changes will be overwritten with
-            whatever is currently in the wizard. The wizard is the source of truth during generation. If you want
-            a change to persist through regeneration, make it in the wizard data (Step 3) and regenerate. For
-            quick one-off tweaks that you do not plan to regenerate over, editing in the Inspector is perfectly
-            fine.</p>
+<h3>My build shows a pretend ad</h3>
+<p>The kit screen's <b>Pretend Ads</b> switch plays a pretend ad whenever the game has no Ad Handler of its own, in the Editor and in builds alike. Before you ship, put your ad network's handler on the Idle Game, or turn Pretend Ads off. With it off and no handler, each ad counts as watched at once and its reward is paid. See <a href="ads-and-purchases.html#ad-handler">Connecting your ad network</a>.</p>
 
-          <h3>Can I use multiple resource databases in one game?</h3>
-          <p>Yes. All runtime components &mdash; the resource pool, generator manager, upgrade tracker, prestige
-            manager, and milestone tracker &mdash; support initialization from multiple databases. When you initialize
-            a component with multiple databases, their entries are merged into a single working set. Resources are
-            deduplicated by code, so if two databases both define a <code>GOLD</code> resource, only one will be
-            used (the first one encountered).</p>
-          <p>This is useful when you want to split your game data into logical modules &mdash; one database for
-            base game resources, another for expansion resources, another for seasonal event resources. Each can
-            be authored and managed independently in its own forge wizard, then merged at runtime.</p>
+<h3>Products are free when I test them</h3>
+<p>The Console says <code>No Purchase Handler, so products are granted free</code>. With no Purchase Handler, the Editor and development builds grant a product at once so you can test the shop. A release build refuses instead and the shop says "The store isn't available right now", so a player is never given a product for nothing. See <a href="ads-and-purchases.html#store">Connecting your store</a>.</p>
 
-          <h3>Do I need all five forges?</h3>
-          <p>No. Use only the forges your game needs. The forges are designed to work independently, with optional
-            connections between them.</p>
-          <p>A simple clicker game might only need the <strong>Resource Forge</strong> (to define currencies) and
-            the <strong>Generator Forge</strong> (to define producers). An idle game with upgrades adds the
-            <strong>Upgrade Forge</strong>. A game with reset mechanics adds the <strong>Prestige Forge</strong>.
-            And achievements are always optional &mdash; add the <strong>Achievement Forge</strong> when you want
-            milestone goals and challenges.</p>
-          <p>You can also add forges later. Start with Resources and Generators, build your core loop, play-test
-            it, and then add Upgrades and Prestige when you are ready to deepen the progression. Each new forge
-            links to your existing databases and builds on what you have already created.</p>
+<h3>Store achievements aren't sent</h3>
+<p>Until the game has an Achievement Platform, the kit's <b>Pretend Platform</b> writes what Steam, Game Center or Google Play would get to the Console. Put your store's script on the Idle Game's <b>Achievement Platform</b> field, and call <code>PlatformAchievements.Sync()</code> after the player signs in so earlier achievements are sent too. <a href="stores-and-phones.html">Stores and phones</a> has ready scripts for the three stores.</p>
 
-          <h3>Does Simple Idle Forge handle save and load?</h3>
-          <p>It handles the data side &mdash; every runtime component (resource pool, generator manager, upgrade
-            tracker, prestige manager, milestone tracker, buff manager, auto-purchaser, and statistics tracker)
-            can export its complete state as a snapshot object and restore from one. Snapshots are plain data
-            structures that are easy to serialize.</p>
-          <p>The actual persistence &mdash; where the save data goes and how it gets there &mdash; is up to you.
-            The toolkit defines the <code>IIdleSaveHandler</code> interface with Save, Load, Delete, and HasSave
-            methods that you implement with whatever storage backend your game uses: PlayerPrefs for simple games,
-            a JSON file for portability, cloud saves for cross-device sync, or any other approach. The toolkit
-            never makes assumptions about your save infrastructure.</p>
+<h3>Reminders don't reach the phone</h3>
+<p>Real notifications need Unity's Mobile Notifications package (2.4.3 or later) and the Mobile Notifications component on the game. Until then, <b>Pretend Reminders</b> writes each reminder to the Console. On the phone, the player has to allow notifications and leave the Reminders switch in the settings on. See <a href="stores-and-phones.html">Stores and phones</a>.</p>
 
-          <h3>Can I use this for a non-idle game?</h3>
-          <p>The toolkit is designed and optimized for idle and incremental games, but many of its components are
-            generic enough to work in other genres. The resource tracking system works in any game with currencies
-            or inventories. The upgrade system works in any game with purchasable boosts. The achievement system
-            works anywhere you want milestone-based goals. The number formatting and cost scaling utilities are
-            useful whenever you have large numbers or escalating costs.</p>
-          <p>What makes it specifically "idle" is the combination of offline progress calculation, prestige reset
-            cycles, auto-purchase automation, continuous and timer production modes, and the bonus stacking pipeline.
-            If your game uses some of these mechanics (RPGs with idle farming, tycoon games, strategy games with
-            production chains), Simple Idle Forge will feel right at home. If your game has none of these mechanics,
-            you might be better served by a more general-purpose data toolkit.</p>
+<h2 id="text-and-numbers">Text and numbers</h2>
 
-          <h3>What Unity versions are supported?</h3>
-          <p>Simple Idle Forge supports <strong>Unity 2021.3</strong> (the Long-Term Support release) and every
-            version after it, including Unity 2022, Unity 2023, and Unity 6. The toolkit uses stable, well-tested
-            Unity features and avoids experimental or version-specific functionality. If your project compiles on
-            Unity 2021.3 or later, Simple Idle Forge will work.</p>
-          <p>Both the <strong>Mono</strong> and <strong>IL2CPP</strong> scripting backends are fully supported, on
-            every platform Unity targets &mdash; Windows, macOS, Linux, Android, iOS, WebGL, and consoles.</p>
+<h3>The language didn't change</h3>
+<p>The kit picks up a new language within half a second. Your own UI has to redraw itself: listen to the Idle Game's <code>OnTextChanged</code> event, and call <code>RefreshText()</code> after your text source switches language. See <a href="text.html">Text and languages</a>.</p>
 
-          <h3>Are there any dependencies?</h3>
-          <p>None. Simple Idle Forge is completely standalone. It does not depend on any third-party plugins,
-            any Unity packages beyond the core engine, or any paid add-ons. Import it and it works.</p>
-          <p>The five companion forge packages (Simple Attribute Forge, Simple Item Forge, Simple Enemy Forge,
-            Simple Quest Forge, and Simple Skill Forge) are entirely optional. They enrich the wizard dropdowns
-            with cross-forge codes when present, but Simple Idle Forge has full functionality without any of
-            them installed. The bridges detect companion packages at compile time and gracefully do nothing
-            when they are absent.</p>
-        </div>
+<h3>Numbers look wrong for my game</h3>
+<p>Each resource has a number format, such as short (1.5M), scientific (1.50e6) or full (1,500,000), and the game can write big numbers in words in five languages. Set them on the resource's form in the Studio. See <a href="resources.html#number-formats">Number formats</a>.</p>
 
-        <div class="section">
-          <h2 id="getting-help">Getting Help</h2>
-          <p>If you have run through the troubleshooting list and the FAQ and your issue is not covered, here
-            is how to get support.</p>
-
-          <h3>Email Support</h3>
-          <p>Reach out directly at
-            <a href="mailto:livingfailuregames@gmail.com"><strong>livingfailuregames@gmail.com</strong></a>.
-            Include the following information to help resolve your issue quickly:</p>
-          <ul>
-            <li>Your Unity version (e.g., 2022.3.18f1)</li>
-            <li>Your Simple Idle Forge version (check <code>package.json</code> in the package folder)</li>
-            <li>Which forge you are working with (Resource, Generator, Upgrade, Prestige, or Achievement)</li>
-            <li>What step you are on (Setup, Definitions, Builder, Settings, or Generate)</li>
-            <li>What you expected to happen and what happened instead</li>
-            <li>Any error messages from the Unity Console (copy the full text, not just the first line)</li>
-          </ul>
-
-          <h3>Asset Store Reviews</h3>
-          <p>If Simple Idle Forge helped you build something, consider leaving a review on the
-            <strong>Unity Asset Store</strong> page. Reviews help other developers find the toolkit and let us
-            know what is working well. If something is not working, a review is also a valid way to flag it &mdash;
-            but emailing directly will get you a faster response.</p>
-
-          <h3>Documentation</h3>
-          <p>You are already here, but just in case: the full documentation is included offline in the package
-            and is always available without an internet connection. Start at the
-            <a href="index.html">Home</a> page for an overview, follow the
-            <a href="quick-start.html">Quick Start</a> for a hands-on tutorial, read the individual forge pages
-            (<a href="resource-forge.html">Resources</a>,
-            <a href="generator-forge.html">Generators</a>,
-            <a href="upgrade-forge.html">Upgrades</a>,
-            <a href="prestige-forge.html">Prestige</a>,
-            <a href="achievement-forge.html">Achievements</a>) for detailed feature guides, and check the
-            <a href="api-reference.html">API Reference</a> for runtime component documentation.</p>
-        </div>
-
-      </main>
-    </div>
-
-    <div class="footer">
-      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
-      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
-    </div>
-
-  </div>
-
+<h2 id="getting-help">Getting help</h2>
+<p>If your problem isn't here, write to <a href="mailto:livingfailuregames@gmail.com">livingfailuregames@gmail.com</a>. These help me answer quickly:</p>
+<ul>
+<li>your Unity version and the Simple Idle Forge version (the What's New window shows it);</li>
+<li>what you did, what you expected and what happened instead;</li>
+<li>the whole message from the Console, with its stack trace;</li>
+<li>the game's JSON from the Studio's <b>Export</b>, if the problem is in your game data.</li>
+</ul>
+<nav class="pn" aria-label="Previous and next">
+<a href="api-reference.html"><span>Previous</span>API reference</a>
+<a class="next" href="about.html"><span>Next</span>About</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#setting-up">Setting up</a><a href="#playing">Playing</a><a href="#saves-and-time-away">Saves and time away</a><a href="#ads-purchases-and-phones">Ads, purchases and phones</a><a href="#text-and-numbers">Text and numbers</a><a href="#getting-help">Getting help</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expeditions - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" class="on" aria-current="page" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Expeditions</h1>
+<p class="lead">An expedition is a trip that takes real time and comes back with loot: resources, or copies of artifacts. A manager can go along and bring back more.</p>
+<h2 id="page">The Expeditions page</h2>
+<p>Pick <b>Expeditions</b> in the Studio's sidebar. A sentence at the top reads the game's rules back, and the cards set them:</p>
+<ul>
+<li><b>Out at Once</b> is how many expeditions can be out at the same time (3 unless you change it). One that is back keeps its place until the player collects it.</li>
+<li><b>Finish Now</b> works as it does for research: pick a resource in <b>Pay with</b> and an expedition can be brought back at once for a <b>Price</b> for each minute left, rounded up. Leave it at Nothing and expeditions can't be finished early.</li>
+<li><b>Managers on Expeditions</b> sets what a manager adds and what happens while they're away (see <a href="#crew">Managers on expeditions</a>).</li>
+<li><b>Expeditions in This Game</b> lists every expedition with its time, its price and what it brings. Click one to open it, or add a new one.</li>
+</ul>
+<figure>
+<img loading="lazy" width="1280" height="800" src="images/expeditions-page.jpg" alt="The Kingdom demo's Expeditions page: up to three out at once, no Finish Now, the crew rules and four expeditions from Forest Road to Dragon Peaks">
+<figcaption>The Kingdom demo has four expeditions, from a 5-minute road to a 4-hour climb.</figcaption>
+</figure>
+
+<h2 id="form">An expedition</h2>
+<p>An expedition's form has five cards:</p>
+<ul>
+<li><b>Identity:</b> its name, code, description and icon.</li>
+<li><b>The Trip:</b> how long it <b>Takes</b>, with quick picks from 1 minute to 1 day, and whether it can only go with a manager.</li>
+<li><b>Price:</b> what sending it costs. With no price it's free to send.</li>
+<li><b>Unlock Conditions:</b> what has to be true before it can be sent, the same conditions that unlock generators (see <a href="generators.html#unlocks">Generators</a>).</li>
+<li><b>Loot:</b> what it can bring back. Each line brings <b>A resource</b> (an amount) or <b>An artifact</b> (a number of copies), with a <b>Chance</b> in percent: 100 means it always comes back. A line under the list works out what a trip brings on average.</li>
+</ul>
+<figure>
+<img loading="lazy" width="1280" height="945" src="images/expeditions-form.jpg" alt="Forest Road: 5 minutes, costs 1,000 Wood, needs the Lumber Mill at level 10, and always brings 5,000 Gold, with a 50% chance of a Gem and a 10% chance each of the Signet Ring and the Lucky Horseshoe">
+<figcaption>Forest Road always brings Gold, and sometimes a Gem or an artifact.</figcaption>
+</figure>
+
+<h2 id="rules">How a trip goes</h2>
+<ul>
+<li>Sending an expedition pays its price, and its loot is rolled at that moment. Waiting, or closing and reopening the game, never changes what it brings.</li>
+<li>Its time runs on the game's clock, also while the player is away. When the time is up it's back, and its loot waits until the player collects it. Then it can be sent again.</li>
+<li>Calling an expedition back before its time gives back exactly what it cost, and it brings nothing.</li>
+<li>Each expedition can be out only once at a time.</li>
+</ul>
+
+<h2 id="crew">Managers on expeditions</h2>
+<p>Any expedition can take a hired manager along, and one marked as needing a manager can't go without one. A manager brings back more of each resource: 1 times the loot, plus <b>Each level</b> for every level above 1 (5% unless you change it), plus what their <b>Rarity</b> adds (nothing for Common, then 10%, 25% and 50%, up to 100% for Legendary). A whole amount stays whole, so 3 Medals with 25% more brings 4. A manager doesn't add copies of artifacts.</p>
+<p>With <b>While away</b> ticked, which it is unless you change it, a manager's bonuses and what they automate stop while they're out, and they can't be levelled up until they're back. Untick it and they keep working, though they still can't go on two trips at once. A manager is home when the trip's time is up, whether or not it has been collected.</p>
+<p>A prestige that resets a manager who is away ends their trip as if it had been called back: what was paid in resources the prestige keeps comes back. A trip with no manager runs on through a prestige.</p>
+<div class="note"><p>The Kingdom demo has no managers, so its expeditions always go alone. The Adventurers' Guild template sends its heroes on quests, and every quest needs one. See <a href="templates.html">Starter templates</a>.</p></div>
+
+<h2 id="kit">In the game</h2>
+<p>The kit gives expeditions a tab of their own, named by the kit screen's <b>Expeditions Title</b> (the Guild calls them Quests). At the top, each expedition that is back has a <b>Collect</b> button with what it brought, and each one out has a bar, the time left and <b>Call back</b>. Below, the <b>Send</b> list has a row for each expedition at home with its time, what it brings and its price, then the next few locked ones with what they wait for. The tab's badge counts the expeditions waiting to be collected.</p>
+<p>In a game with hired managers, <b>Send</b> opens a choice under the row: each manager who is free, with how much more loot they'd bring and the best one picked first, and <b>Go alone</b> unless the expedition needs a manager.</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="960" src="images/expeditions-kit.jpg" alt="The Kingdom demo's Expeditions tab: Forest Road back with 5,000 Gold and a Gem to collect, the Old Mine out with 18 minutes left, and Far Coast and Dragon Peaks in the Send list">
+<figcaption>Forest Road is back and the Old Mine is still out.</figcaption>
+</figure>
+
+<h2 id="code">In code</h2>
+<pre><code>// None, or why not: Locked, Full, CantAfford...
+var why = game.SendExpedition("FOREST_ROAD");
+game.SendExpedition("OLD_MINE", managerCode);  // with a hired manager along
+// what it will bring, rolled when it left
+var loot = game.GetExpeditionLoot("OLD_MINE");
+// back early: nothing brought, the price given back
+game.RecallExpedition("OLD_MINE");
+game.CollectAllExpeditions();
+game.OnExpeditionBack += code =&gt; Debug.Log(code + " is back");</code></pre>
+<p>A game can show the loot while an expedition is out, or keep it a surprise until it's collected. <code>OnExpeditionCollected</code> hands over what it brought. See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="research.html"><span>Previous</span>Research</a>
+<a class="next" href="artifacts.html"><span>Next</span>Artifacts</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#page">The Expeditions page</a><a href="#form">An expedition</a><a href="#rules">How a trip goes</a><a href="#crew">Managers on expeditions</a><a href="#kit">In the game</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

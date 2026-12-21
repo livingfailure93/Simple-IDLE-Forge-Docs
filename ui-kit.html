@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The UI kit - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" class="on" aria-current="page" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">In your scene</p>
+<h1>The UI kit</h1>
+<p class="lead">The UI kit is a complete phone screen for your game, built with uGUI and TextMeshPro. It shows whatever your game has, so a new game is playable the moment you make it, and every part of it can be restyled, moved or replaced.</p>
+<h2 id="screen">The kit screen</h2>
+<p>A new game made in the Studio comes with a scene that has a <b>Kit Screen</b> component beside the Idle Game. To add one yourself, use <span class="path">Add Component &gt; Simple Idle Forge &gt; Kit Screen</span>. It needs no prefabs and no UI in the scene: when the scene starts, it builds the whole screen in code.</p>
+<p>The screen is a portrait phone screen, laid out for 1080 by 1920 and scaled to the screen's width, inside the phone's safe area. It has:</p>
+<ul>
+<li>the <b>resource bar</b> on top, with the main resource large and the others in a row under it, and the shop, gift and settings buttons;</li>
+<li>the <b>main tab</b>, with the tap button when the game has tapping, the buy-amount bar and the generators, grouped by a category if you name one;</li>
+<li>the <b>Upgrades</b> tab, with research at the top;</li>
+<li>tabs for <b>managers</b>, <b>expeditions</b> and <b>artifacts</b>, each only when the game has them;</li>
+<li>the <b>Goals</b> tab, with daily and weekly challenges above the achievements;</li>
+<li>the <b>prestige</b> tab, with the rebirth and its shop;</li>
+<li>and over it all, the toasts, Welcome Back, the daily gift, the shop, the boost list, the time warp popup, the settings and the debug panel.</li>
+</ul>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/ui-kit-screen.jpg" alt="The Kingdom demo's main tab in the Night theme: Gold and four more resources on top, the tap button, the buy-amount bar, generators grouped by age, and five tabs along the bottom">
+<figcaption>The Kingdom demo in the built-in Night theme.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/ui-kit-lavender.jpg" alt="The same screen in the CEO demo's Lavender theme: light lavender panels, purple accents and the same layout">
+<figcaption>The same game with the CEO demo's Lavender theme.</figcaption>
+</figure>
+</div>
+
+<h3 id="fields">Its fields</h3>
+<ul>
+<li><b>Game</b> is the Idle Game it shows. Empty means the one in the scene. <b>Theme</b> is its look, see below.</li>
+<li>The tab names: the main tab (such as Kingdom), the managers tab (Chefs, Heroes), the expeditions tab (Quests), the artifacts tab (Relics) and the prestige tab (IPO, Rebirth). Each empty name uses the kit's own word in the player's language. <b>Managers Page</b> off hides the managers tab, for a game that gives managers out another way. <b>Artifacts Own Tab</b> gives artifacts a tab of their own instead of sitting under the expeditions.</li>
+<li><b>Tap Title</b> is the tap button's words, such as "Tap the castle".</li>
+<li><b>Group By</b> names the generator category the main tab groups by, such as Era.</li>
+<li><b>Hub Scene</b> is the scene a back button opens. The button shows only when that scene is in the build.</li>
+<li><b>Debug Panel</b> shows the debug button. It switches itself off in release builds anyway.</li>
+<li><b>Pretend Ads</b>, <b>Pretend Platform</b> and <b>Pretend Reminders</b> stand in for an ad network, a store's achievements and phone reminders until your game has its own, so every button can be tried. <b>Double Rewards</b> offers Double it on the daily gift and Welcome Back.</li>
+<li>The <b>Icons</b> are the tab icons and the gift button's picture.</li>
+</ul>
+
+<h2 id="theme">Themes</h2>
+<p>A theme is one asset with the whole look: the font and text sizes, the surface and text colours, the accents (the buy button, the progress bars, a locked row), the rarity colours, the corner radius, row height and spacing, and how numbers are written. Make one with <span class="path">Create &gt; Simple Idle Forge &gt; UI Theme</span> and drag it into the screen's <b>Theme</b> field. Every part reads its theme when it's built and again when it changes, so editing the asset restyles the whole game. An empty Theme field uses the built-in Night theme.</p>
+<p>The Factory, CEO, Survival and RPG demos each have a theme asset in their folders (Foundry, Lavender, Ash and Ember) to copy and change. The <b>Numbers</b> part of a theme picks how numbers read (1.5M or 1.5aa) and their words in a language; see <a href="resources.html">Resources and numbers</a>.</p>
+
+<h2 id="popups">Settings and toasts</h2>
+<p>The settings button opens a popup of switches. It comes with <b>Reminders</b>, the player's own switch for phone reminders, when the game has a Reminder Handler. Add your own switches for sound, music or vibration:</p>
+<pre><code>screen.Settings.AddSwitch("Sound", "Clicks and coins",
+    () =&gt; soundOn, on =&gt; soundOn = on);</code></pre>
+<p>Each switch says On or Off in words as well as by its colour. With no switch to show, the settings button hides.</p>
+<p>Toasts are short cards that slide in at the top and leave on their own. They announce achievements, a prestige that's ready, generator milestones, finished research, expeditions that are back, artifacts, gifts, challenges, events and purchases. A pile of them after time away folds into one "And 12 more achievements" card. Send your own with <code>screen.Toasts.Show("NEW", "Golden Goose", "Lays one egg an hour")</code>.</p>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="620" src="images/ui-kit-settings.jpg" alt="The settings popup with two switches, Reminders and Sound, both On, and a Done button">
+<figcaption>Settings, with a Sound switch added.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="450" src="images/ui-kit-toasts.jpg" alt="Three toasts at the top of the screen: an achievement, a finished research and a generator milestone">
+<figcaption>Toasts for an achievement, research and a milestone.</figcaption>
+</figure>
+</div>
+
+<h2 id="pieces">Building your own screen</h2>
+<p>Every part of the kit screen is a component with a <code>Create</code> method that builds it under a parent you give, so you can use them one at a time in a layout of your own:</p>
+<pre><code>var canvas = IdleUIKit.CreateCanvas();
+var bar = IdleResourceBar.Create(canvas.transform, game, theme);
+// page is a RectTransform of yours, such as a scroll view's content.
+var list = IdleGeneratorList.Create(page, game, theme, "Era");
+var welcome = IdleWelcomeBack.Create(canvas.transform, game, theme);</code></pre>
+<p>The pieces include the resource bar, the tap button, the buy-amount bar, the generator, upgrade, manager and achievement lists, the research panel, the expedition board, the artifact panel, the challenge panel, the prestige panel and its shop, the tab bar, the boost strip, and every popup named above. What each piece makes is a normal GameObject with Image and TextMeshPro parts, which you can move or restyle after it's made. None of them has rules of its own: every number and check comes from the Idle Game, so a piece always agrees with the game.</p>
+<p>To keep the kit screen and add to it, write a class that derives from <code>IdleKitScreen</code>. Override <code>OnBuilt</code> to add parts once the screen is made, <code>OwnTabs</code> to add tabs of your own with <code>AddOwnTab</code>, and <code>MainCard</code> to put a card of your own at the top of the main tab. The RPG demo adds its Hero and Journal tabs and its fight this way, and the Kingdom demo is the kit screen with Kingdom's words.</p>
+<p>The kit's words, such as "Buy x1" and "Welcome back", can be translated and reworded; see <a href="text.html">Text and languages</a>.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="saves.html"><span>Previous</span>Saves and offline progress</a>
+<a class="next" href="text.html"><span>Next</span>Text and languages</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#screen">The kit screen</a><a href="#theme">Themes</a><a href="#popups">Settings and toasts</a><a href="#pieces">Building your own screen</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and JSON - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" class="on" aria-current="page" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">In your scene</p>
+<h1>AI and JSON</h1>
+<p class="lead">The Studio writes your game, or any one part of it, to a file an AI chat can read and answer. The file carries its own instructions, so the AI writes new upgrades, achievements or a whole game in the same shape, and the Studio reads the answer back after showing you what it would change.</p>
+<h2 id="export">Export</h2>
+<p>In the Studio, pick <span class="path">Tools &gt; Export for an AI or a backup...</span>. The Export panel asks two things:</p>
+<ul>
+<li><b>What</b>: the whole game, or one system (resources, generators, upgrades, managers, achievements or prestige), with how many entries each has.</li>
+<li><b>As</b>: <b>Full JSON</b> has your properties, every entry and instructions for an AI, so it writes more that fits with what you have. <b>Light JSON</b> has your properties and the instructions without the entries, so the AI asks about your game first and then designs it. <b>Markdown</b> is tables to read or paste into a document, then the instructions.</li>
+</ul>
+<figure>
+<img loading="lazy" width="640" height="312" src="images/json-export.jpg" alt="The Export panel: What is The whole game with 113 entries, and As offers Full JSON, Light JSON and Markdown, each with a line saying what it holds">
+<figcaption>Exporting the whole game as Full JSON.</figcaption>
+</figure>
+<p>Press <b>Save...</b> and pick where. The file is named after the game and what's in it, such as "Simple Idle CEO (whole game).json". A system's file also lists the codes from the rest of your game it can use, and the codes of your other Simple Forges (quests, enemies, skills and items) when they're installed, so what the AI writes names things that exist.</p>
+<p>A whole-game file holds every system, plus the game rules: tapping, research, expeditions, artifacts and live-ops. Its instructions tell the AI the order to work in, so everything it names already exists, and to send long answers a system or two at a time.</p>
+
+<h2 id="with-an-ai">Working with an AI</h2>
+<ol class="steps">
+<li><b>Export.</b> Full JSON to add to a game you have, Light JSON to start one from a theme.</li>
+<li><b>Attach it.</b> Attach the file to a chat with any AI that reads files, or paste it in.</li>
+<li><b>Ask.</b> Say what you want in plain words: "Add ten upgrades for the late game", "Make achievements for every generator at levels 10, 50 and 100", or with a Light file, "A space mining game, about an hour to the first prestige".</li>
+<li><b>Save the answer.</b> Save the JSON the AI writes as a .json file. Words or a code fence around it don't matter: the Studio reads what's between the outermost braces.</li>
+<li><b>Import.</b> In the Studio, pick <span class="path">Tools &gt; Import from JSON...</span> and choose the file.</li>
+</ol>
+<div class="tip">For new things, the AI only has to send what's new: an answer with three upgrades and two achievements adds those five and leaves everything else as it is. To change things you already have, ask for the whole system back and import it with <b>Replace yours</b>.</div>
+
+<h2 id="import">Import</h2>
+<p>Nothing changes until you press <b>Import</b>. First the Import panel reads the file and shows what it would do:</p>
+<ul>
+<li><b>Properties</b>: whether the file has property definitions, and whether yours stay or the file's take their place. Your entries keep their values by property name when they do.</li>
+<li><b>Entries</b>: how many the file has for each system and how many are new. <b>Add the new ones</b> keeps all of yours as they are and adds the rest; an entry with a code you already have is left out. <b>Replace yours</b> makes each system the file lists exactly what the file has, and says how many of yours that deletes. Systems the file doesn't list stay as they are.</li>
+<li><b>Things to know</b>: whatever the file gets wrong, such as a misspelt choice ("Multiplyy" isn't one of the choices, so it's Multiply), a code given twice, or a name that points at something missing, which the problem check will then show.</li>
+</ul>
+<figure>
+<img loading="lazy" width="700" height="470" src="images/json-import.jpg" alt="The Import panel for an AI's answer: the file has no properties, so yours stay; it has 6 new entries across resources, upgrades and achievements, to add or replace; and two things to know about a misspelt effect type and a missing upgrade">
+<figcaption>An AI's answer for three systems, with two things to know.</figcaption>
+</figure>
+<p>Press <b>Import</b> and the Studio makes the change as one step, so <b>Ctrl+Z</b> takes it all back. The status line says what came in. Codes match exactly, so "Gold" and "GOLD" are two different codes.</p>
+<p>A file the Studio can't use gets a plain reason instead of the panel: it has no JSON in it, the JSON is broken (an answer cut off partway, often), it lists several systems without being a whole-game file, or it has nothing to import.</p>
+
+<h2 id="backups">Backups and other tools</h2>
+<p>A Full JSON export of the whole game is a complete copy of your design in one text file, so it also works as a backup, as something to compare in version control, or as a way to move a game into another project. The same files are how you edit a game outside Unity: a script, a spreadsheet export or a tool of your own can write the same shape, and the Studio imports it with the same review.</p>
+<p>Files from the 1.x wizards' exports import too, because 2.0 reads the same format. The player's progress is a different file: see <a href="saves.html#slots">Saves and offline progress</a> for saves as JSON.</p>
+
+<h2 id="format">The file's shape</h2>
+<p>A system's file has these parts:</p>
+<ul>
+<li><code>schemaInfo</code>: what the file is, when it was made and what it's for.</li>
+<li><code>instructions</code>: the guidance for an AI, from how an idle game's economy loops to what each field means and which choices it takes.</li>
+<li><code>definitions</code>: your custom properties, the categories, flags, numbers and texts.</li>
+<li>The entries, under the system's own name, such as <code>upgrades</code>. Light files leave it empty.</li>
+<li>The linked lists, such as <code>linkedResources</code>: the codes from the rest of your game the entries can name, and the <code>crossForge</code> lists for your other Simple Forges.</li>
+</ul>
+<p>A whole-game file has <code>systems</code>, with each system in the shape of its own file, and <code>gameRules</code> for the rest. Each entry has the fields its system's form has in the Studio, named as the instructions list them.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="scripting.html"><span>Previous</span>Scripting</a>
+<a class="next" href="templates.html"><span>Next</span>Starter templates</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#export">Export</a><a href="#with-an-ai">Working with an AI</a><a href="#import">Import</a><a href="#backups">Backups and other tools</a><a href="#format">The file's shape</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

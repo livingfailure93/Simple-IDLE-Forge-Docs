@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter templates - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" class="on" aria-current="page" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">Examples</p>
+<h1>Starter templates</h1>
+<p class="lead">A template is a whole game to start from: its resources, generators, upgrades, rebirth, achievements, icons and colours, with numbers set from the balance simulator. Four ship with the asset, one for each common kind of idle game, and each is ordinary game data you change in the Studio.</p>
+<h2 id="new-game">New game</h2>
+<p>New game sits on the Studio's start page. You give the game a name and a folder, pick what to start from, and press <b>Create game</b>. <a href="quick-start.html">Quick start</a> walks through it with the Orchard.</p>
+<ul>
+<li><b>Start from</b> shows a tile for each template, with its picture, its name and one line about it. The picked tile has an outline and a check mark. Under the tiles, a line says what that template gives you.</li>
+<li><b>Empty</b> starts with nothing in the game, so you build it in the Studio. Only Empty asks what kind of game you're making (the <b>Fields</b> drop-down), because a template already knows.</li>
+<li><b>Make a scene to play</b> is on unless you turn it off. It makes a scene with the same name as the game, in the same folder, with a camera, the Idle Game and the kit's screen already set up. When the game is made, the status line has an <b>Open the scene</b> button. Open it, press Play, and the game runs.</li>
+</ul>
+<p>A template's scene has its own colours: the Orchard's is a light cream with apple red, the Food Truck's a warm brown with orange, the Guild's a deep plum with gold, and the Gem Mine's dark stone with lamp amber and gem teal. The colours are a UI Theme asset next to the game's data (such as Orchard Morning Theme), so you can recolour one game without touching another.</p>
+<p>New game never adds the scene to your build settings, and it never overwrites a scene that's already there. Each scene saves to its own slot, named after the game, so two games you make don't share a save.</p>
+<p>Each template's icons are copied into an <b>Icons</b> folder beside your game's data, and the game and the scene use those copies. Repaint or replace them freely; the template's own copies are left alone.</p>
+<div class="note">The pace figures below come from two places. The balance simulator plays each template with a best-value player, buying what pays back soonest. The test harness also plays each new game through its own screen, buying everything it can from the rows, the way a keen player would. The harness numbers are from its latest run.</div>
+
+<h2 id="orchard">The Orchard (clicker)</h2>
+<p>A tapping game. You shake an apple tree for apples, hire pickers who pick them for you, and replant the orchard for Golden Seeds that make the next orchard pick more.</p>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-orchard-4min.jpg" alt="The Orchard four minutes in: 1.2K Apples, the Shake the tree button with a combo bar, and Basket Pickers, Ladder Crew and Orchard Row in a cream and apple-red theme">
+<figcaption>The Orchard four minutes in.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-orchard-replant-ready.jpg" alt="The Replant tab when it's ready: +52 Golden Seeds, what the Replant gives and resets, and the perk shop below">
+<figcaption>The Replant tab when it's ready.</figcaption>
+</figure>
+</div>
+<p><b>You get:</b></p>
+<ul>
+<li><b>Apples</b> and <b>Golden Seeds</b>. Tapping is on, as <b>Shake the tree</b>, with combos.</li>
+<li><b>Eight generators</b>, from Basket Pickers to Harvest Festival. Each picks twice as much at levels 25, 50 and 100, and again every 100 levels after that. Each one after the first opens once you hold a little under its price in apples; until then the next one shows as a question mark with what it needs.</li>
+<li><b>Six tap upgrades</b>: Stronger Grip (more apples a shake), Lucky Leaf (critical shakes), Share the Harvest (each shake also gives a share of what the orchard picks a second), Orchard Dog (shakes the tree for you once a second while you play), Steady Rhythm (longer combos) and Golden Leaf (critical shakes give twice as much).</li>
+<li><b>Two upgrades for each generator</b> (each makes it pick twice as much, at levels 10 and 40), and <b>two for the whole orchard</b> (Compost Heap and Bee Hives).</li>
+<li><b>Replant</b>, the rebirth. It opens at 1 billion apples and pays Golden Seeds. Every seed you earn makes your orchards pick 10% more, even after you spend it.</li>
+<li><b>Six perks</b> in the Replant tab's shop, bought with seeds and kept through every Replant: Seed Money, Strong Roots, Old Hands, Rich Soil, Foreman (hires Basket Pickers for you) and Deep Roots (more seeds from each Replant).</li>
+<li><b>24 achievements</b>, each worth +2% to the whole orchard, and <b>a week of daily gifts</b>.</li>
+<li>The tabs are Orchard, Upgrades, Goals and Replant. There are no managers, research, expeditions, artifacts, shop or ads, and the daily gift and Welcome Back don't offer Double it, since there's no ad behind it.</li>
+</ul>
+<p><b>Its pace.</b> Played actively (three shakes a second, buying what pays back soonest), you own seven generators by minute 30 and can replant then for about 20 seeds. Harvest Festival, the eighth, comes in the second orchard. In the test harness's played run, which buys everything it can from the screen without saving for Replant, the first Replant came at minute 64 for 52 seeds, and the second orchard passed the first one's best income within 20 minutes. Played without tapping, the Orchard is much slower: it's a clicker.</p>
+<p><b>Making it your own.</b> Everything the template made is ordinary game data, so you change it in the Studio like anything else: rename apples, add a ninth generator, or move Replant. Run the <a href="balance.html">Balance</a> page after a change to see how the pace moved.</p>
+
+<h2 id="food-truck">The Food Truck (tycoon)</h2>
+<p>A tycoon game with no tapping. You run a street of food trucks. Each truck serves an order on a timer and waits for you to tap its row to take the cash, until you hire its chef, who keeps it serving on its own. Then you sell the business to Investors, who make the next street earn more.</p>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-truck-25min.jpg" alt="A street 25 minutes in: 4.0K Cash, an x2 production boost running, and the trucks from the Lemonade Stand down, each run by its chef">
+<figcaption>A street 25 minutes in.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-truck-chefs.jpg" alt="The Chefs tab: Sunny, Frank, Rosa, Mo, Luca and Mei hired, Bea and Kenji to hire, and Ana still locked">
+<figcaption>The Chefs tab twelve minutes in.</figcaption>
+</figure>
+</div>
+<p><b>You get:</b></p>
+<ul>
+<li><b>Cash</b> and <b>Investors</b>. There's no tap button: you earn by taking each truck's orders, then by your chefs.</li>
+<li><b>Ten trucks</b>, from the Lemonade Stand (an order a second) to the Street Food Festival (an order every 12 minutes). Each serves twice as fast at levels 25, 50 and 100, and earns twice as much every 100 levels from 200. Each one after the first opens once you hold a little over half its price.</li>
+<li><b>Ten chefs</b>, one for each truck, in the <b>Chefs</b> tab. A chef runs their truck: it keeps serving and takes its own cash, even while you're away. A chef never spends your cash, and costs 50 times the truck's first price.</li>
+<li><b>Two upgrades for each truck</b> (each makes it earn three times as much, at levels 25 and 75), and <b>three for the whole street</b> (Lunch Crowd, Fair Stalls and TV Spot, which open with your total truck levels).</li>
+<li><b>Sell to Investors</b>, the rebirth, in the <b>Investors</b> tab. It opens at 1 trillion cash and pays Investors. Every investor you win makes your trucks earn 10% more, even after you spend it. A sale resets your cash (to 5, enough for a Lemonade Stand), trucks, upgrades and chefs.</li>
+<li><b>Six perks</b> in the Investors tab's shop, bought with investors and kept through every sale: Startup Fund (start with $1,000), Head Start (25 Lemonade Stands), Bulk Deals (10% off everything bought with cash), Quick Hands (trucks serve faster), Night Shift (Welcome Back pays 50% more) and Good Pitch (more investors from each sale).</li>
+<li><b>Two timed events</b>: Lunch Rush doubles every truck from 12 to 2 each day, and the Weekend Street Fair doubles them all weekend, with a reminder. Running events show in the boost strip under the header.</li>
+<li><b>Rewarded ads</b> in the <b>Shop</b>: x2 profit for 4 hours (once every 30 minutes; watching again starts the 4 hours over) and an hour of earnings at once (twice a day). The daily gift and Welcome Back offer Double it. The scene New game makes plays pretend ads, which count down and pay, so you can try them before you connect an ad network.</li>
+<li><b>24 achievements</b>, each worth +2% to every truck, and <b>a week of daily gifts</b>.</li>
+<li>The tabs are Street, Upgrades, Chefs, Goals and Investors. There's no tapping, research, expeditions or artifacts.</li>
+</ul>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-truck-shop.jpg" alt="The Shop popup with two free rewarded ads: x2 profit for 4 hours and an hour of earnings, each with a Watch button">
+<figcaption>The Shop with its two ads.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-truck-sale-ready.jpg" alt="The Investors tab when a sale is ready: +26 Investors, what the sale resets, and the perk shop below">
+<figcaption>The Investors tab when a sale is ready.</figcaption>
+</figure>
+</div>
+<p><b>Its pace.</b> Played actively (buying what pays back soonest), you hire your first chef within a minute, own all ten trucks by minute 25, and can sell for the first time at about minute 40 for around 15 investors. Played greedily, the first sale comes after about three hours. In the test harness's played run, which taps each order from its row and buys everything it can from the screen, about 130 orders were tapped by hand before the chefs took over, all ten chefs were hired by minute 35, and the first sale came at minute 49 for 26 investors.</p>
+<p><b>Making it your own.</b> The template's screen settings are in the scene, on the kit's screen: the main tab's title (Street), the managers tab's title (Chefs), and pretend ads with Double it turned on. On the Idle Game in the scene, <b>Timers Collect Themselves</b> is off, which is what makes a truck wait for a tap until its chef is hired. Turn it on and every truck serves by itself from the start.</p>
+
+<h2 id="guild">The Adventurers' Guild (idle RPG)</h2>
+<p>An idle RPG with no tapping. Your guild's companies earn gold all the time. Each company has a hero who makes it earn more and who leads quests for medals and relics. When the guild is big enough, you Ascend: you retire it for Renown, which makes the next guild earn more.</p>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-guild-25min.jpg" alt="A guild 25 minutes in: 56.2K Gold, and the Militia Camp, Archery Range, Healers' Chapel and Thieves' Den in a plum and gold theme">
+<figcaption>A guild 25 minutes in.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-guild-crew.jpg" alt="The Quests tab: the Goblin Caves opened to pick a hero, with Bram chosen and a Send with Bram button">
+<figcaption>Sending Bram to the Goblin Caves.</figcaption>
+</figure>
+</div>
+<p><b>You get:</b></p>
+<ul>
+<li><b>Gold, Medals and Renown</b>. Gold buys companies, upgrades and heroes. Medals level heroes up. Renown comes from Ascending and buys perks.</li>
+<li><b>Eight companies</b>, from the Militia Camp to the Dragon Roost. Each earns twice as much at levels 25, 50 and 100, and each one after the first opens once you hold a little over half its price.</li>
+<li><b>Eight heroes</b>, one for each company, in the <b>Heroes</b> tab: Bram, Lyra, Elin, Vex, Orin, Dame Kara, Tamsin and Ysolde, each with a rarity. A hero opens when you own their company and is hired with gold for 40 times its first price. A hero doubles their company, and each level up to 10 adds a quarter more (x4.25 at level 10). Levels cost Medals: 5, then 10, 15 and so on.</li>
+<li><b>Six quests</b> in the <b>Quests</b> tab, from the Goblin Caves (5 minutes) to the Dragon's Lair (4 hours), three out at once. Each needs a hero. It always brings gold and medals, and it may bring relics. Higher-level and rarer heroes bring more, but <b>a hero's company boost stops while they're away</b>, so sending one is a choice.</li>
+<li><b>Fifteen relics in three sets</b> in the <b>Relics</b> tab: The Adventurer's Kit, The Archmage's Regalia and The Dragon's Hoard. Every relic works as soon as it's found, and a copy levels it up. Each set pays a bonus at 3 pieces and a bigger one at 5. A copy found past a relic's top level turns into Medals.</li>
+<li><b>Eight research</b> at the top of the <b>Upgrades</b> tab, one running at a time and two waiting: Battle Drills, Swift Scribes and Guild Ledgers for the whole guild, one each for the Archery Range, the Healers' Chapel, the Thieves' Den and the Mage Tower, and Night Watch, which makes Welcome Back pay more.</li>
+<li><b>Two upgrades for each company</b> (each makes it earn three times as much, at levels 25 and 75), and <b>three for the whole guild</b> (War Horn, Guild Banners and Hall of Heroes, which open with your total company levels).</li>
+<li><b>Ascend</b>, the rebirth, in the <b>Ascend</b> tab. It opens at 100 billion gold and pays Renown. Every point of Renown you win makes your companies earn 25% more, even after you spend it. Ascending resets your gold (to 15, enough for a Militia Camp), companies, upgrades, research and heroes. Relics and Medals stay.</li>
+<li><b>Six perks</b> in the Ascend tab's shop, bought with Renown and kept through every Ascend: Starting Purse (start with 1,000 gold), Veteran Militia (25 Militia Camps), Haggling (10% off everything bought with gold), Guild Scholars (research goes 50% faster), Long Rest (Welcome Back pays 50% more) and Living Legends (more Renown from each Ascend).</li>
+<li><b>24 achievements</b>, each worth +2% to every company, <b>16 daily and weekly challenges</b>, and <b>a week of daily gifts</b>. There are no ads.</li>
+<li>The tabs are Guild, Upgrades, Heroes, Quests, Relics, Goals and Ascend, in the guild's own plum and gold colours. The kit's words say heroes, quests and relics everywhere, from the quest rows to the toasts.</li>
+</ul>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-guild-heroes.jpg" alt="The Heroes tab: Bram and Lyra away on quests, Elin to hire, and Vex, Orin and Dame Kara still locked">
+<figcaption>The Heroes tab 15 minutes in.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-guild-relics.jpg" alt="The Relics tab: three sets of five relics, each with its pieces' pictures, rarities and the set's bonuses at 3 and 5 pieces">
+<figcaption>The Relics tab.</figcaption>
+</figure>
+</div>
+<p><b>Its pace.</b> Played actively without quests, you own all eight companies by minute 30 and can Ascend for the first time at about minute 45, for around 6 Renown. Played greedily, the first Ascend comes after about two and a half hours. In the test harness's played run, which sends every quest that can go with its best hero and buys everything it can from the screen, the first Ascend came at minute 99 for 9 Renown, after 21 quests and 5 relics. The quests are slower for gold, because heroes stop boosting while they're away, but they bring the Medals and relics that make each guild stronger.</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="960" src="images/templates-guild-ascend-ready.jpg" alt="The Ascend tab when it's ready: +9 Renown, what the Ascend gives and resets, and the Renown shop below">
+<figcaption>The Ascend tab when an Ascend is ready.</figcaption>
+</figure>
+<p><b>Making it your own.</b> The template's screen settings are in the scene, on the kit's screen: the tab titles (Guild, Heroes, Quests and Relics), relics on their own tab, no ads, and the Guild Hall colours. The kit's words it changes (NEEDS A HERO, QUEST DONE and the rest) are in the game data's <b>Kit Words</b> list (see <a href="text.html#scene">Text and languages</a>). Change them there, or delete a row to get the kit's own word back.</p>
+
+<h2 id="gem-mine">The Gem Mine (idle miner)</h2>
+<p>An idle miner with no tapping, built on a chain. Your shafts dig Ore in batches, the Crusher turns Ore into Gems and the Jeweller sells Gems for Coins. Each shaft waits for you to collect its batch until you hire its foreman. When the mine stops growing, you Dig Deeper: you start a new mine for Survey Maps, which make the next one earn more.</p>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-mine-25min.jpg" alt="A mine 25 minutes in: Coins, Ore and Gems on top, The Shafts group with three shafts, and Above Ground with the Crusher and the Jeweller">
+<figcaption>A mine 25 minutes in.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-mine-foremen.jpg" alt="The Foremen tab: Grit hired and levelled, Dot and Big Mo to hire, and Gemma, Flint and Opal still locked">
+<figcaption>The Foremen tab 15 minutes in.</figcaption>
+</figure>
+</div>
+<p><b>You get:</b></p>
+<ul>
+<li><b>Coins, Ore, Gems and Survey Maps</b>. Coins buy everything. Ore and Gems only feed the chain: the Crusher takes in 10 Ore for each Gem, and the Jeweller sells each Gem for 4 Coins. Survey Maps come from Digging Deeper.</li>
+<li><b>Five shafts</b>, from the Topsoil Shaft (a batch every 3 seconds) to the Diamond Pipe (every 48 seconds), under <b>The Shafts</b> on the Mine tab. Each digs twice as fast at levels 25, 50 and 100, and twice as much every 100 levels from 200. Each batch also turns up a few loose Coins, so a mine can never stall for want of a Jeweller. Each shaft after the first opens once you hold a little over half its price.</li>
+<li><b>The Crusher and the Jeweller</b>, under <b>Above Ground</b>. They work all the time, at the share of what they take in that comes to them: a Crusher with too little Ore runs slower, and its row says so ("Short of Ore: 60%"). Their levels are cheap and they level far, and each works twice as fast (taking in and making twice as much) at levels 25, 50, 100, 200 and 400. Buy them with x1 or x10 rather than Max, which spends everything on the one machine.</li>
+<li><b>Seven foremen</b> in the <b>Foremen</b> tab. Grit, Dot, Flint, Opal and Rocco each run a shaft, collecting every batch as it's dug, and each level up to 10 makes it dig 10% faster. Big Mo makes the Crusher yield 1.5 times the Gems from the same Ore and Gemma makes the Jeweller sell for 1.5 times as much, with a quarter more for each level.</li>
+<li><b>Six research</b> at the top of the <b>Upgrades</b> tab, one running at a time and two waiting: Steel Picks (more Ore), Lamp Oil (faster research), Bigger Hoppers and Gem Polish (the machines' yield), Cheap Timber (lower prices) and Rail Carts (a faster Diamond Pipe).</li>
+<li><b>Two upgrades for each shaft</b> (each doubles what it digs, at levels 25 and 75) and <b>six for the machines and the whole mine</b> (Bigger Jaws, Twin Rollers, Fine Loupe, Master Setter, Better Drill Bits and Dynamite).</li>
+<li><b>Dig Deeper</b>, the rebirth, in the <b>Deeper</b> tab. It opens when you hold 2 billion Coins and pays Survey Maps. Every map makes the mine earn 10% more Coins, even after you spend it. Digging Deeper resets your Coins (to 200, enough for the Crusher, the Jeweller and a shaft), Ore, Gems, shafts, machines, upgrades and foremen. Each Dig Deeper after the first needs four times as many Coins.</li>
+<li><b>Six perks</b> in the Deeper tab's shop, bought with Survey Maps and kept through every Dig Deeper: Head Start (start with 5,000 Coins), Rich Seams (50% more Ore), Bulk Orders (10% off everything), Night Shift (Welcome Back pays 50% more), Mine School (research goes 50% faster) and Good Surveys (more maps from each Dig Deeper).</li>
+<li><b>24 achievements</b>, each worth +2% Coins, <b>15 daily and weekly challenges</b>, and <b>a week of daily gifts</b>. There are no ads or timed events.</li>
+<li>The tabs are Mine, Upgrades, Foremen, Goals and Deeper, in the mine's own Lamplight colours. The kit's words say foremen everywhere, and a foreman's line reads "Runs the Topsoil Shaft. The Topsoil Shaft digs 10% faster."</li>
+</ul>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-mine-research.jpg" alt="Research at the top of the Upgrades tab: Steel Picks running with 1 minute left, Lamp Oil to start, and upgrades such as Sharp Shovels below">
+<figcaption>Research on the Upgrades tab.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="960" src="images/templates-mine-deeper-ready.jpg" alt="The Deeper tab when it's ready: +6 Survey Maps, what Dig Deeper resets, and the map shop below">
+<figcaption>The Deeper tab when a Dig Deeper is ready.</figcaption>
+</figure>
+</div>
+<p><b>Its pace.</b> Played actively, you own every shaft by minute 20 and can Dig Deeper for the first time a little over an hour in, for about 6 Survey Maps. Played greedily, the first Dig Deeper comes after about three and a half hours. In the test harness's played run, which collects every batch, hires every foreman, levels the machines while what feeds them piles up, and saves once the mine stops growing, the first Dig Deeper came at minute 83 for 6 Survey Maps. Twenty minutes into the second mine it earned 18 times what the first had at the same point.</p>
+<p><b>Making it your own.</b> The template's screen settings are in the scene, on the kit's screen: the tab titles (Mine and Foremen), the rows grouped by Place (The Shafts and Above Ground), shafts that wait for you to collect them, no ads, and the Lamplight colours. The kit's words it changes (foremen, "Runs the Topsoil Shaft" and the rest) are in the game data's <b>Kit Words</b> list. Change them there, or delete a row to get the kit's own word back. To make a longer chain, give another generator a <b>Takes In</b> line in the Studio (see <a href="generators.html">Generators</a>): what it uses up for each level, a second or a batch on a timer.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="ai-and-json.html"><span>Previous</span>AI and JSON</a>
+<a class="next" href="demos.html"><span>Next</span>Demo games</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#new-game">New game</a><a href="#orchard">The Orchard (clicker)</a><a href="#food-truck">The Food Truck (tycoon)</a><a href="#guild">The Adventurers' Guild (idle RPG)</a><a href="#gem-mine">The Gem Mine (idle miner)</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

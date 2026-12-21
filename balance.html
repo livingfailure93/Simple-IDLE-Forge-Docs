@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" class="on" aria-current="page" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Balance</h1>
+<p class="lead">The Balance page plays your game with a simulated player, hours or weeks of it in seconds, and shows how it went: how income grew, when each thing unlocked, when it prestiged and where it got stuck.</p>
+<h2 id="what">What it does</h2>
+<p>Pick <b>Balance</b> in the Studio's sidebar and press <b>Run</b>. A simulated player plays your game on the real runtime, with the same rules a player meets. It buys, taps, collects timers, claims gifts and challenges, starts research, hires managers and prestiges. A second player can play the same hours beside it, so you can see what a better strategy gains.</p>
+<p>It plays a copy of your Game Data, so the asset is never touched. It runs on a clock of its own and with fixed random numbers, so the same run gives the same answer every time. It doesn't tick second by second. It jumps straight to the next moment the player could do something, such as the next thing it wants becoming affordable or a research finishing. That's why 8 hours of the Kingdom demo, for two players, took about 20 seconds on our machine.</p>
+<div class="tip">Run it after every change to your numbers. A wall that takes an hour to find by playing shows up in seconds here.</div>
+
+<h2 id="run">The Run card</h2>
+<figure>
+<img loading="lazy" width="836" height="372" src="images/balance-run.jpg" alt="The Run card: Best value compared with Greedy, one session of 8 hours, 3 taps a second, prestige when it doubles, live-ops on, and the summary sentence of a finished run">
+<figcaption>The default run: Best value against Greedy for 8 hours.</figcaption>
+</figure>
+<ul>
+<li><b>Player</b> is the simulated player, and <b>Compare with</b> is a second one, or none.</li>
+<li><b>Plays</b> is <b>One session</b> of some <b>Hours</b> without a break, or <b>Days</b> of short sessions with time away between. For days you set how many days, how many sessions a day and how many minutes each. The sessions are spread over 16 waking hours, and the night is time away. Time away is paid by your game's own offline rules, as a returning player gets.</li>
+<li><b>Taps a second</b> is how fast it taps while it plays (3 unless you change it).</li>
+<li><b>Prestige</b> is when it prestiges: <b>As soon as it can</b>, <b>When it doubles</b> or <b>Never</b>. When it doubles means a prestige that would at least double the points that layer has paid so far. Its first prestige comes as soon as it can, and in the last 10 minutes before a prestige it stops buying and saves for it.</li>
+<li><b>Live-ops</b> turns daily gifts, challenges and timed events on or off for the run. They follow the simulated clock.</li>
+</ul>
+<p>The buttons under the card set common runs in one click: <b>8 hours</b>, <b>A week, 3 × 15 min a day</b> and <b>A week, AFK</b>. A run can be as long as 30 days of play in one session, or 90 days of sessions. A progress bar shows while it runs, and the Run button turns into <b>Cancel</b>. The editor stays usable meanwhile. The page remembers its settings for each project.</p>
+
+<h3 id="players">The players</h3>
+<ul>
+<li><b>Greedy</b> buys the cheapest thing it can afford, again and again. It's the naive player who never plans ahead.</li>
+<li><b>Best value</b> buys what pays for itself soonest, counting the wait to afford it. It asks the game what each purchase would add to income, and it saves for the best one rather than buy worse ones meanwhile. It's the player who plays well.</li>
+<li><b>AFK</b> buys like Greedy but only taps to get going, until something earns. Pair it with a few short sessions a day to see a player who checks in now and then.</li>
+</ul>
+<p>The players don't send expeditions, watch ads or buy products, so a run shows the pace of a player who never pays.</p>
+
+<h2 id="report">The summary and the report</h2>
+<p>When the run ends, a sentence sums it up. In the Kingdom demo it reads: "Best value earned 9.33B Gold in 8 hours, 2.1 times Greedy's 4.36B. Best value ran Royal Rebirth 4 times for 59 Prestige Points; Greedy ran it twice for 5 Prestige Points."</p>
+<p>Under it, the <b>Report</b> card lists what the run found, the most serious first:</p>
+<ul>
+<li><b>Breaks:</b> a number became too big to count. The run stops there, and the report names the resource.</li>
+<li><b>Stuck:</b> for at least 5 minutes of play, everything the player wanted cost something nothing earned.</li>
+<li><b>Slow:</b> the best income didn't double for at least three times as long as any stretch before, and for at least 30 minutes. It names what finally got it going.</li>
+<li><b>Gap:</b> a new generator came at least four times later after the one before than that one did, and at least 30 minutes later.</li>
+<li><b>Short:</b> a generator that takes something in ran at under half speed on average, for want of what it takes in.</li>
+<li><b>Prestige:</b> the first player plays again without prestige, and the report says whether prestige paid.</li>
+<li><b>Never:</b> the upgrades, generators and achievements no player got.</li>
+</ul>
+<p>When two players are compared, each finding says whether both hit it, which makes it a wall in your game, or only one did, which makes it that player's way of playing. <b>Show on chart</b> points the Income chart at the moment, and a link such as <b>Open Master Masons</b> opens the thing it names.</p>
+<figure>
+<img loading="lazy" width="836" height="400" src="images/balance-report.jpg" alt="The Report card for Kingdom: two Slow findings, two Gap findings, a Prestige finding and a Never line, with Show on chart and Open links">
+<figcaption>Kingdom's report after 8 hours.</figcaption>
+</figure>
+<p>Read the Prestige line with the run's length in mind. In the Kingdom demo it says prestige doesn't pay in 8 hours yet, because each Royal Rebirth starts the player over and the last one came near the end. A longer run can change that, as the line itself says.</p>
+<p><b>Copy report</b> copies the whole report as plain text (Markdown), to paste into a note or a chat with an AI. <b>Save report…</b> saves it as a <code>.md</code> file.</p>
+
+<h2 id="charts">The charts</h2>
+<p>The <b>Income</b> card draws one resource over the run, one line for each player. Pick the resource, then <b>A second</b> for income, <b>Held</b> for the amount owned or <b>Earned</b> for the total so far. The scale is logarithmic, so growing ten times looks the same height anywhere on the chart. Each prestige is marked under the time axis, one row for each player. Point at the chart to read every player's value at that moment.</p>
+<figure>
+<img loading="lazy" width="836" height="372" src="images/balance-income.jpg" alt="The Income chart: Gold a second for Best value and Greedy over 8 hours, dropping at each prestige, with the reading at 2 hours 40">
+<figcaption>Gold a second. Each drop is a Royal Rebirth.</figcaption>
+</figure>
+<p>The <b>Unlocks</b> card shows when each player first got each generator, upgrade, research or achievement, with a tab for each. A row that no player reached says "never". Click a row to open it in the Studio.</p>
+<figure>
+<img loading="lazy" width="836" height="252" src="images/balance-unlocks.jpg" alt="The Unlocks card on its Research tab: Royal Ledgers at 2 minutes through Royal Archives at 2 hours 51 for both players">
+<figcaption>When each research finished, for both players.</figcaption>
+</figure>
+<p>The <b>Prestige</b> card shows each prestige layer, a lane for each player, with the points each prestige paid. Point at a lane to read them all.</p>
+<figure>
+<img loading="lazy" width="836" height="182" src="images/balance-prestige.jpg" alt="The Prestige card: Royal Rebirth, with Best value's four prestiges for 59 Prestige Points and Greedy's two for 5">
+<figcaption>Best value's four rebirths against Greedy's two.</figcaption>
+</figure>
+<p><b>Save CSV</b> writes each player's samples (every resource, a minute apart and as time away starts and ends) and its moments (first levels, upgrades, research, prestiges, achievements, gifts and more) as CSV files for a spreadsheet.</p>
+<p>The last run stays on the page until Unity reloads its scripts. After you change the game, the page says the run is out of date.</p>
+
+<h2 id="code">In code</h2>
+<p>The simulator is part of the runtime, so a test or an editor script can run it too:</p>
+<pre><code>var player = new IdleSimBestValue(3);  // 3 taps a second
+// A week, 3 sessions of 15 minutes a day.
+var plan = IdleSimSchedule.Days(7, 3, 15);
+var run = new IdleSimRun(gameData, player, plan);
+run.Finish();  // or Advance(milliseconds) in slices
+string samples = run.Report.SamplesCsv();
+var findings = IdleSimFindings.Check(new[] { run.Report });</code></pre>
+<p>A player of your own can derive from <code>IdleSimPlayer</code>. It gets the tapping, timers, claims, research and prestige for free, and decides only what to buy and what to wait for. See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="ads-and-purchases.html"><span>Previous</span>Ads and purchases</a>
+<a class="next" href="runtime.html"><span>Next</span>The game at runtime</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#what">What it does</a><a href="#run">The Run card</a><a href="#report">The summary and the report</a><a href="#charts">The charts</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

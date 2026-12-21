@@ -1,513 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Idle Forge - Build Idle Games in Unity Without Writing Code</title>
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 </head>
 <body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" class="on" aria-current="page" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">Start</p>
+<h1>Home</h1>
+<p class="lead">Simple Idle Forge is a toolkit for making idle and incremental games in Unity. You make the game in one window, the Idle Forge Studio, one component runs it, and a ready-made screen lets you play it straight away.</p>
+<figure>
+<img loading="lazy" width="1280" height="900" src="images/home-studio.jpg" alt="The Idle Forge Studio with the Kingdom demo open: a sidebar of systems, a list of eight generators and the Lumber Mill's form with a chart of its cost and income">
+<figcaption>The Idle Forge Studio with the Kingdom demo open. The sidebar lists the game's systems, the middle column its entries and the right side the picked entry's form, here the Lumber Mill with its cost and income over 875 levels.</figcaption>
+</figure>
 
-  <div class="page-wrap">
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li><b>The Idle Forge Studio,</b> one editor window for the whole game: resources, generators, upgrades, managers, prestige layers, achievements, tapping, research, expeditions, artifacts, the prestige shop and live-ops. You edit the data directly, with Undo, and nothing is generated or compiled. See <a href="studio.html">The Studio</a>.</li>
+<li><b>The Idle Game component,</b> which runs a game from its data: production, buying, bonuses, unlocks, prestige, saves and offline progress, with events for your own code. See <a href="runtime.html">The game at runtime</a>.</li>
+<li><b>The UI kit,</b> a complete game screen built with uGUI and TextMeshPro. It shows whatever your game has, so a new game is playable the moment you make it. See <a href="ui-kit.html">The UI kit</a>.</li>
+<li><b>The Balance page,</b> a simulator that plays your game with the real runtime and shows when things unlock, how income grows and where players get stuck. See <a href="balance.html">Balance</a>.</li>
+<li><b>Four starter templates</b> (a clicker, a tycoon, an idle RPG and an idle miner) and <b>five demo games</b> on a hub. See <a href="templates.html">Starter templates</a> and <a href="demos.html">Demo games</a>.</li>
+</ul>
 
-    <div class="format-selector" id="top">
-      <span class="format-label">View Format:</span>
-      <a href="index.html" class="format-link active">Multi-Page</a>
-      <a href="single-page.html" class="format-link">Single Page</a>
-    </div>
+<h2 id="what-s-new-in-2-0">What's new in 2.0</h2>
+<p>2.0 is a free update for everyone who owns 1.x. It replaces the six wizards with the Studio and rebuilds the runtime, the UI and the demos. Your 1.x data and code keep working, and <b>Import from v1</b> copies 1.x databases into the Studio. See <span class="soon" title="This page comes in a later update of the docs">Upgrading from 1.x</span> for the details.</p>
+<ul>
+<li><b>The Studio,</b> with live cost and income charts, a problems list, an unlock map, JSON and AI export, and the same forms in the Inspector.</li>
+<li><b>Numbers past 1e308,</b> with short suffixes, letter notation (aa, ab) or scientific notation, in five languages.</li>
+<li><b>New systems:</b> tapping with critical taps, combos and an auto-tapper, research on timers, expeditions that send managers away for loot, artifacts with rarities and set bonuses, a prestige shop, and generators that take in what others make, so you can build a supply chain.</li>
+<li><b>Live-ops:</b> daily gifts, daily and weekly challenges, timed events and reminders, all on a clock that catches a device clock moved backwards.</li>
+<li><b>Ads and purchases</b> through small interfaces you connect to any SDK, with time warps and a shop.</li>
+<li><b>Store achievements and phone notifications,</b> with examples for Steam, Game Center and Google Play.</li>
+<li><b>Translation:</b> every word the kit shows can come from a CSV file or your own localization system.</li>
+<li><b>Saves</b> with slots, a backup that survives a crash and a string for cloud saves.</li>
+</ul>
 
-    <nav class="navbar">
-      <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="installation.html">Installation</a></li>
-        <li><a href="quick-start.html">Quick Start</a></li>
-        <li><a href="resource-forge.html">Resources</a></li>
-        <li><a href="generator-forge.html">Generators</a></li>
-        <li><a href="upgrade-forge.html">Upgrades</a></li>
-        <li><a href="prestige-forge.html">Prestige</a></li>
-        <li><a href="achievement-forge.html">Achievements</a></li>
-        <li><a href="schema-export.html">JSON Workflow</a></li>
-        <li><a href="api-reference.html">API Reference</a></li>
-        <li><a href="demos.html">Demos</a></li>
-        <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-    </nav>
+<h2 id="where-to-start">Where to start</h2>
+<div class="cards">
+<a href="installation.html"><b>Installation</b><span>What you need, and the first window to open.</span></a>
+<a class="g" href="quick-start.html"><b>Quick start</b><span>A playable game from a template in ten minutes.</span></a>
+<a class="o" href="studio.html"><b>The Studio</b><span>A tour of the window you'll use most.</span></a>
+<span class="soon" title="This page comes in a later update of the docs"><b>Upgrading from 1.x</b><span>What changes and what keeps working.</span></span>
+</div>
 
-    <div class="hero">
-      <h1>Simple Idle Forge</h1>
-      <p class="tagline">Generate Complete Idle Games in Minutes.</p>
-      <p class="sub-tagline">
-        A no-code toolkit for Unity. 5 wizard-driven forges, 4 playable demo games,
-        offline progress, prestige systems, and JSON-assisted content generation.
-      </p>
-    </div>
-
-    <div class="page-layout">
-      <aside class="toc">
-        <h3>On This Page</h3>
-        <ul>
-          <li><a href="#what-is-sidf">What Is Simple Idle Forge?</a></li>
-          <li><a href="#no-code">No Code Required</a></li>
-          <li><a href="#the-five-forges">The Five Forges</a></li>
-          <li><a href="#what-makes-it-different">What Makes It Different</a></li>
-          <li><a href="#four-complete-games">Four Complete Games Included</a></li>
-          <li><a href="#json-pipeline">The JSON Pipeline</a></li>
-          <li><a href="#runtime-features">Runtime Features</a></li>
-          <li><a href="#getting-started">Getting Started</a></li>
-          <li><a href="#ecosystem">The Forge Ecosystem</a></li>
-        </ul>
-      </aside>
-      <main class="content">
-
-        <div class="section">
-          <h2 id="what-is-sidf">What Is Simple Idle Forge?</h2>
-          <p>Simple Idle Forge is a complete toolkit for building idle and incremental games in Unity.
-            It gives you five interconnected wizard tools that handle everything &mdash; resources, generators,
-            upgrades, prestige systems, and achievements &mdash; without writing a single line of code.</p>
-          <p>You design your game through guided, step-by-step wizards inside the Unity Editor. Pick a genre
-            template that matches your game (Cookie Clicker, Factory Tycoon, Survival, RPG, Gacha, or Prestige-heavy),
-            customize your entries, click Generate, and your game database is ready to use. The toolkit handles
-            cost scaling formulas, offline progress calculations, number formatting, bonus stacking, prestige resets,
-            and every other system that makes idle games tick.</p>
-          <p>Simple Idle Forge also ships with <strong>four complete, playable demo games</strong> that you can study,
-            modify, or use as a starting point for your own project. Each demo was built entirely with the toolkit &mdash;
-            the same wizards and JSON pipeline that you get access to.</p>
-        </div>
-
-        <div class="section">
-          <h2 id="no-code">No Code Required</h2>
-          <p>Every feature in Simple Idle Forge is designed to work without writing C#. The five forge wizards
-            walk you through building your game's data from start to finish:</p>
-          <div class="step">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h4>Name and Configure</h4>
-              <p>Give your database a name and pick one of six genre templates. The template pre-fills your property
-                definitions with industry-standard fields for your chosen genre &mdash; resource types, display settings,
-                production tiers, prestige flags, and more. Or start from scratch and define everything yourself.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h4>Define Your Properties</h4>
-              <p>Set up the categories, flags, numbers, and text fields that describe your entries. For example,
-                a resource might have a "Resource Type" category (Currency, Premium, Prestige, Material), an
-                "Is Premium" flag, a "Display Order" number, and a "Short Name" text field. These properties
-                appear on every entry you create and let you filter, sort, and query your data at runtime.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h4>Build Your Entries</h4>
-              <p>Create and edit entries in a split-panel interface with search, filtering, sorting, pagination,
-                and bulk operations. Each entry has its own editor panel where you configure everything &mdash;
-                production rates, costs with live scaling previews, prerequisites, milestones, effects, rewards,
-                and all your custom properties. You can manage hundreds of entries comfortably.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">4</div>
-            <div class="step-content">
-              <h4>Choose Output Paths</h4>
-              <p>Pick where your generated files go. The wizard previews every file it will create so there are
-                no surprises.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">5</div>
-            <div class="step-content">
-              <h4>Generate</h4>
-              <p>Click the Generate button. The toolkit creates your game database, a type-safe enum for every entry,
-                and a custom editor with search, filtering, and pagination. Your data is ready to drop into your game.</p>
-            </div>
-          </div>
-          <p>If you <em>do</em> want to write code, every generated database comes with a clean runtime API.
-            But the entire point is that you don't have to. The wizards, the JSON pipeline, and the demo games
-            give you everything you need to ship an idle game.</p>
-        </div>
-
-        <div class="section">
-          <h2 id="the-five-forges">The Five Forges</h2>
-          <p>Each forge handles one pillar of your idle game. They link together automatically &mdash; your generator
-            forge knows about your resources, your upgrade forge knows about your generators and resources,
-            and so on up the chain.</p>
-          <div class="forge-grid">
-            <div class="forge-card">
-              <span class="badge">Foundation</span>
-              <h4>Resource Forge</h4>
-              <p>Define every currency, material, and resource in your game. Gold, gems, wood, iron, prestige
-                points, energy &mdash; whatever your game needs. Each resource gets a starting amount, an optional
-                cap (with five cap modes: None, Hard, Flat, Curve, or Step), a display format (K/M/B/T suffixes,
-                scientific notation, or full numbers), a display color, and all your custom properties.</p>
-              <p>This is always the first forge you use. Every other forge pulls resource codes from here for
-                costs, production, rewards, and prestige currencies.</p>
-            </div>
-            <div class="forge-card">
-              <span class="badge two-level">Two-Level Properties</span>
-              <h4>Generator Forge</h4>
-              <p>Define the buildings, workers, factories, and producers that generate resources over time.
-                Each generator can produce multiple resources, cost multiple resources to buy, and scale its
-                costs using five formulas (None, Linear, Exponential, Polynomial, or Logarithmic) with interactive
-                preview sliders that show you the exact cost at any level before you generate.</p>
-              <p>Generators support two production modes: <strong>Continuous</strong> (Cookie Clicker style &mdash;
-                resources flow every frame) and <strong>Timer</strong> (Adventure Capitalist style &mdash; resources
-                arrive in batches every N seconds with a visible progress bar). You can mix both modes in the same game.</p>
-              <p>Each generator can have milestones &mdash; level thresholds that grant bonuses like "x2 production at
-                level 25" or "+50% output at level 50". The Generator Forge is the only forge with two-level
-                properties: you define properties on both the generator itself and on each milestone independently.</p>
-            </div>
-            <div class="forge-card">
-              <span class="badge">Effects &amp; Automation</span>
-              <h4>Upgrade Forge</h4>
-              <p>Define the boosts, multipliers, unlocks, and automation triggers that players purchase to
-                accelerate their progress. Each upgrade has multi-resource costs, an effect type, a target,
-                and optional prerequisites that control when it becomes available.</p>
-              <p>Six effect types cover everything an idle game needs: <strong>Multiply</strong> (x2 production),
-                <strong>Add Flat</strong> (+100 per second), <strong>Add Percent</strong> (+50% bonus),
-                <strong>Unlock</strong> (reveal a locked generator), <strong>Automate</strong> (enable auto-buying
-                for a generator), and <strong>Resource Grant</strong> (give the player a one-time resource dump).
-                Upgrades can be one-time or repeatable.</p>
-            </div>
-            <div class="forge-card">
-              <span class="badge">Rebirth Cycles</span>
-              <h4>Prestige Forge</h4>
-              <p>Define the reset-and-earn-permanent-bonus cycles that give idle games their long-term depth.
-                Each prestige layer has a source resource (what the formula reads from), a prestige currency
-                (what the player earns), a formula type (Sqrt, Linear, Log, or Polynomial), reset rules that
-                control exactly what gets wiped and what survives, and permanent bonuses that scale with total
-                prestige currency earned.</p>
-              <p>You can stack unlimited prestige layers. The Survival demo has three (Season Reset, Migration,
-                Evolution). The RPG demo has four (Awakening, Reincarnation, Hollowing, Apotheosis). Each layer
-                can reset different things &mdash; one layer might reset generators but keep upgrades, while a
-                deeper layer resets everything including the first layer's currency.</p>
-            </div>
-            <div class="forge-card">
-              <span class="badge">Goals &amp; Rewards</span>
-              <h4>Achievement Forge</h4>
-              <p>Define the global milestones, challenges, and goals that keep players engaged. Each achievement
-                has a condition (reach 1M gold, buy 100 miners, prestige 5 times), one or more rewards (grant
-                resources, add multipliers, unlock features), and optional flags for hidden (secret achievements
-                revealed on completion) and repeatable (daily challenges that can be earned multiple times).</p>
-              <p>Conditions can check against resource amounts, generator levels, upgrade purchases, prestige
-                counts, total production rates, or milestone completion &mdash; giving you complete flexibility
-                in designing your achievement progression.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2 id="what-makes-it-different">What Makes It Different</h2>
-          <div class="feature-grid">
-            <div class="feature-card">
-              <h4>Offline Progress Calculator</h4>
-              <p>The feature that no other idle game toolkit on the Asset Store provides. When your player closes
-                the app and comes back hours later, the offline progress calculator figures out exactly what they
-                earned while away. It takes the current production rates, the time elapsed, and your efficiency
-                configuration (flat percentage, smooth curve, or step-based diminishing returns) and produces a
-                detailed report of resources earned. You can cap the maximum offline time, and the calculator
-                handles all the edge cases &mdash; cap limits, multi-resource production, and bonus stacking.</p>
-              <p>Your players come back to meaningful rewards instead of a blank screen. This is the single most
-                requested feature in idle game development, and it's built into Simple Idle Forge from the ground up.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Numbers That Go to Infinity</h4>
-              <p>Every game value in Simple Idle Forge uses double-precision floating point. That means your numbers
-                can reach 1.7&times;10<sup>308</sup> &mdash; far beyond the 3.4&times;10<sup>38</sup> limit that
-                breaks most Unity projects. The built-in number formatter handles the display automatically with
-                K/M/B/T/Qa/Qi suffixes (and 51 more tiers beyond that), scientific notation, or engineering notation.
-                Your game's economy can scale as far as your design demands.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Five Cost Scaling Formulas</h4>
-              <p>Every cost entry in the Generator and Upgrade forges lets you choose from five scaling formulas:
-                None (constant cost), Linear (steady increase), Exponential (the classic 1.15x per level that
-                Cookie Clicker uses), Polynomial (quadratic or cubic curves), and Logarithmic (gentle late-game
-                scaling). Each formula has preset buttons for common configurations, and an interactive slider
-                that previews the exact cost at any level from 1 to 200 &mdash; so you can tune your economy
-                before generating anything.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Two Production Modes</h4>
-              <p>Generators support Continuous production (resources flow every frame, like Cookie Clicker) and
-                Timer production (resources arrive in batches after a countdown, like Adventure Capitalist).
-                Timer generators show a visible progress bar that fills up and resets when the batch is collected.
-                Speed bonuses from upgrades make timers tick faster. You can mix both modes in the same game &mdash;
-                the Factory Tycoon demo uses Continuous for extractors and Timer for refineries and assemblers.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Bonus Stacking That Makes Sense</h4>
-              <p>Every bonus in the game &mdash; from upgrades, prestige layers, achievements, and temporary buffs &mdash;
-                feeds into one transparent stacking pipeline: <strong>(base + flat bonuses) &times; (1 + percentage bonuses)
-                &times; multipliers</strong>. No hidden interactions, no mysterious order-of-operations bugs. You always
-                know exactly how your bonuses combine, and the system handles collecting and resolving them automatically.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Temporary Buff System</h4>
-              <p>Apply timed bonuses like "2&times; production for 2 minutes" from ad rewards, daily login bonuses,
-                skill activations, or timed events. Buffs integrate into the same bonus stacking pipeline as everything
-                else, expire automatically, and support refresh (extending an active buff's duration). The system is
-                ready for you to wire to your own reward sources &mdash; the toolkit never touches ads, in-app purchases,
-                or platform-specific code.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2 id="four-complete-games">Four Complete Games Included</h2>
-          <p>Simple Idle Forge ships with four fully playable demo games, each built entirely with the toolkit.
-            They aren't just tech demos &mdash; they're complete idle games with resources, generators, upgrades,
-            multiple prestige layers, achievements, and polished UI. Each one demonstrates a different genre
-            and teaches different features of the toolkit.</p>
-          <p>Every demo includes both its generated game databases and its JSON source data, so you can see
-            exactly how the JSON-to-game pipeline works from start to finish. You can study them, modify them,
-            or use them as a starting point for your own project.</p>
-          <div class="forge-grid">
-            <div class="forge-card">
-              <h4>Simple Kingdom</h4>
-              <p><strong>Genre:</strong> Classic idle clicker (Cookie Clicker style)<br>
-                <strong>Layout:</strong> Centered column with dark fantasy theme<br>
-                <strong>Content:</strong> 7 resources, 8 generators, 20 upgrades, 1 prestige layer, 20 achievements</p>
-              <p>The "hello world" of idle games. Tap for gold, buy generators that produce gold automatically,
-                purchase upgrades that multiply your output, and prestige to restart with permanent bonuses. This
-                demo teaches the core idle loop that every incremental game is built on.</p>
-            </div>
-            <div class="forge-card">
-              <h4>Factory Tycoon</h4>
-              <p><strong>Genre:</strong> Industrial supply chain (Adventure Capitalist style)<br>
-                <strong>Layout:</strong> Centered column with royal maroon and gold theme<br>
-                <strong>Content:</strong> 12 resources, 10 generators, 24 upgrades, 2 prestige layers, 25 achievements</p>
-              <p>A supply chain game where raw materials flow through extractors, refineries, and assemblers.
-                Extractors run continuously, but refineries and assemblers use <strong>timer production</strong> &mdash;
-                each crafting cycle takes real seconds with a visible progress bar. Two prestige layers
-                (Retool and Conglomerate) provide long-term progression depth. This demo teaches timer production,
-                multi-resource economies, and stacked prestige.</p>
-            </div>
-            <div class="forge-card">
-              <h4>Survival Idle</h4>
-              <p><strong>Genre:</strong> Survival with resource decay (Melvor Idle style)<br>
-                <strong>Layout:</strong> Full sidebar with neumorphic black-and-white theme<br>
-                <strong>Content:</strong> 16 resources, 12 generators, 24 upgrades, 3 prestige layers, 30 achievements</p>
-              <p>A survival game where food, water, and warmth <strong>drain over time</strong>. You must balance
-                gathering and crafting to keep your settlers alive. Vital resources display as color-coded bars
-                in the sidebar (green above 50%, amber 25&ndash;50%, red below 25%). Five basic gatherers run
-                continuously while seven crafting buildings use timer production. Three prestige layers
-                (Season Reset, Migration, Evolution) let you restart with increasing permanent advantages.
-                This demo teaches resource decay, vital management, and the full sidebar UI pattern.</p>
-            </div>
-            <div class="forge-card">
-              <h4>RPG Idle</h4>
-              <p><strong>Genre:</strong> Dark soulslike RPG with cross-forge integration<br>
-                <strong>Layout:</strong> Full sidebar with dark neumorphic crimson theme<br>
-                <strong>Content:</strong> 19 resources, 14 generators, 27 upgrades, 4 prestige layers, 35 achievements</p>
-              <p>A dark RPG where combat zones drain your health and endurance while producing souls, crafting
-                materials, and prestige currencies. Ten generators use timer production (representing combat rounds
-                and crafting cycles), while four passive generators run continuously. Four prestige layers
-                (Awakening, Reincarnation, Hollowing, Apotheosis) create a deep progression system.</p>
-              <p>This is also the <strong>cross-forge showcase</strong>. If you own other Simple Forge packages
-                (Quest, Enemy, Item, Skill, or Attribute), the RPG demo detects them at runtime and enriches
-                its UI with their data. If you don't own them, the demo works perfectly standalone &mdash; it
-                just shows a checklist of available companion packages so your players know what's possible.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2 id="json-pipeline">The JSON Pipeline</h2>
-          <p>Every forge can export its complete structure as a JSON file &mdash; definitions, entries, costs,
-            prerequisites, milestones, rewards, and all custom properties. This JSON file serves as both a
-            backup of your work and a template for bulk content generation.</p>
-          <p>The workflow is simple:</p>
-          <div class="step">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h4>Export Your Schema</h4>
-              <p>Use the JSON Workflow tool (or the Database Export window) to export your current database as
-                a structured JSON file. The export includes your property definitions, all existing entries,
-                and complete documentation of every field &mdash; what it does, what values are valid, and
-                how it connects to other forges.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h4>Generate Content</h4>
-              <p>Take that JSON file and use it as a reference to create new entries. You can write them by hand,
-                use a spreadsheet, or use any external tool that outputs JSON. The structure is fully documented
-                and consistent across all five forges. All four included demo games were built this way &mdash;
-                their JSON source files are included so you can see exactly what the format looks like.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h4>Import and Generate</h4>
-              <p>Import the JSON back into the forge wizard. The toolkit validates every entry, checks resource codes
-                against your linked databases, and flags anything that doesn't match. Once validated, click Generate
-                and your game database is rebuilt with the new content &mdash; dozens or hundreds of entries
-                created in seconds instead of hours of manual entry.</p>
-            </div>
-          </div>
-          <p>This pipeline is how the four demo games were created. Each demo's JSON source data is included
-            in the package, so you can study the exact format and workflow that produced complete, playable idle games.</p>
-        </div>
-
-        <div class="section">
-          <h2 id="runtime-features">Runtime Features</h2>
-          <p>Beyond the wizard tools, Simple Idle Forge includes a full set of runtime components that power
-            your game's live systems. These are the engines running under the hood of every demo game.</p>
-          <div class="feature-grid">
-            <div class="feature-card">
-              <h4>Offline Progress</h4>
-              <p>Calculate what happened while the player was away. Configurable efficiency (flat percentage,
-                smooth curve, or step-based diminishing returns), optional max offline time cap, and a detailed
-                report showing exactly what was earned. Also includes time-to-afford queries for UI countdown
-                timers ("You can afford this in 2m 34s").</p>
-            </div>
-            <div class="feature-card">
-              <h4>Auto-Purchase System</h4>
-              <p>Automatic buying for generators and upgrades with four strategies: buy the Cheapest first,
-                the Most Expensive first, Round Robin through all options, or Disabled. Automation upgrades
-                from the Upgrade Forge wire in automatically &mdash; when a player buys an "Automate Miners"
-                upgrade, the auto-purchase system picks it up without any extra setup.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Statistics Tracking</h4>
-              <p>Lifetime totals for everything: resources earned, resources spent, peak amounts, generator
-                purchases, upgrade purchases, prestige count, milestones completed, buffs used, total play time,
-                and total offline time. Auto-subscribes to all game events &mdash; just wire it up once and it
-                records everything. Perfect for achievement conditions or a stats screen.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Save &amp; Load Ready</h4>
-              <p>Every runtime component can create a snapshot of its complete state and restore from one.
-                The toolkit defines the snapshot format but leaves the actual persistence to you &mdash;
-                PlayerPrefs, JSON files, cloud saves, whatever your game needs. Three API hook interfaces
-                (Save, Reward, Notification) define clean integration points without touching platform-specific code.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Number Formatting</h4>
-              <p>Built-in formatter that handles K/M/B/T/Qa/Qi suffixes (with 51 more tiers beyond that),
-                scientific notation, engineering notation, time formatting ("4h 23m"), and rate formatting
-                ("1.5M/s"). Every idle game needs this, and it works with the double-precision values
-                that Simple Idle Forge uses throughout.</p>
-            </div>
-            <div class="feature-card">
-              <h4>Event-Driven Architecture</h4>
-              <p>Every runtime component fires events when things happen: resource changed, generator leveled up,
-                milestone reached, prestige available, buff expired, and more. Your UI subscribes to the events
-                it cares about and updates only when something actually changes &mdash; no polling, no wasted frames.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2 id="getting-started">Getting Started</h2>
-          <div class="step">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h4>Import the Package</h4>
-              <p>Import Simple Idle Forge from the Unity Asset Store. No external dependencies &mdash; it works
-                out of the box with Unity 2021.3 and later.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h4>Play the Demo Games</h4>
-              <p>Open the Hub scene and try all four demos. See how a Cookie Clicker, a factory tycoon, a survival game,
-                and a dark RPG all come out of the same toolkit. Pay attention to how resources flow, how prestige
-                layers stack, and how timer production feels different from continuous production.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h4>Open the Resource Forge</h4>
-              <p>Go to <strong>Window &rarr; Living Failure &rarr; Simple Idle Forge &rarr; Resource Forge</strong>.
-                Pick a genre template that matches your game, create a few resources, and hit Generate. You just
-                built the foundation of your idle game without writing any code.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">4</div>
-            <div class="step-content">
-              <h4>Work Through the Chain</h4>
-              <p>Open the Generator Forge next, link your resource database, and define your producers. Then the
-                Upgrade Forge, then Prestige, then Achievements. Each forge builds on the ones before it. By the
-                time you've walked through all five, you have a complete idle game's worth of data &mdash; ready
-                to wire into your UI.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-number">5</div>
-            <div class="step-content">
-              <h4>Read the Forge Guides</h4>
-              <p>Each forge has its own documentation page with detailed walkthroughs, explanations of every field
-                and feature, and tips for designing your game's economy. Start with the
-                <a href="quick-start.html">Quick Start</a> for a hands-on tutorial, then dive into the
-                individual forge pages when you need specifics.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2 id="ecosystem">The Forge Ecosystem</h2>
-          <p>Simple Idle Forge is part of a family of no-code database generators for Unity. Each one handles
-            a different domain, and they all work together through optional bridges that detect each other
-            automatically &mdash; no setup, no configuration, no dependencies.</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Package</th>
-                <th>What It Handles</th>
-                <th>How It Connects to Idle Forge</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Simple Attribute Forge</strong></td>
-                <td>Character stats, modifiers, templates</td>
-                <td>Attribute names appear in wizard dropdowns for stat-based scaling</td>
-              </tr>
-              <tr>
-                <td><strong>Simple Item Forge</strong></td>
-                <td>Items, equipment, loot tables</td>
-                <td>Item codes appear for loot rewards and crafting references</td>
-              </tr>
-              <tr>
-                <td><strong>Simple Enemy Forge</strong></td>
-                <td>Enemies, factions, squads</td>
-                <td>Enemy and faction codes appear for combat zone references</td>
-              </tr>
-              <tr>
-                <td><strong>Simple Quest Forge</strong></td>
-                <td>Quests, quest chains</td>
-                <td>Quest codes appear for milestone conditions and unlock triggers</td>
-              </tr>
-              <tr>
-                <td><strong>Simple Skill Forge</strong></td>
-                <td>Skills, skill trees, loadouts, combos</td>
-                <td>Skill codes appear for ability-based generator and upgrade references</td>
-              </tr>
-            </tbody>
-          </table>
-          <p>Install any companion package and its data automatically appears in your forge wizards. The RPG Idle
-            demo showcases this integration &mdash; it detects which packages you have installed and enriches
-            its UI accordingly. If you only own Simple Idle Forge, everything works perfectly standalone.</p>
-        </div>
-
-      </main>
-    </div>
-
-    <div class="footer">
-      <p>Simple Idle Forge &copy; 2026 Living Failure &middot; Built for Unity 2021.3+</p>
-      <p><a href="about.html">About</a> &middot; <a href="troubleshooting.html">Troubleshooting</a></p>
-    </div>
-
-  </div>
-
+<h2 id="play-the-demos">Play the demos</h2>
+<figure class="phone">
+<img loading="lazy" width="540" height="730" src="images/home-hub.jpg" alt="The demos hub: a card for each demo with a picture of it being played, a short description and a Play button">
+<figcaption>The demos hub. Each card shows the demo being played and what it shows you.</figcaption>
+</figure>
+<p>Open <span class="path">Assets/Simple IDLE Forge/Scenes/Hub.unity</span> and press Play. When you open the hub in the editor, it adds itself and the five demo scenes to the end of your build list, so its Play buttons work. It says so in the Console. Remove them from the build list before you build your own game.</p>
+<div class="tw"><table>
+<tr><th>Demo</th><th>What it shows</th></tr>
+<tr><td>Kingdom</td><td>Tapping, research, expeditions, artifacts, daily gifts, challenges, timed events and a shop.</td></tr>
+<tr><td>Factory Tycoon</td><td>A supply chain where machines take in what others make, stages and two prestige layers.</td></tr>
+<tr><td>Survival Idle</td><td>Buildings that use up what others gather, capped needs and three prestige layers.</td></tr>
+<tr><td>Idle CEO</td><td>Managers who run a business, their rarities and levels, batches you collect and a Shares shop.</td></tr>
+<tr><td>RPG Idle</td><td>A fight and a hero on the kit, quests, a bestiary and crafting. It also works with the sibling forges when they're installed.</td></tr>
+</table></div>
+<p>Every demo is ordinary game data, so you can open any of them in the Studio and see how it's made.</p>
+<nav class="pn" aria-label="Previous and next">
+<a class="next" href="installation.html"><span>Next</span>Installation</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#what-you-get">What you get</a><a href="#what-s-new-in-2-0">What's new in 2.0</a><a href="#where-to-start">Where to start</a><a href="#play-the-demos">Play the demos</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
 </body>
 </html>

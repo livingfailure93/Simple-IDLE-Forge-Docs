@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige and the shop - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" class="on" aria-current="page" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Prestige and the shop</h1>
+<p class="lead">A prestige lets the player start their run again for a reward that makes every later run faster. A game can have several prestige layers, and each layer's currency can buy perks that stay through every reset.</p>
+<h2 id="how-a-prestige-works">How a prestige works</h2>
+<p>When the player prestiges, the game reads how much of a resource they hold, turns it into points of a prestige currency, resets what the layer's rules say, and pays the points. Every point ever earned gives a permanent bonus, so the next run goes faster, and the player can spend the points in the shop on perks. Each layer is one entry under <b>Prestige</b> in the Studio, with six cards: <b>Identity</b>, <b>Reward</b>, <b>Requirement</b>, <b>Resets</b>, <b>Permanent Bonuses</b> and, if you've added fields, <b>Custom Properties</b>.</p>
+
+<h2 id="reward">Reward</h2>
+<figure>
+<img loading="lazy" width="1280" height="920" src="images/prestige-reward.jpg" alt="The Kingdom's Royal Rebirth: it pays Prestige Points from Gold with a square root of Gold divided by 1,000,000, and its first prestige needs 1.00M Gold, then 12 times as much each time">
+<figcaption>Royal Rebirth in the Kingdom demo: points are the square root of Gold over a million.</figcaption>
+</figure>
+<p><b>Pays out</b> is the prestige currency, and <b>Reads</b> is the resource the formula reads: how much the player holds of it when they prestige, not how much they earned. With <i>r</i> = the amount read ÷ <b>Divided by</b>, and <i>m</i> = <b>Multiplied by</b>, the points paid are rounded down from:</p>
+<div class="tw"><table>
+<tr><th>Formula</th><th>Points</th><th>Feel</th></tr>
+<tr><td><b>Square root (the usual)</b></td><td><i>m</i> × √<i>r</i></td><td>Ten times the resource pays about three times the points.</td></tr>
+<tr><td><b>Linear</b></td><td><i>m</i> × <i>r</i></td><td>Pays in step with the resource; points pile up fast.</td></tr>
+<tr><td><b>Logarithm (slowest)</b></td><td><i>m</i> × log<sub>10</sub>(<i>r</i> + 1)</td><td>Each extra point needs ten times as much. Suits a deep layer.</td></tr>
+<tr><td><b>Power</b></td><td><i>m</i> × <i>r</i><sup><b>Power</b></sup></td><td>0.5 is the square root, 0.3 is slower, 2 squares.</td></tr>
+</table></div>
+<p>The card writes the result out, such as "1 point at 1.00M Gold, 10 at 100.00M and 100 at 10.00B". Bonuses aimed at <b>Prestige points</b>, from upgrades, managers or achievements, then raise the points paid.</p>
+
+<h2 id="requirement">Requirement</h2>
+<p><b>First prestige needs</b> is how much of the resource the first prestige asks for. <b>After that it</b> stays the same, multiplies, adds, grows with a power or grows slowly; the presets are Same every time, Doubles, x10 each time and x100 each time. A prestige is only allowed when the player has that much and it would pay at least one point. The <b>Check prestige</b> slider says what any prestige needs, what it pays, and how many points a player has by then if they prestige as soon as they can.</p>
+<div class="tip"><p>Make each prestige need more than the last, or the player can prestige again the moment a run starts. The Studio warns when a layer doesn't reset the resource it reads, which has the same effect.</p></div>
+
+<h2 id="resets">Resets</h2>
+<p>The <b>Resets</b> card lists what a prestige takes away, in order, before it pays out. Each rule names a kind (resources, generators, upgrades, managers, other prestige layers or artifacts) and one entry or every one. The <b>Quick add</b> buttons add the usual rules.</p>
+<figure>
+<img loading="lazy" width="1280" height="1100" src="images/prestige-resets.jpg" alt="Royal Rebirth's Resets: Gold, Wood, Iron and Crystals go back to 0, every generator goes back to level 0, and every upgrade is un-bought except perks; below, four permanent bonuses for each point">
+<figcaption>What Royal Rebirth resets, what it keeps, and the bonuses each point gives.</figcaption>
+</figure>
+<ul>
+<li>A <b>resource</b> goes back to the amount you set (0, or its starting amount). A rule for every resource still keeps each prestige layer's currency.</li>
+<li>A <b>generator</b> goes back to level 0.</li>
+<li>An <b>upgrade</b> is un-bought, unless it's a perk: an upgrade with <b>Kept (a perk)</b> ticked stays bought.</li>
+<li>A <b>manager</b> is let go. One hired from the start comes back at level 1.</li>
+<li>Another <b>prestige layer</b> starts over. With <b>Keeps its bonuses</b> on, only its runs start over, so its requirement drops back and its bonuses stay.</li>
+<li>An <b>artifact</b> is forgotten, with its level and copies.</li>
+</ul>
+<p>Under the list, a sentence says what the prestige keeps. Achievements are always kept, as are the player's statistics.</p>
+
+<h2 id="bonuses">Permanent bonuses</h2>
+<p>Each bonus is a value for each point, times every point the layer has ever paid out. Spending points in the shop doesn't lower it. The quick adds are +2% production a point, faster timers, cheaper purchases and better offline earnings, and a bonus can do anything a manager's effect can. The <b>After prestige</b> slider adds them up after any prestige.</p>
+<div class="warn"><p>Multiply uses the value times the points as the multiplier itself: 1.1 a point is x1.1 at one point and x11 at ten, and 0.5 a point is x0.5, a cut, until the player has two points. To add a percent for each point, pick <b>Add a percent to production</b>. The Studio warns when Multiply would cut production.</p></div>
+
+<h2 id="layers">Several layers</h2>
+<p>Add more entries for more layers: a season, then a migration, then an evolution, as in the Survival demo. A deeper layer usually reads the currency of the one below and resets it, with <b>Keeps its bonuses</b> on so the player doesn't lose what they built. A layer never resets itself.</p>
+
+<h2 id="shop">The prestige shop</h2>
+<p>A perk is an upgrade priced in a prestige currency with <b>Kept (a perk)</b> ticked on its Cost card, which ticks itself when you first price an upgrade in a prestige currency. Make perks in the Upgrades form, and use unlock conditions to lay them out: a <code>PrestigeCount</code> condition makes a perk wait for the layer's second or tenth run, and an <code>UpgradePurchased</code> condition makes it wait for another perk. A perk can be anything an upgrade can be; <b>Start each run with</b> makes a head start, such as 500 Gold or a generator at level 10 at the start of every run.</p>
+<p>Pick <b>Prestige shop</b> in the sidebar to see each layer's perks laid out. Rows are how many prestiges a perk waits for, a perk that needs another sits to its right with a line between them, and the footer says what all the perks cost and when a player can have them. Click a perk to open it, and <b>Back to the prestige shop</b> to return. The page only reads; you change perks in their forms.</p>
+<figure>
+<img loading="lazy" width="1280" height="440" src="images/prestige-shop.jpg" alt="The Kingdom's prestige shop: Royal Charter and Skilled Hands need no other perk, Old Roads and Royal Mint need perks to their left, and Dragon's Favour waits for the second Royal Rebirth">
+<figcaption>The Kingdom's five perks. Dragon's Favour waits for the second Royal Rebirth and three other perks.</figcaption>
+</figure>
+<div class="note"><p>The kit's shop sells every upgrade priced in the currency, perks or not; it marks the ones a prestige keeps. The Studio page lists the others under "Also bought with", since they aren't kept.</p></div>
+
+<h2 id="kit">In the game</h2>
+<p>The kit gives prestige a tab named after the layer (Royal Rebirth's tab is "Rebirth"), or the screen's <b>Prestige Title</b>. The panel shows what the next prestige pays, what it needs, the bonuses, what it resets and keeps, and a button that asks for a second tap before it resets the run. The shop follows. A toast says when a prestige is ready, and the tab shows "!".</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="960" src="images/prestige-kit.jpg" alt="The Orchard's Replant tab: +51 Golden Seeds, the bonuses after this prestige, what it resets, a green Replant button and the shop's three perks">
+<figcaption>The Orchard template's Replant tab, ready to pay 51 Golden Seeds.</figcaption>
+</figure>
+
+<h2 id="code">In code</h2>
+<pre><code>if (game.CanPrestige("REBIRTH"))
+{
+    double points = game.GetPrestigeReward("REBIRTH");  // what it would pay now
+    game.DoPrestige("REBIRTH");
+}
+double needs = game.GetPrestigeRequirement("REBIRTH");
+game.OnPrestiged += (layer, paid) =&gt; Debug.Log(layer + " paid " + paid);</code></pre>
+<p>Always prestige through <code>game.DoPrestige</code>: it also ends research and expeditions that the reset affects. See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="managers.html"><span>Previous</span>Managers</a>
+<a class="next" href="achievements.html"><span>Next</span>Achievements</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#how-a-prestige-works">How a prestige works</a><a href="#reward">Reward</a><a href="#requirement">Requirement</a><a href="#resets">Resets</a><a href="#bonuses">Permanent bonuses</a><a href="#layers">Several layers</a><a href="#shop">The prestige shop</a><a href="#kit">In the game</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

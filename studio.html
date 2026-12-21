@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Studio - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" class="on" aria-current="page" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>The Studio</h1>
+<p class="lead">The Idle Forge Studio is one window for a whole game. You pick a system or a page on the left, an entry in the middle and change it on the right. Every change is live and goes on Undo.</p>
+<h2 id="open-it">Open it</h2>
+<p>Choose <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Idle Forge Studio</span>. With no game open, it shows the start page, where you make a game, open one or bring in a 1.x game (see <a href="quick-start.html">Quick start</a>). The Studio remembers your last six games. Below 1000 pixels wide, the sidebar shows only its icons.</p>
+
+<h2 id="a-tour-of-the-window">A tour of the window</h2>
+<figure>
+<img loading="lazy" width="1280" height="900" src="images/studio-tour.jpg" alt="The Studio with numbered markers: 1 the game switcher, 2 the problems pill, 3 the Tools menu, 4 the sidebar, 5 the entry list, 6 the list's tools and 7 the form">
+<figcaption>The Kingdom demo open on its Lumber Mill. The numbers match the list below.</figcaption>
+</figure>
+<ol>
+<li><b>The game switcher</b> shows the open game and its folder. Its menu lists your recent games and has <b>New game...</b>, <b>Bring in a v1 game...</b>, <b>Open another game...</b>, <b>Fill this game from a folder...</b> and <b>Show the Game Data asset</b>.</li>
+<li><b>The problems pill</b> checks the whole game as you edit, a moment after you stop typing. It says "No problems in this game" or counts the errors and warnings. Click it for a menu of the problems, and pick one to go straight to it. See <a href="#problems">Problems</a>.</li>
+<li><b>The Tools menu</b> has <b>Export for an AI or a backup...</b>, <b>Import from JSON...</b>, <b>Save text for translation...</b>, <b>Export achievements for the stores...</b>, <b>Check the whole game (Validate)</b>, <b>Export constants for your scripts</b>, <b>Assign icons from a folder</b> and <b>Import from v1 (one database at a time)</b>, and links to these docs and to What's New.</li>
+<li><b>The sidebar.</b> The six systems are at the top: Resources, Generators, Upgrades, Managers, Achievements and Prestige, each with its count, or "none" when the game has no database for it. Below them are the pages that aren't lists of entries: the Unlock map, Tapping, Research, Expeditions, Artifacts, the Prestige shop, Live-ops and Balance.</li>
+<li><b>The entry list</b> shows the picked system's entries with their icon, name, code and up to two tags. A red or yellow mark on a row means it has a problem.</li>
+<li><b>The list's tools:</b> the Entries and Properties tabs, the search box, the tag filter, the sort order, and Add, Duplicate and Delete.</li>
+<li><b>The form</b> edits the picked entry. Its cards are described below.</li>
+</ol>
+
+<h2 id="the-entry-list">The entry list</h2>
+<h3>Find entries</h3>
+<p>Type in the search box to find entries by name or code. Every word you type must appear, and underscores count as spaces, so "food cart" finds <code>FOOD_CART</code>.</p>
+<figure>
+<img loading="lazy" width="820" height="330" src="images/studio-search.jpg" alt="The entry list after typing mine in the search box: Gold Mine and Iron Mine, with the count line saying 2 of 8 generators">
+<figcaption>"mine" finds the Gold Mine and the Iron Mine. The count line says how many of the system's entries are showing.</figcaption>
+</figure>
+<p>The tag filter has two drop-downs. The first picks what to filter by: your own categories (see <a href="#properties">Properties</a>), and also rarity for managers, hidden or shown for achievements, and research or not for upgrades. The second picks the value. The sort order is <b>Game order (drag to change)</b>, name or code from A to Z or Z to A, and for managers rarity in either direction.</p>
+
+<h3>Add, duplicate, delete and reorder</h3>
+<ul>
+<li><b>Add</b> puts a new entry after the selected one, named like "New Generator" with a code like <code>NEW_GENERATOR</code>. It clears the search and the filter, so you can see the new entry.</li>
+<li><b>Duplicate</b> (<kbd>Ctrl</kbd>+<kbd>D</kbd>) puts a copy right after the original, with " (Copy)" after its name and <code>_COPY</code> after its code.</li>
+<li><b>Delete</b> (the <kbd>Delete</kbd> key) removes the selected entries. If anything named them, the status line says how many references are now broken, and Undo brings them back.</li>
+<li><b>Drag</b> a row to change the game order. It works in Game order with no search or filter and one row selected. The game order is the order players see.</li>
+</ul>
+<p>To work on several entries at once, <kbd>Ctrl</kbd>+click to add or drop one, <kbd>Shift</kbd>+click to pick a run of them, <kbd>Ctrl</kbd>+<kbd>A</kbd> to pick every entry showing and <kbd>Esc</kbd> to let go. Duplicate and Delete then work on all of them, as one step that Undo takes back.</p>
+<figure>
+<img loading="lazy" width="1280" height="560" src="images/studio-select.jpg" alt="Three generators selected in the list, the buttons reading Duplicate 3 and Delete 3, and the form saying 3 generators selected">
+<figcaption>Three generators selected. The buttons say how many they'll work on.</figcaption>
+</figure>
+
+<h2 id="the-form">The form</h2>
+<p>The form shows the entry's icon, name and code, then its cards. Each card edits one part of the entry, and its title line sums that part up, so you can read a folded card without opening it. Click a card's title to fold or unfold it; the Studio remembers which cards you keep folded. The stripe on the left says what kind of card it is: blue for who it is, green for its numbers, purple for what it needs and how it shows, amber for rewards and grey for your own properties.</p>
+<ul>
+<li><b>Undo.</b> Every change goes on Unity's Undo, so <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes it back. Text and number fields save when you leave them.</li>
+<li><b>Codes.</b> Each entry has a code, such as <code>LUMBER_MILL</code>, that other entries and your scripts use to find it. The Studio keeps codes in capitals with underscores as you type. Changing a code doesn't change the entries that name it: the problems pill then shows each one, so you can fix them.</li>
+<li><b>Picking another entry.</b> Fields that name another entry, such as a cost's resource, open a list of the right kind of entries by name, with a search box when there are more than eight. A code that names nothing shows as "(missing)".</li>
+</ul>
+<p>Each system's cards are described on its own page: <a href="resources.html">Resources and numbers</a>, <a href="generators.html">Generators</a>, <a href="upgrades.html">Upgrades and the unlock map</a>, <a href="managers.html">Managers</a>, <a href="achievements.html">Achievements</a> and <a href="prestige.html">Prestige and the shop</a>.</p>
+
+<h2 id="problems">Problems</h2>
+<p>The Studio checks the whole game as you edit. An <b>error</b> is certainly wrong, such as a code that names nothing. A <b>warning</b> is very likely wrong, such as a resource that starts above its cap. Problems show in three places: the pill at the top, a mark on the entry's row, and a list at the top of the entry's form. Click a line in the form's list to go to the field, which opens the cards on the way and flashes the row.</p>
+<figure>
+<img loading="lazy" width="1280" height="700" src="images/studio-problems.jpg" alt="The Orchard with a cost that names APPLE instead of Apples: the pill says 1 error, Harvest Festival's row has a red mark, and its form starts with the line Cost 1 names the resource APPLE, which doesn't exist">
+<figcaption>A cost that names <code>APPLE</code>, a resource that doesn't exist. The pill, the row and the form all show it.</figcaption>
+</figure>
+<p>The checks go deeper than missing codes. They follow every unlock condition through the game, so a generator that needs more of a resource than its cap allows is reported as one that can never unlock, along with every upgrade that waits on it. They also catch costs that can never be paid, resources that nothing makes, supply chains that loop, and pages set up so that something does nothing. The <b>Validate</b> window (<span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Validate</span>) lists every problem in the project, and can write them to the Console.</p>
+
+<h2 id="properties">Properties</h2>
+<p>The <b>Properties</b> tab holds your game's own fields for the picked system. They show on every entry in a <b>Custom Properties</b> card, and your scripts read them by name. There are four kinds:</p>
+<ul>
+<li><b>Categories:</b> pick one choice from a list, such as a tier or an era. The entry list filters by them and shows the first two as tags.</li>
+<li><b>Flags:</b> on or off.</li>
+<li><b>Numbers:</b> with an optional range, which turns the field into a slider, and an option for whole numbers only.</li>
+<li><b>Texts:</b> a short name or a longer description.</li>
+</ul>
+<p>The <b>Start from a genre</b> card offers ready-made fields for six kinds of idle game: Classic Incremental, RPG Idle, Factory Tycoon, Prestige Heavy, Survival Idle and Gacha Collection. Generators also have <b>Fields for: Each generator</b> or <b>Each milestone</b>, so a milestone can have its own properties too. These fields are yours: the runtime doesn't read them, so they mean whatever your game's code makes them mean. <a href="scripting.html#properties">Scripting</a> shows how your code reads them.</p>
+<figure>
+<img loading="lazy" width="1280" height="760" src="images/studio-properties.jpg" alt="The Properties tab for the Kingdom's generators: two categories, Generator Type and Era, two flags, a number and a text">
+<figcaption>The Kingdom's generator properties. Era is the category that puts the "Stone Age" tag on rows.</figcaption>
+</figure>
+
+<h2 id="the-unlock-map-and-the-other-pages">The unlock map and the other pages</h2>
+<p>The pages below the systems each fill the whole window. The <b>Unlock map</b> shows what opens each upgrade and manager; it's described on <a href="upgrades.html#the-unlock-map">Upgrades and the unlock map</a>. The others have their own pages: <a href="tapping.html">Tapping</a>, <a href="research.html">Research</a>, <a href="expeditions.html">Expeditions</a>, <a href="artifacts.html">Artifacts</a>, <a href="prestige.html">Prestige and the shop</a>, <a href="live-ops.html">Live-ops</a> and <a href="balance.html">Balance</a>. When you open an entry from a page, the form offers a way back, such as <b>Back to the unlock map</b>.</p>
+
+<h2 id="in-the-inspector">In the Inspector</h2>
+<p>Select a database asset in the Project window and the Inspector shows the same forms, with ◀ and ▶ to step through the entries and a search to jump to one. The Inspector edits entries; adding, duplicating, deleting and reordering stay in the Studio, which <b>Open in Studio</b> opens. Selecting the Game Data asset shows its systems with <b>Open</b> and <b>Make</b> buttons, and its problems.</p>
+<figure class="narrow">
+<img loading="lazy" width="420" height="700" src="images/studio-inspector.jpg" alt="The Inspector showing the Kingdom's generator database: 8 generators, Open in Studio, the Entries and Properties tabs, the Lumber Mill picked and its Identity and Growth cards">
+<figcaption>The Kingdom's generator database in the Inspector.</figcaption>
+</figure>
+
+<h2 id="light-and-dark">Light and dark</h2>
+<p>The Studio follows the editor's theme, light or dark. The pictures in these docs use the dark theme.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="quick-start.html"><span>Previous</span>Quick start</a>
+<a class="next" href="resources.html"><span>Next</span>Resources and numbers</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#open-it">Open it</a><a href="#a-tour-of-the-window">A tour of the window</a><a href="#the-entry-list">The entry list</a><a href="#the-form">The form</a><a href="#problems">Problems</a><a href="#properties">Properties</a><a href="#the-unlock-map-and-the-other-pages">The unlock map and the other pages</a><a href="#in-the-inspector">In the Inspector</a><a href="#light-and-dark">Light and dark</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

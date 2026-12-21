@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrades and the unlock map - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" class="on" aria-current="page" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Upgrades and the unlock map</h1>
+<p class="lead">Upgrades are one-off or repeatable purchases that change the rules: double a generator, cut costs, automate a building, give a head start. The unlock map shows when each one opens up, across the whole game.</p>
+<h2 id="the-upgrade-form">The upgrade form</h2>
+<p>Pick <b>Upgrades</b> in the Studio's sidebar and an entry in the list. The form has five cards: <b>Identity</b>, <b>Effect</b>, <b>Cost</b>, <b>Unlock Conditions</b> and, if you've added fields, <b>Custom Properties</b>. A line under the Effect and Cost cards says in words what the upgrade does and how it's bought, so you can check it reads the way you meant.</p>
+<figure>
+<img loading="lazy" width="1280" height="1150" src="images/upgrades-form.jpg" alt="The Kingdom demo's Peasant Rally upgrade: Effect multiplies Peasant Hut's production by 2, Cost is 100 Gold once and bought at once, and it unlocks when the Peasant Hut reaches level 10">
+<figcaption>Peasant Rally in the Kingdom demo: x2 Peasant Hut, 100 Gold, once, after the Peasant Hut reaches level 10.</figcaption>
+</figure>
+
+<h2 id="effects">Effects</h2>
+<p>The <b>Quick start</b> buttons fill in the common upgrades in one click: <b>Double production</b>, <b>+50% output</b>, <b>+100 flat</b>, <b>Automate</b>, <b>Unlock</b>, <b>Grant a resource</b> and <b>Head start</b>. Or set it yourself with <b>Does</b>, <b>Works on</b> and a value:</p>
+<div class="tw"><table>
+<tr><th>Does</th><th>What it does</th></tr>
+<tr><td><b>Multiply production</b></td><td>x2 doubles what it works on.</td></tr>
+<tr><td><b>Add a percent to production</b></td><td>+50% adds half again.</td></tr>
+<tr><td><b>Add a flat amount to production</b></td><td>Adds to the base amount, before percents and multipliers.</td></tr>
+<tr><td><b>Speed up a timer</b></td><td>Makes timer generators, or research, finish sooner.</td></tr>
+<tr><td><b>Cut costs</b></td><td>Takes a percent off prices. All cost cuts together stop at 95% off.</td></tr>
+<tr><td><b>Boost offline earnings</b></td><td>Raises what the player earns while away.</td></tr>
+<tr><td><b>Give a resource</b></td><td>Pays an amount each time it's bought.</td></tr>
+<tr><td><b>Automate a generator</b></td><td>Hands a generator to the auto-buyer, which buys its levels and collects its batches.</td></tr>
+<tr><td><b>Unlock something</b></td><td>Opens a generator, a resource, an upgrade or a manager early.</td></tr>
+<tr><td><b>Start each run with</b></td><td>After every prestige, the player starts with this many generator levels or this much of a resource.</td></tr>
+</table></div>
+<p><b>Works on</b> offers only the targets that make sense for the effect: a generator, a resource's generators, every generator, taps, research, prestige points, a manager or every purchase. A production bonus on taps makes taps pay more; see <a href="tapping.html">Tapping</a>. Bonuses from every source add up the same way, described in <a href="generators.html#bonuses">How bonuses add up</a>.</p>
+
+<h2 id="cost">Cost and buying</h2>
+<ul>
+<li><b>Can be bought</b> is how many times: 1 means once, 0 means no limit. The presets are Once, Up to 5, Up to 10 and No limit.</li>
+<li>Costs work like a generator's, with the growth named for what it does across purchases: <b>Never</b>, <b>Adds</b>, <b>Multiplies</b>, <b>With a power</b> and <b>Slowly (log)</b>. See <a href="generators.html#cost">Generators</a> for the formulas.</li>
+<li><b>Research time</b> turns the purchase into research: the player pays, then waits. 0 means it's bought at once; the presets go from 1 minute to 8 hours. See <a href="research.html">Research</a>.</li>
+<li><b>On prestige: Kept (a perk)</b> keeps the upgrade through every prestige. Otherwise a prestige that resets upgrades resets this one.</li>
+</ul>
+<p>A repeatable upgrade's value adds up with each purchase: x2 bought three times is x6, not x8. The <b>Bought</b> slider on a repeatable upgrade shows what any number of purchases adds up to. For a bonus that compounds, use a repeating generator milestone instead.</p>
+<div class="tip"><p>A classic idle game gives each generator a few x2 upgrades that open as it levels up, plus a handful of game-wide ones. The <b>Idle Orchard</b> starter template gives each generator two, at levels 10 and 40; see <a href="templates.html">Templates</a>.</p></div>
+
+<h2 id="unlocks">Unlock conditions</h2>
+<p>Upgrades use the same unlock conditions as generators, described in <a href="generators.html#unlocks">Generators</a>. An upgrade with no conditions shows from the start. Most wait for a generator level ("Peasant Hut's level is at least 10"), another upgrade or a prestige.</p>
+
+<h2 id="the-unlock-map">The unlock map</h2>
+<p>A game with dozens of upgrades is hard to read one form at a time. Pick <b>Unlock map</b> in the sidebar to see them all laid out by when they open.</p>
+<figure>
+<img loading="lazy" width="1280" height="820" src="images/upgrades-map.jpg" alt="The unlock map for the Kingdom demo: a column for each generator, rows for levels 1, 5, 10, 15 and 25, upgrade cards in the cells, and the details of the Scholars' Hall card on the right">
+<figcaption>The Kingdom's unlock map, with Scholars' Hall picked. The right side says what it waits for, what it does and what it costs.</figcaption>
+</figure>
+<ul>
+<li>There's a column for each generator, headed by what opens the generator itself, and rows for levels. An upgrade sits in the column and row of the generator level it waits for.</li>
+<li>Two lanes on the right hold the rest: <b>Whole game</b> for upgrades that wait on totals or other things, and <b>After a prestige</b> for those that wait on a prestige.</li>
+<li>The <b>Upgrades</b>, <b>Managers</b> and <b>Milestones</b> boxes choose what shows. <b>Find</b> fades every card that doesn't match.</li>
+<li>Hover a card to draw lines to everything else it waits for. Click it to see its details on the right: what it <b>waits for</b>, what it <b>does</b>, what it <b>costs</b> and what <b>players read</b>.</li>
+<li>Double-click a card, or press <b>Open the upgrade</b>, to edit it. <b>Back to the unlock map</b> brings you back to the same place.</li>
+</ul>
+<p>The map only reads: change an upgrade's conditions in its form and the map follows. Gaps show where the game has nothing new for a while, and crowded rows show where it gives too much at once.</p>
+<div class="note"><p>Upgrades bought with a prestige currency have their own view, laid out by prestige instead of by level: the <a href="prestige.html">Prestige shop</a>.</p></div>
+
+<h2 id="code">In code</h2>
+<pre><code>if (game.IsUpgradeAvailable("PEASANT_BOOST")
+    &amp;&amp; game.CanAffordUpgrade("PEASANT_BOOST"))
+    // starts research instead when it has a research time
+    game.BuyUpgrade("PEASANT_BOOST");
+int open = game.CountUpgradesToBuy();    // for a badge on the upgrades tab</code></pre>
+<p>The kit's upgrade list does all of this for you. See <a href="scripting.html">Scripting</a> for the rest.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="generators.html"><span>Previous</span>Generators</a>
+<a class="next" href="managers.html"><span>Next</span>Managers</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#the-upgrade-form">The upgrade form</a><a href="#effects">Effects</a><a href="#cost">Cost and buying</a><a href="#unlocks">Unlock conditions</a><a href="#the-unlock-map">The unlock map</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

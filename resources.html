@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources and numbers - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" class="on" aria-current="page" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Resources and numbers</h1>
+<p class="lead">Resources are what a game counts: coins, wood, gems, prestige points. This page covers the resource form, caps, and how the toolkit holds and writes numbers far past what a float can.</p>
+<h2 id="the-resource-form">The resource form</h2>
+<p>Pick <b>Resources</b> in the Studio's sidebar and an entry in the list. The form has four cards.</p>
+<figure>
+<img loading="lazy" width="1280" height="960" src="images/resources-food.jpg" alt="The Survival demo's Food resource: Identity, Amounts starting at 50 with a cap of 200, Near the Cap set to Hard, How It Shows set to Full with a preview line, and Custom Properties">
+<figcaption>Food in the Survival demo. It starts at 50, stops at 200 and shows its amount in full.</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>Card</th><th>What it sets</th></tr>
+<tr><td><b>Identity</b></td><td>The name players read, the code that costs and scripts use (such as <code>GOLD</code>), a description and an icon.</td></tr>
+<tr><td><b>Amounts</b></td><td><b>Starting amount</b> is what a new game starts with. <b>Cap</b> is the most it can hold; 0 means no cap. A resource that starts above its cap gets a warning.</td></tr>
+<tr><td><b>Near the Cap</b></td><td>What happens to production as the resource fills up. See <a href="#caps">Caps</a>.</td></tr>
+<tr><td><b>How It Shows</b></td><td>This resource's <b>Number format</b>, <b>Decimals</b> and <b>Colour</b>. The preview line writes four sample numbers the way players will see them.</td></tr>
+</table></div>
+<p>If you've added your own fields on the Properties tab, a <b>Custom Properties</b> card follows (see <a href="studio.html#properties">The Studio</a>). Resources have no built-in "hidden" or "premium" setting: the demos use custom flags such as <b>Is Hidden At Start</b> for that, which their kit screens read.</p>
+
+<h2 id="caps">Caps</h2>
+<p>A cap is a ceiling. The <b>Near the Cap</b> card chooses how production behaves on the way up to it:</p>
+<div class="tw"><table>
+<tr><th>Mode</th><th>What happens</th></tr>
+<tr><td><b>Hard</b> (the default)</td><td>Full production until the cap, then none.</td></tr>
+<tr><td><b>Flat</b></td><td>Full production until the resource is a set share full (<b>Slows from</b>, 0.8 to start with), then a lower speed (<b>To</b>, 0.5), and nothing at the cap.</td></tr>
+<tr><td><b>Curve</b></td><td>You draw it: across is how full the resource is, up is how fast it still grows.</td></tr>
+<tr><td><b>Step</b></td><td>A list of steps, each a fill share and a speed. Production runs at full speed until the first step.</td></tr>
+<tr><td><b>None</b></td><td>The cap is ignored and the resource grows for ever. The cap still shows, as "500/1000", which suits a soft goal.</td></tr>
+</table></div>
+<p>In every mode but None, the amount itself never goes past the cap. A cap matters for unlocks too: if a generator waits for more of a resource than its cap allows, the Studio reports that it can never unlock.</p>
+<div class="tip"><p>Caps give the player a reason to spend, and to come back before storage fills. Survival uses them for food and water; a classic clicker usually leaves its main currency uncapped.</p></div>
+
+<h2 id="big-numbers">Big numbers</h2>
+<p>Idle games outgrow every built-in number type. The toolkit counts with <code>IdleNumber</code>, which holds a value as a mantissa and an exponent, so it reaches about 10 to the power of 9 quintillion. Below 1e300 it is an ordinary <code>double</code>, so everyday sums are exact and fast. Precision is a double's, 15 to 16 significant digits, which is plenty for numbers players read.</p>
+<ul>
+<li>A <code>double</code> turns into an <code>IdleNumber</code> on its own. Going back is explicit, with <code>(double)n</code> or <code>n.ToDouble()</code>, because a value past 1.8e308 becomes infinity as a double.</li>
+<li><code>IdleNumber</code> has the usual operators and comparisons, and <code>Pow</code>, <code>Sqrt</code>, <code>Log10</code>, <code>Floor</code>, <code>Max</code>, <code>Min</code> and <code>TryParse</code> (which reads "1.5e400").</li>
+<li>The resource pool keeps every amount as an <code>IdleNumber</code>. Read one with <code>game.ResourcePool.GetAmountBig("GOLD")</code> and change it with <code>Add</code>, <code>Remove</code>, <code>SetAmount</code> and <code>TrySpend</code>. See <a href="scripting.html">Scripting</a> for more.</li>
+</ul>
+<p>A resource's starting amount and cap are plain doubles, since nobody types a cap past 1e308.</p>
+
+<h2 id="number-formats">Number formats</h2>
+<p>There are five ways to write a number:</p>
+<div class="tw"><table>
+<tr><th>Format</th><th>1,500,000 shows as</th><th>Notes</th></tr>
+<tr><td><b>Short</b></td><td>1.50M</td><td>K, M, B, T, Qa and on to 1e153, then scientific.</td></tr>
+<tr><td><b>Scientific</b></td><td>1.50e6</td><td></td></tr>
+<tr><td><b>Engineering</b></td><td>1.50x10^6</td><td>The exponent is always a multiple of 3.</td></tr>
+<tr><td><b>Full</b></td><td>1,500,000</td><td>Every digit, up to 1e15, then scientific.</td></tr>
+<tr><td><b>Letters</b></td><td>1.50M</td><td>K, M, B, T, then aa to zz, then aaa, with no end.</td></tr>
+</table></div>
+<p>Numbers round the way players expect: 999,950 shows as "1.00M", never "1000.00K". The output never depends on the device's language settings.</p>
+
+<h3>Where you choose it</h3>
+<p>The game-wide format lives on the <b>UI Theme</b> asset, under <b>Numbers</b>: the <b>Number Format</b> (Short to start with), the <b>Precision</b> (decimals, 2 to start with) and the <b>Number Words</b>. Every demo has a theme; make your own with <span class="path">Create &gt; Simple Idle Forge &gt; UI Theme</span>. A resource can override the theme on its <b>How It Shows</b> card: a format other than Short, or decimals other than 0, wins for that resource. Food above uses Full, because a survival player wants to see 187, not 187.00.</p>
+<p>The theme also tidies two cases: in the Short format, numbers below 1,000 lose trailing zeros (12.5, not 12.50), and prices round up, so a button never shows a price the player seems to have but can't pay.</p>
+
+<h3>Number words for other languages</h3>
+<p>A <b>Number Words</b> asset holds the suffixes and the decimal and thousands marks. Five come in the <b>Number Words</b> folder:</p>
+<ul>
+<li><b>English:</b> K, M, B, T, Qa and on, in groups of three digits.</li>
+<li><b>German:</b> Tsd., Mio. and on, with a decimal comma and a thousands point.</li>
+<li><b>Japanese</b> (万, 億), <b>Korean</b> (만, 억) and <b>Chinese</b> (万, 亿), in groups of four digits.</li>
+</ul>
+<p>Put one in the theme's Number Words slot, or leave it empty for English, and swap it when the player changes language. Japanese, Korean and Chinese need a font that has those characters. Make your own with <span class="path">Create &gt; Simple Idle Forge &gt; Number Words</span>. See <a href="text.html">Text and languages</a> for the rest of translation.</p>
+
+<h3>In code</h3>
+<pre><code>// The theme's way, with the resource's own format if it has one.
+var amount = game.ResourcePool.GetAmountBig("GOLD");
+string gold = theme.Format(amount, game, "GOLD");
+
+// Or any format directly: these give 1.50M, 1.50e6, 1.50K/s and 3m 20s.
+string a = IdleNumberFormatter.Format(1.5e6);
+string b = IdleNumberFormatter.Format(1.5e6, IdleNumberFormat.Scientific);
+string c = IdleNumberFormatter.FormatRate(1500);
+string d = IdleNumberFormatter.FormatTime(200);</code></pre>
+
+<h2 id="resources-and-prestige">Resources and prestige</h2>
+<p>A prestige layer's reset rules say which resources go back to what amount, so a reset can keep some and clear others. A new layer starts with rules that reset every resource, generator and upgrade. A rule for all resources still keeps every prestige currency; only a rule that names a currency resets it. See <a href="prestige.html">Prestige and the shop</a>.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="studio.html"><span>Previous</span>The Studio</a>
+<a class="next" href="generators.html"><span>Next</span>Generators</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#the-resource-form">The resource form</a><a href="#caps">Caps</a><a href="#big-numbers">Big numbers</a><a href="#number-formats">Number formats</a><a href="#resources-and-prestige">Resources and prestige</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

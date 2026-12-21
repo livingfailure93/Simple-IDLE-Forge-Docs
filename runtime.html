@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The game at runtime - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" class="on" aria-current="page" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">In your scene</p>
+<h1>The game at runtime</h1>
+<p class="lead">One component, Idle Game, runs a whole game from its Game Data: production, buying, bonuses, unlocks, prestige, saves and time away. Your scripts and the UI kit read it and call it.</p>
+<h2 id="component">The Idle Game component</h2>
+<p>A new game made in the Studio comes with a scene that already has one. To add it yourself, put <span class="path">Add Component &gt; Simple Idle Forge &gt; Idle Game</span> on any GameObject and drag your Game Data asset into its <b>Game Data</b> field. Press Play and the game runs, even with no UI at all.</p>
+<p>Its fields, in the Inspector:</p>
+<ul>
+<li><b>Game Data</b> is the game to run: the asset the Studio edits. <b>Extra Databases</b> adds more databases to run with it, such as ones made by version 1.x.</li>
+<li><b>Tick In Update</b> runs the game every frame. Turn it off to call <code>Tick(seconds)</code> yourself, for a game that pauses or runs faster.</li>
+<li><b>Timers Collect Themselves</b> collects a timer generator's finished cycle on its own. Turn it off for a game where the player taps to collect.</li>
+<li><b>Automate Buys Levels</b> lets Automate upgrades and automating managers buy their generator's levels.</li>
+<li><b>Check Interval</b> is how often unlock conditions, achievements and prestige are checked, 0.2 seconds unless you change it.</li>
+<li>The <b>Saving</b> and <b>Offline</b> fields are on <a href="saves.html">Saves and offline progress</a>.</li>
+<li>The <b>Hooks</b> fields take your own scripts: the <a href="ads-and-purchases.html">Ad and Purchase Handlers</a>, the <a href="stores-and-phones.html">Achievement Platform and Reminder Handler</a>, the <a href="live-ops.html#clock">Time Source</a> and the <a href="text.html">Text Source</a>. A hook left empty uses a script of that kind on the same GameObject, if there is one.</li>
+</ul>
+
+<h2 id="each-frame">What happens each frame</h2>
+<p>The game builds everything in <code>Awake</code> and loads its save in <code>Start</code>, so a script of yours that listens to <code>OnLoaded</code> in its own <code>Awake</code> hears it. Then, each frame or each <code>Tick</code>, it runs in this order:</p>
+<ol class="steps">
+<li>Boosts count down.</li>
+<li>Generators produce, and timers collect where they do so by themselves.</li>
+<li>Automation buys what is automated.</li>
+<li>Play time is counted.</li>
+<li>Every Check Interval, unlock conditions, achievements (paying their rewards) and prestige are checked.</li>
+</ol>
+<p>Research, expeditions, the clock, daily gifts, challenges and events move on with it. Conditions are read the same way everywhere, so "Gold Mine at level 10" means the same thing to an upgrade, an achievement and a challenge.</p>
+
+<h2 id="reading">Reading the game</h2>
+<p>Everything the game knows hangs off the component. The parts you'll use most:</p>
+<pre><code>var game = FindFirstObjectByType&lt;IdleGame&gt;();
+IdleNumber gold = game.ResourcePool.GetAmountBig("GOLD");
+IdleNumber perSecond = game.GetIncome("GOLD");
+int level = game.Generators.GetLevel("GOLD_MINE");
+bool owned = game.Upgrades.IsPurchased("PICKAXE");
+bool open = game.IsUnlocked(IdleTargetType.Generator, "DRAGON_LAIR");
+double points = game.GetPrestigeReward("REBIRTH");</code></pre>
+<p>The other parts are <code>game.Managers</code>, <code>game.Achievements</code>, <code>game.Prestige</code>, <code>game.Buffs</code> (boosts) and <code>game.Statistics</code>, and for 2.0's systems <code>game.Tapping</code>, <code>game.Research</code>, <code>game.Expeditions</code>, <code>game.Artifacts</code>, <code>game.Clock</code>, <code>game.DailyGifts</code>, <code>game.Challenges</code>, <code>game.Events</code>, <code>game.Ads</code> and <code>game.Products</code>. Numbers come as <code>IdleNumber</code>, which goes far past what a <code>double</code> can hold; see <a href="resources.html">Resources and numbers</a>.</p>
+<div class="tip">Typing codes as strings invites typos. <span class="path">Tools &gt; Export constants for your scripts</span> in the Studio writes a C# file with every code as a constant, so the compiler catches a wrong one.</div>
+
+<h2 id="doing">Doing things</h2>
+<p>Each action checks its own rules and does nothing when it can't happen, so a button can call it without checking first. Most return whether it happened:</p>
+<pre><code>game.BuyGenerator("GOLD_MINE");                     // one level
+game.BuyGenerator("GOLD_MINE", IdleBuyAmount.Max);  // all it can
+game.BuyUpgrade("PICKAXE");
+game.HireManager("FOREMAN");
+game.Tap();
+game.CollectTimer("BAKERY");
+if (game.CanPrestige("REBIRTH")) game.DoPrestige("REBIRTH");</code></pre>
+<p>Each system's own page has its actions in its <b>In code</b> section. To set the game back to its start, <code>Restart()</code> starts over from the data and keeps the save, and <code>ResetProgress()</code> deletes the save and starts over, for a "new game" button.</p>
+
+<h2 id="events">Events</h2>
+<p>The game raises an event for everything that happens, all from the component, so your sounds, effects and analytics listen in one place:</p>
+<pre><code>game.OnGeneratorLevelChanged += (code, level) =&gt; PlayClick();
+game.OnUpgradeBought += (code, count) =&gt; Debug.Log(code);
+game.OnAchievementEarned += (code, times) =&gt; ShowConfetti();
+game.OnPrestigeAvailable += layer =&gt; PulseRebirthTab();
+game.OnUnlocked += (type, code) =&gt; Debug.Log(type + " " + code);
+game.OnOfflineProgress += report =&gt; ShowMyWelcome(report);</code></pre>
+<p>Others cover milestones, managers, prestige, automation, saving and loading, taps, research, expeditions, artifacts, the new day and week, gifts, challenges, events, ads and purchases. In your own scripts, listen in <code>OnEnable</code> and stop in <code>OnDisable</code> with named methods, as with any C# event; the lines above use lambdas only to stay short.</p>
+
+<h2 id="debug">Testing in play</h2>
+<p>The UI kit's debug panel tests a game in the Editor or on a phone. A small <b>DEBUG</b> button in the corner opens it, with buttons to play time forward, spend time away (Welcome Back opens, and the calendar moves on too), jump to the next day or week, speed the game up, add resources, reset today's ads, forget purchases and leave the game to see the reminders it would plan. It switches itself off in release builds, so it can stay in the scene.</p>
+<figure class="phone">
+<img loading="lazy" width="540" height="960" src="images/runtime-debug.jpg" alt="The debug panel over the Kingdom demo: time buttons such as plus 1 hour, Away 8 hours and Next day, game speed, ads and purchases, the reminders it would send, and each resource with buttons to add to it">
+<figcaption>The debug panel over the Kingdom demo.</figcaption>
+</figure>
+<p>Every button calls a public method, so a test or a tool of yours can do the same. <code>game.ApplyOfflineTime(seconds)</code> pays time away as a returning player gets it, and <code>game.Tick(seconds)</code> plays time forward.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="balance.html"><span>Previous</span>Balance</a>
+<a class="next" href="saves.html"><span>Next</span>Saves and offline progress</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#component">The Idle Game component</a><a href="#each-frame">What happens each frame</a><a href="#reading">Reading the game</a><a href="#doing">Doing things</a><a href="#events">Events</a><a href="#debug">Testing in play</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

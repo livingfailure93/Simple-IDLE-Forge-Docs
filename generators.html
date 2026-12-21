@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generators - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" class="on" aria-current="page" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Generators</h1>
+<p class="lead">Generators are the buildings, workers and machines that make resources. The player buys levels, each level makes more, and each level costs more than the last. This page covers every card of the generator form and what the runtime does with it.</p>
+<h2 id="the-generator-form">The generator form</h2>
+<p>Pick <b>Generators</b> in the Studio's sidebar and an entry in the list. The form has eight cards, from top to bottom:</p>
+<div class="tw"><table>
+<tr><th>Card</th><th>What it sets</th></tr>
+<tr><td><b>Identity</b></td><td>The name, the code (such as <code>LUMBER_MILL</code>), a description and an icon.</td></tr>
+<tr><td><b>Growth</b></td><td>Nothing: it's a chart and a table of what the other cards add up to. See <a href="#growth">Growth</a>.</td></tr>
+<tr><td><b>Production</b></td><td>What it makes, and whether it makes it every second or in batches.</td></tr>
+<tr><td><b>Takes In</b></td><td>What it uses up while it works, for supply chains.</td></tr>
+<tr><td><b>Cost</b></td><td>What a level costs and how fast the price grows, and an optional level limit.</td></tr>
+<tr><td><b>Unlock Conditions</b></td><td>What the player needs before they can buy it.</td></tr>
+<tr><td><b>Milestones</b></td><td>Bonuses at set levels, such as double production at level 25.</td></tr>
+<tr><td><b>Custom Properties</b></td><td>Your own fields, if you've added any (see <a href="studio.html#properties">The Studio</a>).</td></tr>
+</table></div>
+<p>Each card's title line sums it up, such as "Makes 30 Money every 3 s for each level", so a folded form still reads as a description of the generator.</p>
+
+<h2 id="production">Production</h2>
+<p>A generator makes one or more resources. Each output is an amount for each level, so a generator at level 10 makes ten times what one level makes, before bonuses. Use <b>Add another output</b> for a generator that makes two things. There are two modes:</p>
+<ul>
+<li><b>Continuous</b> pays its amount every second, a little each frame. Most generators work like this.</li>
+<li><b>Timer</b> works in batches: it pays its amount when its <b>Interval</b> is up, then starts again. The presets are 5 s, 15 s, 30 s and 1 min, and you can type any length. Speed bonuses shorten the interval, down to half a second at least.</li>
+</ul>
+<figure>
+<img loading="lazy" width="1280" height="900" src="images/generators-timer.jpg" alt="The Idle CEO demo's Coffee Stand: Production set to Timer with an interval of 3 seconds and 30 Money per batch for each level">
+<figcaption>The Coffee Stand in the Idle CEO demo pays 30 Money every 3 seconds for each level.</figcaption>
+</figure>
+<p>A finished timer waits for the player to collect it, unless something collects it for them. That happens when the game's <b>Timers Collect Themselves</b> setting is on (it is, unless you turn it off on the <code>IdleGame</code> component), when the auto-buyer handles the generator, or when a manager runs it (see <a href="managers.html">Managers</a>). A game where the player taps each business to collect, like the Idle CEO demo, turns the setting off.</p>
+
+<h2 id="takes-in">Takes In: supply chains</h2>
+<p>A generator can use up other resources while it works: a foundry takes in ore and power and makes steel. Add what it uses with <b>Add what it takes in</b>, as an amount for each level, a second or a batch to match its mode.</p>
+<figure>
+<img loading="lazy" width="1280" height="820" src="images/generators-takes-in.jpg" alt="The Factory demo's Steel Foundry: a Timer making 2.4 Steel every 8 seconds, and a Takes In card with 10 Iron Ore and 4 Power per batch for each level">
+<figcaption>The Steel Foundry in the Factory demo takes in Iron Ore and Power and makes Steel.</figcaption>
+</figure>
+<ul>
+<li>When there's not enough of what it takes in, a Continuous generator slows to the share it can get, and a Timer's batch pays that share.</li>
+<li>Upgrades and other bonuses make a generator produce more without using more, so they double what it makes, not what it takes in.</li>
+<li>Each frame, generators that take nothing in run first and the others follow in chain order, so a foundry sees the ore the mine made that frame.</li>
+</ul>
+<p>The Studio warns about a chain that loops back on itself, an amount that can't work and a resource that nothing makes. The <a href="balance.html">Balance</a> page shows how a chain runs over a whole game.</p>
+
+<h2 id="cost">Cost</h2>
+<p>Each cost has a resource (<b>Paid in</b>), a <b>First level costs</b> amount and a <b>Growth</b>: how the price changes from level to level. With <i>n</i> levels owned and a growth factor <i>f</i>, the next level costs:</p>
+<div class="tw"><table>
+<tr><th>Growth</th><th>Next level costs</th><th>Presets</th></tr>
+<tr><td><b>Exponential</b></td><td>first cost × <i>f</i><sup><i>n</i></sup></td><td>Gentle 1.07, Standard 1.15, Steep 1.30, Aggressive 1.50</td></tr>
+<tr><td><b>Linear</b></td><td>first cost + <i>n</i> × <i>f</i></td><td>+10 a level, +first cost a level</td></tr>
+<tr><td><b>Polynomial</b></td><td>first cost × max(1, <i>n</i>)<sup><i>f</i></sup></td><td>Squared, Power 1.5, Cubed</td></tr>
+<tr><td><b>Logarithmic</b></td><td>first cost × (1 + <i>f</i> × ln(<i>n</i> + 1))</td><td>Gentle x1, Standard x2, Steep x5</td></tr>
+<tr><td><b>None</b></td><td>first cost, always</td><td>Flat price</td></tr>
+</table></div>
+<p>Exponential at 1.15 is the classic idle-game curve: each level costs 15% more than the last, while each level adds the same production, so every generator slows down until a milestone or an upgrade picks it up. Use <b>Check level</b> to read what one level costs and what all the levels up to it cost in total.</p>
+<ul>
+<li>A generator can have several costs. Costs in the same resource add together.</li>
+<li><b>Level limit</b> caps how many levels can be bought. 0 means no limit.</li>
+<li>Bonuses that cut costs add together, up to 95% off at most.</li>
+<li>A generator with no cost at all is free: the player buys it one level at a time.</li>
+</ul>
+
+<h2 id="growth">Growth</h2>
+<p>The <b>Growth</b> card draws what this generator does as it levels up, from level 1 to <b>Up to Level</b>. The solid line is the price of the next level and the dashed line is what it earns a second; both use a log scale, since idle numbers grow too fast for a straight one. Upright lines mark milestones: dashed for one-off milestones and dotted for repeating ones. Below the chart, a table gives the price, the earnings and how long a level takes to pay for itself at a few levels along the way.</p>
+<p>The chart counts this generator and its own milestones only. Upgrades, managers, prestige and other generators' milestones aren't in it, and a timer's earnings are its average a second. For the whole game played through, use <a href="balance.html">Balance</a>.</p>
+
+<h2 id="unlocks">Unlock conditions</h2>
+<p>A generator with no conditions can be bought from the start. Each condition you add must hold before it unlocks, and once unlocked it stays unlocked. A condition reads as a sentence, such as "Food Cart's level is at least 25".</p>
+<figure>
+<img loading="lazy" width="1280" height="700" src="images/generators-conditions.jpg" alt="The Coffee Stand's Unlock Conditions card with one condition: Food Cart's level is at least 25">
+<figcaption>The Coffee Stand unlocks when the Food Cart reaches level 25.</figcaption>
+</figure>
+<p>A condition has three parts: <b>Check</b> (what to look at), <b>Which</b> (the entry, where there is one) and <b>Must be</b> (a comparison and a number). The comparisons are exactly, not, more than, less than, at least and at most. The things a condition can check are:</p>
+<div class="tw"><table>
+<tr><th>Check</th><th>What it reads</th></tr>
+<tr><td><code>ResourceAmount</code></td><td>How much of a resource the player holds now.</td></tr>
+<tr><td><code>GeneratorLevel</code></td><td>One generator's level.</td></tr>
+<tr><td><code>TotalGenerators</code></td><td>The levels of every generator added up.</td></tr>
+<tr><td><code>UpgradePurchased</code></td><td>Whether an upgrade has been bought.</td></tr>
+<tr><td><code>PrestigeCount</code></td><td>How many times a prestige layer has been done; with no layer picked, all layers added up.</td></tr>
+<tr><td><code>TotalProduction</code></td><td>How much of a resource the game makes a second now.</td></tr>
+<tr><td><code>MilestoneCompleted</code></td><td>Whether an achievement has been earned.</td></tr>
+<tr><td><code>HeroLevel</code>, <code>HeroAcquired</code>, <code>TotalHeroes</code></td><td>One manager's level, whether the player has a manager, and how many they have.</td></tr>
+<tr><td><code>TotalTaps</code></td><td>How many times the player has tapped (the auto-tapper doesn't count).</td></tr>
+<tr><td><code>ChallengesCompleted</code>, <code>GiftsClaimed</code>, <code>GiftStreak</code></td><td>Live-ops progress: challenges done, daily gifts claimed and the current gift streak.</td></tr>
+</table></div>
+<p>The same conditions unlock upgrades, managers and achievements. The Studio follows them through the whole game, so a generator that waits for something that can never happen, such as more of a resource than its cap, is reported as a problem.</p>
+
+<h2 id="milestones">Milestones</h2>
+<p>A milestone is a bonus that starts when the generator reaches a level, and stays. They give the long climb its rhythm: costs grow every level, and every so often a milestone doubles the payoff.</p>
+<figure>
+<img loading="lazy" width="1280" height="1300" src="images/generators-milestones.jpg" alt="The Kingdom demo's Peasant Hut with five milestones: levels 25, 50, 100 and 200, and a repeating one from level 300 every 100 levels, open to show its fields">
+<figcaption>The Peasant Hut's milestones in the Kingdom demo. The last repeats every 100 levels from level 300.</figcaption>
+</figure>
+<ul>
+<li><b>At level</b> is when it starts. <b>Repeat every</b> makes it happen again every so many levels after that (0 means once), and <b>Up to level</b> stops the repeats (0 means for ever).</li>
+<li><b>Bonus</b> is the kind and the amount: <b>Multiply</b>, <b>Add flat</b>, <b>Add percent</b> or <b>Speed</b> (a timer runs faster).</li>
+<li><b>Applies to</b> is this generator unless you pick another generator, so a late building can boost an early one, or a resource, which boosts everything that makes it.</li>
+<li><b>Shown to players</b> is the line the game's screens show for it.</li>
+</ul>
+<p>A repeating Multiply compounds: x2 every 100 levels from level 300 is x4 by level 400 and x32 by level 700. The milestone's title line works that out for you.</p>
+<div class="tip"><p>To give every generator the same ladder, set it up on one and press <b>Give every generator these milestones...</b> under its milestones. One Undo puts the others back.</p></div>
+<p>The extra fields on the open milestone in the picture (Milestone Tier, Show Notification and Bonus Display Text) are the Kingdom's own properties. Pick <b>Fields for: Each milestone</b> on the Properties tab to give your milestones their own.</p>
+
+<h2 id="bonuses">How bonuses add up</h2>
+<p>Milestones, upgrades, managers, prestige perks, artifacts and achievements can all boost a generator. The runtime puts them together the same way every time:</p>
+<pre><code>production = (base + every flat bonus)
+           × (1 + every percent bonus)
+           × each multiplier in turn</code></pre>
+<p>So two +50% bonuses make +100%, while two x2 bonuses make x4. Speed bonuses add together too: a timer runs at 1 plus the sum of its speed bonuses times its normal speed.</p>
+
+<h2 id="buying">Buying in the game</h2>
+<p>The kit's buy bar offers x1, x10, x100 and Max, and can also offer Next, which buys up to the next milestone. From your own code:</p>
+<pre><code>game.BuyGenerator("LUMBER_MILL");                         // one level
+game.BuyGenerator("LUMBER_MILL", 10);  // ten levels, if all can be paid for
+// as many as the player can pay for
+game.BuyGenerator("LUMBER_MILL", IdleBuyAmount.Max);
+int n = game.GetBuyCount("LUMBER_MILL", IdleBuyAmount.NextMilestone);
+IdleNumber price = game.GetGeneratorCost("LUMBER_MILL", "GOLD", n);
+game.CollectTimer("COFFEE_STAND");  // collect a finished batch</code></pre>
+<p>The game raises <code>OnGeneratorLevelChanged</code>, <code>OnGeneratorUnlocked</code> and <code>OnGeneratorMilestoneReached</code>, which the kit uses for its pop-ups. See <a href="scripting.html">Scripting</a> for the rest.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="resources.html"><span>Previous</span>Resources and numbers</a>
+<a class="next" href="upgrades.html"><span>Next</span>Upgrades and the unlock map</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#the-generator-form">The generator form</a><a href="#production">Production</a><a href="#takes-in">Takes In: supply chains</a><a href="#cost">Cost</a><a href="#growth">Growth</a><a href="#unlocks">Unlock conditions</a><a href="#milestones">Milestones</a><a href="#bonuses">How bonuses add up</a><a href="#buying">Buying in the game</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

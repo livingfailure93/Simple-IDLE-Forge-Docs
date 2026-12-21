@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievements - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" class="on" aria-current="page" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Achievements</h1>
+<p class="lead">Achievements are goals the player reaches by playing: earn a thousand gold, hire ten managers, prestige once. Each can pay a reward, can be secret or earned again, and can go to Steam, Game Center or Google Play.</p>
+<h2 id="the-achievement-form">The achievement form</h2>
+<p>Pick <b>Achievements</b> in the Studio's sidebar and an entry in the list. The form has four cards: <b>Identity</b>, <b>Goal</b>, <b>Rewards</b> and, if you've added fields, <b>Custom Properties</b>. (In code and in some conditions, achievements are called milestones.)</p>
+<figure>
+<img loading="lazy" width="1280" height="800" src="images/achievements-form.jpg" alt="The Kingdom's First Fortune achievement: its goal is Gold at least 1,000, it isn't earned again or hidden, and its reward gives 5 Gems">
+<figcaption>First Fortune in the Kingdom demo: earned at 1,000 Gold, and it gives 5 Gems.</figcaption>
+</figure>
+
+<h2 id="goal">Goal</h2>
+<p>An achievement has one goal, set with <b>Check</b>, <b>Which</b> and <b>Must be</b>, exactly like an unlock condition; every kind of check is listed on <a href="generators.html#unlocks">Generators</a>. The line under it says when it's earned, such as "Earned when Gold is at least 1.00K." To make a goal out of several things, give the player one achievement per step, or check one achievement from the next with <b>Milestone Completed</b>.</p>
+<ul>
+<li><b>Earned again</b> lets it be earned more than once, paying its rewards each time. An "at least" goal steps up: "at least 1,000 Gold" is earned again at 2,000, 3,000 and so on. Any other goal, including a yes-or-no one such as a manager being hired, is earned again each time it stops being true and then comes true again.</li>
+<li><b>Hidden until earned</b> makes it a secret. The kit shows a secret as "Secret achievement" until it's earned, and the stores hide it too.</li>
+<li><b>Platform ID</b> is its ID on Steam, Game Center or Google Play. Empty means its code, which Steam and Game Center can use as it is. See <a href="#stores">Stores</a>.</li>
+</ul>
+<p>The Studio warns about goals that can't work, such as an achievement that waits for itself, a comparison that's always true, or "exactly" on a resource that changes every frame.</p>
+
+<h2 id="rewards">Rewards</h2>
+<p>Rewards are paid when the achievement is earned. A resource is paid once each time; a bonus lasts from then on, and on an achievement earned again it grows with each time (a +10% bonus is +30% after the third). The <b>Quick add</b> buttons are <b>Give a resource</b>, <b>+10% production</b>, <b>x2 production</b>, <b>Faster timers</b> and <b>Cheaper purchases</b>.</p>
+<p>A reward can give a resource or copies of an artifact, multiply or add to production (of every generator, one generator, a resource's generators, taps or prestige points), speed up timers or research, cut costs, or boost offline earnings. Production bonuses on every generator don't reach taps; aim at <b>Taps</b> for that. An achievement with no rewards still counts, for goals and for the stores.</p>
+<div class="tip"><p>Small rewards on many achievements, such as +2% production each, add up to a steady sense of progress. The Orchard template gives each of its 24 achievements +2%.</p></div>
+
+<h2 id="kit">In the game</h2>
+<p>The kit's <b>Goals</b> tab lists the achievements, closest to done first, then secrets, then finished ones, with a bar for each "at least" goal. Each row shows the achievement's description as its goal line, so write descriptions players can read ("Plant 25 Orchard Rows"). When one is earned, a toast pops up with what it gave; a run of them folds into "And 3 more achievements". Daily and weekly challenges sit at the top of the same tab (see <a href="live-ops.html">Live-ops</a>).</p>
+<div class="pair">
+<figure>
+<img loading="lazy" width="540" height="650" src="images/achievements-kit.jpg" alt="The Orchard's Goals tab: 10 of 24 done, rows with names, progress bars and +2% rewards">
+<figcaption>The Orchard template's Goals tab.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="280" src="images/achievements-toast.jpg" alt="An achievement toast over the Orchard: ACHIEVEMENT, First Basket, Everything makes +2%">
+<figcaption>The toast for a first achievement.</figcaption>
+</figure>
+</div>
+<p>Achievements are checked five times a second, after loading, after a prestige and after any reward. Time away is checked once, at the end. They're kept through every prestige and saved with the game.</p>
+
+<h2 id="stores">Stores</h2>
+<p><span class="path">Tools &gt; Export achievements for the stores...</span> writes everything the stores ask for into a folder you pick: a Google Play Games zip (the metadata file and 512-pixel icons), Steam's definition and text files with 256-pixel icons, and a file for Unity's Platform Toolkit, with a "How to import.txt" that walks through each store. It fits names and text to each store's rules, logs what it changed, and gives achievements with an "at least" goal 100 progress steps.</p>
+<p>To send achievements to a store while the game runs, write a script that implements <code>IIdleAchievementPlatform</code> and drop it in the <code>IdleGame</code> component's <b>Achievement Platform</b> slot:</p>
+<pre><code>public class MyStoreAchievements : MonoBehaviour, IIdleAchievementPlatform
+{
+    public void Unlock(string id) { /* tell the store it's earned */ }
+    // Tell the store how far along it is.
+    public void Progress(string id, double percent) { }
+}</code></pre>
+<p>The game sends each unlock once and progress in steps of <b>Platform Progress Step</b> percent (10 to start with; 0 sends unlocks only). It never sends progress for a secret achievement. After the player signs in, call <code>game.PlatformAchievements.Sync()</code> to send everything again. Until you add one, the kit logs what it would send to the Console. <a href="stores-and-phones.html">Stores and phones</a> has complete scripts for Steam, Game Center and Google Play.</p>
+
+<h2 id="code">In code</h2>
+<pre><code>bool done = game.Achievements.IsCompleted("EARN_1K_GOLD");
+float progress = game.GetAchievementProgress("EARN_1K_GOLD",
+    out double now, out double target);
+// earn it from your own code, whatever its goal
+game.CompleteAchievement("FOUND_THE_SECRET");
+game.OnAchievementEarned += (code, times) =&gt;
+    Debug.Log(code + " earned " + times + " times");</code></pre>
+<p>See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="prestige.html"><span>Previous</span>Prestige and the shop</a>
+<a class="next" href="tapping.html"><span>Next</span>Tapping</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#the-achievement-form">The achievement form</a><a href="#goal">Goal</a><a href="#rewards">Rewards</a><a href="#kit">In the game</a><a href="#stores">Stores</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

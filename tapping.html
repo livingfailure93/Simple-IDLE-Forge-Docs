@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapping - Simple Idle Forge</title>
+<link rel="stylesheet" href="assets/docs.css">
+<script>try{var t=localStorage.getItem('sidf-docs-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<header class="top">
+  <button id="menu" class="menu" type="button" aria-label="Pages">Pages</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 9h17c0 3 3 5 9 5v2c-4 0-6 1-7 3l-2 1v3h4v3H8v-3h4v-3l-3-1c-1-2-3-3-6-3z"/></svg><b>Simple Idle Forge</b> <span>2.0 docs</span></a>
+  <div class="grow"></div>
+  <input id="q" type="search" placeholder="Find a page" aria-label="Find a page">
+  <a class="btn single-link" href="single-page.html">Single page</a>
+  <button id="theme" type="button">Dark</button>
+</header>
+<div class="shell">
+<nav class="side" aria-label="Pages">
+<h6>Start</h6>
+<a href="index.html" data-k="what you get what&#x27;s new in 2.0 where to start play the demos">Home</a>
+<a href="installation.html" data-k="what you need import it what goes where optional packages open the studio">Installation</a>
+<a href="quick-start.html" data-k="make the game play it change it next steps">Quick start</a>
+<h6>The Studio</h6>
+<a href="studio.html" data-k="open it a tour of the window the entry list the form problems properties the unlock map and the other pages in the inspector light and dark">The Studio</a>
+<a href="resources.html" data-k="the resource form caps big numbers number formats resources and prestige">Resources and numbers</a>
+<a href="generators.html" data-k="the generator form production takes in: supply chains cost growth unlock conditions milestones how bonuses add up buying in the game">Generators</a>
+<a href="upgrades.html" data-k="the upgrade form effects cost and buying unlock conditions the unlock map in code">Upgrades and the unlock map</a>
+<a href="managers.html" data-k="the manager form identity and rarity effects hiring levels managers on expeditions in the game in code">Managers</a>
+<a href="prestige.html" data-k="how a prestige works reward requirement resets permanent bonuses several layers the prestige shop in the game in code">Prestige and the shop</a>
+<a href="achievements.html" data-k="the achievement form goal rewards in the game stores in code">Achievements</a>
+<a href="tapping.html" class="on" aria-current="page" data-k="the tapping page a game without tapping upgrades and other bonuses in the game in code">Tapping</a>
+<a href="research.html" data-k="making an upgrade research the research page making research faster time away and prestige in the game in code">Research</a>
+<a href="expeditions.html" data-k="the expeditions page an expedition how a trip goes managers on expeditions in the game in code">Expeditions</a>
+<a href="artifacts.html" data-k="how artifacts work the artifacts page an artifact sets artifacts and prestige in the game in code">Artifacts</a>
+<a href="live-ops.html" data-k="the live-ops page the clock daily gifts challenges timed events reminders in code">Live-ops</a>
+<a href="ads-and-purchases.html" data-k="how it fits together ad placements products in the game connecting your ad network connecting your store in code">Ads and purchases</a>
+<a href="balance.html" data-k="what it does the run card the summary and the report the charts in code">Balance</a>
+<h6>In your scene</h6>
+<a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
+<a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
+<a href="ui-kit.html" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
+<a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
+<a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
+<a href="ai-and-json.html" data-k="export working with an ai import backups and other tools the file&#x27;s shape">AI and JSON</a>
+<h6>Examples</h6>
+<a href="templates.html" data-k="new game the orchard (clicker) the food truck (tycoon) the adventurers&#x27; guild (idle rpg) the gem mine (idle miner)">Starter templates</a>
+<a href="demos.html" data-k="the hub kingdom (everything at once) factory tycoon (a supply chain) survival idle (keep them alive) idle ceo (hire and run) rpg idle (fight and craft) what changed from 1.x">Demo games</a>
+<h6>Reference</h6>
+<a href="api-reference.html" data-k="the game game data numbers the systems at runtime live-ops ads, purchases and stores saves and offline progress text and languages the balance simulator the ui kit checking a game">API reference</a>
+<a href="troubleshooting.html" data-k="setting up playing saves and time away ads, purchases and phones text and numbers getting help">Troubleshooting</a>
+<a href="about.html" data-k="the package what&#x27;s in it the forge family contact license">About</a>
+<p class="none">No page matches.</p>
+</nav>
+<div class="page">
+<main>
+<p class="crumb">The Studio</p>
+<h1>Tapping</h1>
+<p class="lead">Tapping is the clicker part of an idle game: every tap pays, quick taps build a combo, some taps are critical, and an auto-tapper can tap for the player. The Tapping page sets it all for the whole game.</p>
+<h2 id="the-tapping-page">The Tapping page</h2>
+<p>Pick <b>Tapping</b> in the Studio's sidebar. The page starts with a sentence that sums up what a tap does in your game, then any problems, then five cards.</p>
+<figure>
+<img loading="lazy" width="1280" height="720" src="images/tapping-page.jpg" alt="The Kingdom's Tapping page: each tap pays 1 Gold, no critical taps until a bonus adds a chance, combos of 2% a tap up to 25 taps, no auto-tapper until a bonus adds one, and at most 20 taps a second">
+<figcaption>The Kingdom demo's tapping. Critical taps and the auto-tapper come later, from upgrades.</figcaption>
+</figure>
+<p>The <b>Start from</b> buttons set the usual shapes in one click. <b>Just taps</b> pays a set amount a tap and nothing else. <b>Clicker</b> adds a 1% share of income, a 5% chance of a critical tap, and combos of 2% a tap up to 25 taps. Neither changes the resource, the base amount, the auto-tapper or the limit.</p>
+<div class="tw"><table>
+<tr><th>Card</th><th>Fields</th><th>What they do</th></tr>
+<tr><td><b>What a Tap Pays</b></td><td>Resource, Base amount, Income share</td><td>A tap pays the base amount of the resource (empty means the first resource), plus the income share: a percent of what the game makes of that resource a second. The share keeps taps worth something as the game grows.</td></tr>
+<tr><td><b>Critical Taps</b></td><td>Chance, Pays</td><td>This percent of taps are critical and pay this many times as much (10 to start with). A chance of 0 means none until a bonus adds some.</td></tr>
+<tr><td><b>Combos</b></td><td>Each tap adds, Longest combo, Breaks after</td><td>Quick taps in a row pay more: the <i>n</i>th tap in a combo pays 1 + <i>n</i> × the step, up to the longest combo. A pause longer than <b>Breaks after</b> starts again. 0% turns combos off.</td></tr>
+<tr><td><b>Auto-Tapper</b></td><td>Taps</td><td>Taps a second the game makes by itself while it runs, never for time away. Its taps can be critical but never build a combo.</td></tr>
+<tr><td><b>Limit</b></td><td>At most</td><td>Player taps past this many a second pay nothing, which stops autoclicker apps. 20 to start with; 0 means no limit.</td></tr>
+</table></div>
+
+<h2 id="no-tapping">A game without tapping</h2>
+<p>Set both the base amount and the income share to 0 and the game has no tapping: the kit shows no tap button, and the Studio doesn't mind. The Idle CEO demo works this way, since collecting a business is its tapping. If anything else about tapping is set, such as combos or a tap upgrade, the Studio warns that taps pay nothing, because without a base amount or an income share the kit has no tap button to put them on.</p>
+
+<h2 id="bonuses">Upgrades and other bonuses</h2>
+<p>Upgrades, managers, prestige bonuses, achievements, artifacts and events reach taps when <b>Works on</b> is <b>Taps</b>. The second box picks which tap stat they raise:</p>
+<div class="tw"><table>
+<tr><th>Stat</th><th>What it raises</th><th>A Kingdom upgrade that uses it</th></tr>
+<tr><td><b>Tap power</b></td><td>The base amount a tap pays.</td><td>Strong Arm: +1 Gold a tap, up to ten times.</td></tr>
+<tr><td><b>Income share</b></td><td>The percent of income a tap adds.</td><td>Royal Tithe: +2% of income a second.</td></tr>
+<tr><td><b>Critical chance</b></td><td>The chance of a critical tap, up to 100%.</td><td>Lucky Coin: +2% of taps are critical.</td></tr>
+<tr><td><b>Critical multiplier</b></td><td>How much a critical tap pays.</td><td>Golden Touch: x2.</td></tr>
+<tr><td><b>Combo length</b></td><td>The longest combo.</td><td>War Drums: +25 taps.</td></tr>
+<tr><td><b>Auto-tapper</b></td><td>Auto taps a second.</td><td>Squire: +1 tap a second.</td></tr>
+</table></div>
+<p>Only Multiply, Add a percent and Add a flat amount reach taps, and each stat adds up the usual way: (start + flat) × (1 + percent) × each multiplier. A production bonus on every generator doesn't reach taps; the income share already grows with it. Multiplying a stat that starts at 0 does nothing, and the Studio says so. Tap goals for achievements and challenges count the player's own taps, never the auto-tapper's.</p>
+
+<h2 id="kit">In the game</h2>
+<p>The kit puts a tap card at the top of the first page, named by the screen's <b>Tap Title</b> ("Tap the castle", "Shake the tree"). It shows what a tap pays now, floats each amount up, marks critical taps, and shows a combo meter that fades as the combo runs out. The auto-tapper's taps float up small, marked "auto".</p>
+<figure>
+<img loading="lazy" width="540" height="160" src="images/tapping-kinds.jpg" alt="A tap card with floating amounts: plus 1, a larger CRITICAL plus 10, and small auto plus 1">
+<figcaption>Plain, critical and auto taps.</figcaption>
+</figure>
+<figure>
+<img loading="lazy" width="540" height="160" src="images/tapping-combo.jpg" alt="A tap card with a combo meter reading COMBO 12, x1.24, and rising amounts">
+<figcaption>A combo of 12 pays x1.24.</figcaption>
+</figure>
+
+<h2 id="code">In code</h2>
+<pre><code>IdleTapResult tap = game.Tap();           // what your own button calls
+// tap.Amount, tap.Critical, tap.Combo, tap.Ignored (past the limit)
+// what a tap pays now, before criticals and combos
+IdleNumber each = game.GetTapValue();
+game.OnTapped += t =&gt; { if (t.Critical) Debug.Log("Critical!"); };
+// the player's taps, without the auto-tapper's
+long taps = game.Statistics.TotalTaps;</code></pre>
+<p>See <a href="scripting.html">Scripting</a> for more.</p>
+<nav class="pn" aria-label="Previous and next">
+<a href="achievements.html"><span>Previous</span>Achievements</a>
+<a class="next" href="research.html"><span>Next</span>Research</a>
+</nav>
+<p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
+</main>
+<aside class="toc"><b>On this page</b><a href="#the-tapping-page">The Tapping page</a><a href="#no-tapping">A game without tapping</a><a href="#bonuses">Upgrades and other bonuses</a><a href="#kit">In the game</a><a href="#code">In code</a></aside>
+</div>
+</div>
+<script>
+{
+  const root = document.documentElement, theme = document.getElementById('theme');
+  const label = () => { theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  label();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sidf-docs-theme', root.dataset.theme); } catch (e) {}
+    label();
+  });
+  document.getElementById('menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  const q = document.getElementById('q'), links = [...document.querySelectorAll('.side a')], none = document.querySelector('.side .none');
+  q.addEventListener('input', () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const a of links) {
+      const hit = words.every(w => (a.textContent + ' ' + (a.dataset.k || '')).toLowerCase().includes(w));
+      a.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    }
+    for (const h of document.querySelectorAll('.side h6')) {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === 'A') { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      h.style.display = any ? '' : 'none';
+    }
+    none.style.display = shown ? 'none' : 'block';
+    if (words.length) document.body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const a = links.find(l => !l.classList.contains('hidden')); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); document.body.classList.remove('nav-open'); }
+  });
+  for (const a of links) a.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+    pre.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>
