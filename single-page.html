@@ -41,7 +41,7 @@
 <h6>In your scene</h6>
 <a href="#runtime" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
 <a href="#saves" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
-<a href="#ui-kit" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="#ui-kit" data-k="the kit screen themes sounds settings and toasts building your own screen">The UI kit</a>
 <a href="#text" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
 <a href="#stores-and-phones" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
 <a href="#scripting" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
@@ -1670,6 +1670,7 @@ game.LoadFromJson(json);           // and load it on another phone</code></pre>
 <li><b>Hub Scene</b> is the scene a back button opens. The button shows only when that scene is in the build.</li>
 <li><b>Debug Panel</b> shows the debug button. It switches itself off in release builds anyway.</li>
 <li><b>Pretend Ads</b>, <b>Pretend Platform</b> and <b>Pretend Reminders</b> stand in for an ad network, a store's achievements and phone reminders until your game has its own, so every button can be tried. <b>Double Rewards</b> offers Double it on the daily gift and Welcome Back.</li>
+<li><b>Sounds</b> is the sound set the screen plays from, see below. Empty means a silent screen with no Sound switch.</li>
 <li>The <b>Icons</b> are the tab icons and the gift button's picture.</li>
 </ul>
 
@@ -1677,16 +1678,36 @@ game.LoadFromJson(json);           // and load it on another phone</code></pre>
 <p>A theme is one asset with the whole look: the font and text sizes, the surface and text colours, the accents (the buy button, the progress bars, a locked row), the rarity colours, the corner radius, row height and spacing, and how numbers are written. Make one with <span class="path">Create &gt; Simple Idle Forge &gt; UI Theme</span> and drag it into the screen's <b>Theme</b> field. Every part reads its theme when it's built and again when it changes, so editing the asset restyles the whole game. An empty Theme field uses the built-in Night theme.</p>
 <p>The Factory, CEO, Survival and RPG demos each have a theme asset in their folders (Foundry, Lavender, Ash and Ember) to copy and change. The <b>Numbers</b> part of a theme picks how numbers read (1.5M or 1.5aa) and their words in a language; see <a href="#resources">Resources and numbers</a>.</p>
 
+<h2 id="ui-kit--sounds">Sounds</h2>
+<p>The kit screen plays a sound for everything the player does and everything that happens to them. The package comes with <b>Default Sounds</b>, eleven short sounds made from sine waves and noise, all in one bright five-note scale, so any two of them can play at once without clashing. Every demo and every New game has them, and so does a Kit Screen you add yourself.</p>
+<table>
+<tr><th>Sound</th><th>When it plays</th></tr>
+<tr><td>Tap</td><td>A tap that paid. It plays a little higher with each step of the combo.</td></tr>
+<tr><td>Critical</td><td>A critical tap.</td></tr>
+<tr><td>Buy</td><td>A generator bought.</td></tr>
+<tr><td>Upgrade</td><td>An upgrade or a prestige shop item bought, a manager hired or levelled, a research started or an expedition sent.</td></tr>
+<tr><td>Milestone</td><td>A generator reached a milestone level.</td></tr>
+<tr><td>Achievement</td><td>An achievement earned.</td></tr>
+<tr><td>Reward</td><td>Collecting: the daily gift, a challenge, Welcome Back, an expedition's loot, a purchase.</td></tr>
+<tr><td>Welcome</td><td>The Welcome Back popup opens.</td></tr>
+<tr><td>News</td><td>A toast about an event, finished research, an expedition back, a gift or challenge waiting, a prestige ready or an artifact found, and toasts you send yourself.</td></tr>
+<tr><td>Prestige</td><td>A prestige.</td></tr>
+<tr><td>Click</td><td>Any other button: the tabs, the buy amount, the shop, gift and settings buttons, a switch.</td></tr>
+</table>
+<p>To change them, make a sound set with <span class="path">Create &gt; Simple Idle Forge &gt; Sound Set</span> (or duplicate Default Sounds in the package's Sounds folder), drop your own clips in and drag it into the screen's <b>Sounds</b> field. A set also has the volume and how much the tap rises with the combo. Leave a clip empty to keep that moment silent. The same sound asked for twice within 40 ms plays once, so a big Max buy or a toast over a popup doesn't stack into a racket.</p>
+<p>The settings get a <b>Sound</b> switch that turns them all off. It's said in the player's language and kept on the device, so it holds for every save. To play a sound for a moment of your own, such as a button on a tab you added, call the screen's sounds; it follows the switch too:</p>
+<pre><code>screen.Sounds.Play(IdleSound.Reward);</code></pre>
+
 <h2 id="ui-kit--popups">Settings and toasts</h2>
-<p>The settings button opens a popup of switches. It comes with <b>Reminders</b>, the player's own switch for phone reminders, when the game has a Reminder Handler. Add your own switches for sound, music or vibration:</p>
-<pre><code>screen.Settings.AddSwitch("Sound", "Clicks and coins",
-    () =&gt; soundOn, on =&gt; soundOn = on);</code></pre>
+<p>The settings button opens a popup of switches. It comes with <b>Reminders</b>, the player's own switch for phone reminders, when the game has a Reminder Handler, and <b>Sound</b> when the screen has sounds. Add your own switches for music or vibration:</p>
+<pre><code>screen.Settings.AddSwitch("Music", "The song in the background",
+    () =&gt; musicOn, on =&gt; musicOn = on);</code></pre>
 <p>Each switch says On or Off in words as well as by its colour. With no switch to show, the settings button hides.</p>
 <p>Toasts are short cards that slide in at the top and leave on their own. They announce achievements, a prestige that's ready, generator milestones, finished research, expeditions that are back, artifacts, gifts, challenges, events and purchases. A pile of them after time away folds into one "And 12 more achievements" card. Send your own with <code>screen.Toasts.Show("NEW", "Golden Goose", "Lays one egg an hour")</code>.</p>
 <div class="pair">
 <figure>
 <img loading="lazy" width="540" height="620" src="images/ui-kit-settings.jpg" alt="The settings popup with two switches, Reminders and Sound, both On, and a Done button">
-<figcaption>Settings, with a Sound switch added.</figcaption>
+<figcaption>Settings, with Reminders and the Sound switch.</figcaption>
 </figure>
 <figure>
 <img loading="lazy" width="540" height="450" src="images/ui-kit-toasts.jpg" alt="Three toasts at the top of the screen: an achievement, a finished research and a generator milestone">
@@ -2457,7 +2478,7 @@ game.ApplyOfflineTime(3600);</code></pre>
 <tr><td><a href="#api-reference--saves">Saves and offline progress</a></td><td>27</td></tr>
 <tr><td><a href="#api-reference--text">Text and languages</a></td><td>6</td></tr>
 <tr><td><a href="#api-reference--simulator">The balance simulator</a></td><td>21</td></tr>
-<tr><td><a href="#api-reference--ui-kit">The UI kit</a></td><td>70</td></tr>
+<tr><td><a href="#api-reference--ui-kit">The UI kit</a></td><td>73</td></tr>
 <tr><td><a href="#api-reference--validation">Checking a game</a></td><td>5</td></tr>
 </table></div>
 <h2 id="api-reference--game">The game</h2>
@@ -6070,7 +6091,7 @@ game.ApplyOfflineTime(3600);</code></pre>
 <p>The kit screen, its theme and every piece it is made of. Each piece has a static <code>Create</code> that builds it under a parent you give.</p>
 <details class="api" id="idlekitscreen"><summary><code>class <b>IdleKitScreen</b></code> A whole game screen from the UI kit: a phone screen with the resource bar on top, the tab bar along the bottom, and the pages between them. The first page has the tap button (when the game has tapping) and the generators, grouped by a category if you name one; then the upgrades, the managers and the expeditions when the game has any, the artifacts, the goals and the rebirth. Toasts, the welcome-back popup, the daily gift, the shop, the settings and the debug panel sit over it all. Everything is made in code from the kit's Create methods when the scene starts, so the scene holds no UI of its own and this file is also a worked example of putting a game's screen together. The game itself (saving, time away, taps, every rule) is the IdleGame component the scene gives it. The Kingdom 2.0 demo is this screen with Kingdom's words (SimpleKingdomKitDemo), and the starter templates use it.</summary>
 <div class="tw"><table class="api">
-<tr><td><code>IdleGame Game</code></td><td>The game this screen shows. Empty: the Idle Game in the scene.The look. Empty: the built-in Night theme.The first tab's name. Empty: Home, in the player's language.The words on the tap button. Empty: Tap here, in the player's language. The button only shows when the game has tapping.The Managers tab's name, such as Chefs or Heroes. Empty: Managers, in the player's language.Give the managers a tab of their own, where they're hired and levelled. Off for a game that hands them out another way (RPG Idle's classes are chosen once, in a popup).The Expeditions tab's name, such as Quests or Voyages. Empty: Expeditions, in the player's language.The Artifacts tab's name, such as Relics or Treasures. Empty: Artifacts, in the player's language.The Prestige tab's name, such as IPO or Rebirth. Empty: with one prestige layer its name's last word (Royal Rebirth: Rebirth), with several Prestige, in the player's language.In a game with expeditions, show the artifacts on a tab of their own, after the Expeditions tab. Off: they're on the Expeditions tab, under the expeditions to send.The generator category the first page groups by. Empty: one list.The screen's own words (the first tab, the tap button, the managers, expeditions, artifacts and rebirth tabs) go in the translation CSV as scene.&lt;this&gt;.tab, scene.&lt;this&gt;.tap_title, scene.&lt;this&gt;.managers_tab, scene.&lt;this&gt;.expeditions_tab, scene.&lt;this&gt;.artifacts_tab and scene.&lt;this&gt;.prestige_tab.The scene the back button opens. The button only shows when that scene is in the build.Show the debug panel's button (it switches itself off in release builds anyway).When the game has no Ad Handler of its own, each rewarded ad plays a pretend ad (a short countdown with Skip and Collect reward), so the ad buttons can be tried. Off: each ad counts as watched at once.The daily gift and Welcome Back offer Double it, through an ad in a game with ads (with no ad placement and no Reward Handler, Double it pays at once). Off for a game without ads.With no Achievement Platform on the game, a pretend one writes what Steam, Game Center or Google Play would get to the Console.With no Reminder Handler on the game, pretend reminders write what a phone would get to the Console when you leave, and the debug panel lists them.The first tab's icon, also shown on the tap button. Empty: a letter, and the tap button shows the tapped resource's icon.The Upgrades tab's icon.The Managers tab's icon. The tab only shows when the game has managers.The Goals tab's icon.The Prestige tab's icon. Empty: the prestige layer's own icon when the game has one layer, else the tab's letter.The Expeditions tab's icon. The tab only shows when the game has expeditions.The Artifacts tab's icon. The tab shows in a game with artifacts and no expeditions, or with Artifacts Own Tab on (otherwise the collection is on the Expeditions tab, under the Send list). Empty: the tab's letter.The daily gift button's picture. The button only shows when the game has daily gifts and they have started. Empty: the word GIFT.</td></tr>
+<tr><td><code>IdleGame Game</code></td><td>The game this screen shows. Empty: the Idle Game in the scene.The look. Empty: the built-in Night theme.The first tab's name. Empty: Home, in the player's language.The words on the tap button. Empty: Tap here, in the player's language. The button only shows when the game has tapping.The Managers tab's name, such as Chefs or Heroes. Empty: Managers, in the player's language.Give the managers a tab of their own, where they're hired and levelled. Off for a game that hands them out another way (RPG Idle's classes are chosen once, in a popup).The Expeditions tab's name, such as Quests or Voyages. Empty: Expeditions, in the player's language.The Artifacts tab's name, such as Relics or Treasures. Empty: Artifacts, in the player's language.The Prestige tab's name, such as IPO or Rebirth. Empty: with one prestige layer its name's last word (Royal Rebirth: Rebirth), with several Prestige, in the player's language.In a game with expeditions, show the artifacts on a tab of their own, after the Expeditions tab. Off: they're on the Expeditions tab, under the expeditions to send.The generator category the first page groups by. Empty: one list.The screen's own words (the first tab, the tap button, the managers, expeditions, artifacts and rebirth tabs) go in the translation CSV as scene.&lt;this&gt;.tab, scene.&lt;this&gt;.tap_title, scene.&lt;this&gt;.managers_tab, scene.&lt;this&gt;.expeditions_tab, scene.&lt;this&gt;.artifacts_tab and scene.&lt;this&gt;.prestige_tab.The scene the back button opens. The button only shows when that scene is in the build.Show the debug panel's button (it switches itself off in release builds anyway).When the game has no Ad Handler of its own, each rewarded ad plays a pretend ad (a short countdown with Skip and Collect reward), so the ad buttons can be tried. Off: each ad counts as watched at once.The daily gift and Welcome Back offer Double it, through an ad in a game with ads (with no ad placement and no Reward Handler, Double it pays at once). Off for a game without ads.With no Achievement Platform on the game, a pretend one writes what Steam, Game Center or Google Play would get to the Console.With no Reminder Handler on the game, pretend reminders write what a phone would get to the Console when you leave, and the debug panel lists them.The sounds the screen plays (taps, buys, rewards, news) and a Sound switch in Settings to turn them off. Empty: no sounds and no switch. New games and the demos get the package's Default Sounds; make a Sound Set of your own to change them.The first tab's icon, also shown on the tap button. Empty: a letter, and the tap button shows the tapped resource's icon.The Upgrades tab's icon.The Managers tab's icon. The tab only shows when the game has managers.The Goals tab's icon.The Prestige tab's icon. Empty: the prestige layer's own icon when the game has one layer, else the tab's letter.The Expeditions tab's icon. The tab only shows when the game has expeditions.The Artifacts tab's icon. The tab shows in a game with artifacts and no expeditions, or with Artifacts Own Tab on (otherwise the collection is on the Expeditions tab, under the Send list). Empty: the tab's letter.The daily gift button's picture. The button only shows when the game has daily gifts and they have started. Empty: the word GIFT.</td></tr>
 <tr><td><code>IdleUITheme Theme</code></td><td></td></tr>
 <tr><td><code>string MainTitle</code></td><td>The first tab's name as set (empty: Home, in the player's language).</td></tr>
 <tr><td><code>string ManagersTitle</code></td><td>The Managers tab's name as set (empty: Managers, in the player's language).</td></tr>
@@ -6109,6 +6130,8 @@ game.ApplyOfflineTime(3600);</code></pre>
 <tr><td><code>IdlePretendPlatform PretendPlatform</code></td><td>The stand-in achievement platform, when the game has none of its own.</td></tr>
 <tr><td><code>IdlePretendReminders PretendReminders</code></td><td>The stand-in for phone notifications, when the game has no Reminder Handler.</td></tr>
 <tr><td><code>IdleSettingsPanel Settings</code></td><td>The settings popup (the player's Reminders switch), and its cog at the right end of the resource bar, which shows only when there's a switch to show.</td></tr>
+<tr><td><code>IdleSoundSet SoundSet</code></td><td>The sound set the screen plays from (set it before Build).</td></tr>
+<tr><td><code>IdleKitSounds Sounds</code></td><td>What plays the sounds, or null when the screen has no sound set. Its Play plays one of your own moments.</td></tr>
 <tr><td><code>IdleSettingsButton SettingsButton</code></td><td></td></tr>
 <tr><td><code>IdleDebugPanel Debug</code></td><td></td></tr>
 <tr><td><code>void Build()</code></td><td>Makes the whole screen: a canvas and every part on it. Awake calls it.</td></tr>
@@ -6750,6 +6773,21 @@ game.ApplyOfflineTime(3600);</code></pre>
 <tr><td><code>MaxLevel</code></td><td>The generator is at its max level.</td></tr>
 </table></div>
 </details>
+<details class="api" id="idlekitsounds"><summary><code>class <b>IdleKitSounds</b></code> Plays the kit screen's sounds. The Kit Screen adds it when its Sounds field has a Sound Set and hooks it to its parts and the game: a tap (higher as the combo grows), a critical, a buy, an upgrade, a milestone, an achievement, a reward, Welcome Back, news, a prestige and every other button each play their clip. The player's Sound switch in Settings turns them all off; it's kept on the device (PlayerPrefs), not in the save, so it holds for every save and every game in the app. Call Play for a sound of your own moments, such as a screen of your own's buttons, and it follows the switch too.</summary>
+<div class="tw"><table class="api">
+<tr><td><code>const string PrefKey</code></td><td>The PlayerPrefs key the Sound switch is kept under.</td></tr>
+<tr><td><code>const int Voices</code></td><td>How many sounds can play at once.</td></tr>
+<tr><td><code>const float Gap</code></td><td>The same sound asked for again within this many seconds plays once.</td></tr>
+<tr><td><code>IdleSoundSet Sounds</code></td><td>The clips and how loud they play.</td></tr>
+<tr><td><code>static bool Enabled</code></td><td>The player's Sound switch: on until they turn it off. Kept on the device, for every save and game.</td></tr>
+<tr><td><code>static event Action&lt;bool&gt; EnabledChanged</code></td><td>Raised when the Sound switch is flipped, with its new state.</td></tr>
+<tr><td><code>event Action&lt;IdleSound, float&gt; Played</code></td><td>Raised for every sound that plays, with its pitch.</td></tr>
+<tr><td><code>IReadOnlyList&lt;IdleSound&gt; History</code></td><td>The sounds played so far, oldest first (the last 64), for tests and tooling.</td></tr>
+<tr><td><code>bool Play(IdleSound sound, float pitch = 1f)</code></td><td>Plays a sound at a pitch (1: as recorded). Returns false when nothing played: the switch is off, there's no set or no clip for it, or the same sound played within the last 40 ms.</td></tr>
+<tr><td><code>void StopAll()</code></td><td>Stops every sound playing now.</td></tr>
+<tr><td><code>void Hook(IdleKitScreen kit)</code></td><td>Hooks the sounds to a kit screen's parts and its game. The Kit Screen calls it at the end of Build; call it yourself for a screen you put together from the kit's parts another way. Once per screen.</td></tr>
+</table></div>
+</details>
 <details class="api" id="idlekitword"><summary><code>class <b>IdleKitWord</b></code> One of the kit's words or sentences: a fixed key and its English.</summary>
 <div class="tw"><table class="api">
 <tr><td><code>string Key</code></td><td>The key a text source is asked for ("kit.generator.buy_x").</td></tr>
@@ -7353,6 +7391,8 @@ game.ApplyOfflineTime(3600);</code></pre>
 <tr><td><code>static readonly IdleKitWord SettingsDone</code></td><td><code>kit.settings.done</code> "Done"</td></tr>
 <tr><td><code>static readonly IdleKitWord SettingsReminders</code></td><td><code>kit.settings.reminders</code> "Reminders"</td></tr>
 <tr><td><code>static readonly IdleKitWord SettingsRemindersAbout</code></td><td><code>kit.settings.reminders_about</code> "A note on this phone when something is waiting for you."</td></tr>
+<tr><td><code>static readonly IdleKitWord SettingsSound</code></td><td><code>kit.settings.sound</code> "Sound"</td></tr>
+<tr><td><code>static readonly IdleKitWord SettingsSoundAbout</code></td><td><code>kit.settings.sound_about</code> "Taps, coins and rewards."</td></tr>
 <tr><td><code>static readonly IdleKitWord SettingsOn</code></td><td><code>kit.settings.on</code> "On"</td></tr>
 <tr><td><code>static readonly IdleKitWord SettingsOff</code></td><td><code>kit.settings.off</code> "Off"</td></tr>
 </table></div>
@@ -7600,6 +7640,7 @@ game.ApplyOfflineTime(3600);</code></pre>
 <tr><td><code>List&lt;string&gt; RowLines</code></td><td>Each switch as it reads now: "Reminders: On".</td></tr>
 <tr><td><code>static IdleSettingsPanel Create(Transform parent, IdleGame game, IdleUITheme theme = null)</code></td><td>Builds the popup over its parent (a canvas, so it covers the screen). It starts closed.</td></tr>
 <tr><td><code>int AddSwitch(string switchTitle, string about, Func&lt;bool&gt; get, Action&lt;bool&gt; set)</code></td><td>Adds a switch of your own, below Reminders: its title, a line about it (or empty), how to read it and how to set it. The words are shown as you give them, so give them in the player's language. Returns its place among your switches.</td></tr>
+<tr><td><code>int AddSwitch(IdleKitWord switchTitle, IdleKitWord about, Func&lt;bool&gt; get, Action&lt;bool&gt; set)</code></td><td>Adds a switch whose words are kit words, so they're said in the game's language and change with it (the Kit Screen's Sound switch is one). Returns its place among your switches.</td></tr>
 <tr><td><code>void ClearSwitches()</code></td><td>Takes away all your own switches (Reminders stays).</td></tr>
 <tr><td><code>void ApplyTheme()</code></td><td>Restyles the popup from its theme, then redraws it.</td></tr>
 <tr><td><code>bool Open()</code></td><td>Opens the popup. Returns false (and stays closed) when there's no switch to show.</td></tr>
@@ -7668,6 +7709,40 @@ game.ApplyOfflineTime(3600);</code></pre>
 <tr><td><code>static IdleUIShapes.Glyph Picture(IdleGiftLine[] lines, double productionMultiplier = 1)</code></td><td>The picture for some gift lines: an hourglass for a time warp, a bolt for a boost (or a product that raises production), else a gift.</td></tr>
 <tr><td><code>static string Sentence(List&lt;string&gt; parts)</code></td><td>Parts as a sentence: the first letter up, "a, b and c", a full stop.</td></tr>
 <tr><td><code>static string Sentence(IdleGame game, List&lt;string&gt; parts)</code></td><td>Parts as a sentence, the list in the player's language.</td></tr>
+</table></div>
+</details>
+<details class="api" id="idlesound"><summary><code>enum <b>IdleSound</b></code> The moments the kit screen plays a sound for.</summary>
+<div class="tw"><table class="api">
+<tr><td><code>Tap</code></td><td>A tap that paid (its pitch rises with the combo).</td></tr>
+<tr><td><code>Critical</code></td><td>A tap that hit a critical.</td></tr>
+<tr><td><code>Buy</code></td><td>A generator bought.</td></tr>
+<tr><td><code>Upgrade</code></td><td>An upgrade or a prestige shop item bought, a manager hired or levelled, a research started or an expedition sent.</td></tr>
+<tr><td><code>Milestone</code></td><td>A generator reached a milestone level.</td></tr>
+<tr><td><code>Achievement</code></td><td>An achievement earned.</td></tr>
+<tr><td><code>Reward</code></td><td>A reward collected: the daily gift, a challenge, Welcome Back, an expedition's loot, a purchase.</td></tr>
+<tr><td><code>Welcome</code></td><td>The Welcome Back popup opens.</td></tr>
+<tr><td><code>Event</code></td><td>News: an event started, a research finished, an expedition is back, a gift or a challenge waits, a prestige is ready, an artifact found.</td></tr>
+<tr><td><code>Prestige</code></td><td>A prestige.</td></tr>
+<tr><td><code>Click</code></td><td>Any other button: tabs, the buy amount, the shop, settings and gift buttons, a switch.</td></tr>
+</table></div>
+</details>
+<details class="api" id="idlesoundset"><summary><code>class <b>IdleSoundSet</b></code> The kit's sounds: one clip for each moment the kit screen plays a sound, and how loud they play. The package's Default Sounds (Sounds/Default Sounds.asset) are made from sine waves and noise, all in one bright five-note scale so any two can sound together. To change some of them, make a set of your own (Create &gt; Simple Idle Forge &gt; Sound Set, or duplicate Default Sounds), drop your clips in and give it to the Kit Screen's Sounds field. An empty clip plays nothing for its moment.</summary>
+<div class="tw"><table class="api">
+<tr><td><code>AudioClip tap</code></td><td>A tap that paid. Its pitch rises a little with the combo.</td></tr>
+<tr><td><code>AudioClip critical</code></td><td>A tap that hit a critical.</td></tr>
+<tr><td><code>AudioClip buy</code></td><td>A generator bought.</td></tr>
+<tr><td><code>AudioClip upgrade</code></td><td>An upgrade or a prestige shop item bought, a manager hired or levelled, a research started or an expedition sent.</td></tr>
+<tr><td><code>AudioClip milestone</code></td><td>A generator reached a milestone level.</td></tr>
+<tr><td><code>AudioClip achievement</code></td><td>An achievement earned.</td></tr>
+<tr><td><code>AudioClip reward</code></td><td>A reward collected: the daily gift, a challenge, Welcome Back, an expedition's loot, a purchase.</td></tr>
+<tr><td><code>AudioClip welcome</code></td><td>The Welcome Back popup opens.</td></tr>
+<tr><td><code>AudioClip news</code></td><td>News: an event started, a research finished, an expedition is back, a gift or a challenge waits, a prestige is ready, an artifact found.</td></tr>
+<tr><td><code>AudioClip prestige</code></td><td>A prestige.</td></tr>
+<tr><td><code>AudioClip click</code></td><td>Any other button: tabs, the buy amount, the shop, settings and gift buttons, a switch.</td></tr>
+<tr><td><code>AudioClip Clip(IdleSound sound)</code></td><td>The clip for a moment, or null when it has none.</td></tr>
+<tr><td><code>float TapPitch(int combo)</code></td><td>The tap's pitch at this combo: 1 at none, rising by Combo Pitch a step up to Combo Pitch Cap.</td></tr>
+<tr><td><code>const string DefaultGuid</code></td><td>The package's Default Sounds asset's id.</td></tr>
+<tr><td><code>static IdleSoundSet EditorDefault()</code></td><td>Editor only: the package's Default Sounds, wherever the package sits; else the first Sound Set in the project; else null.</td></tr>
 </table></div>
 </details>
 <details class="api" id="idletabbar"><summary><code>class <b>IdleTabBar</b></code> The tab bar along the bottom of an idle game: each tab has an icon, a label and a page it shows, and a badge for news (upgrades to buy, goals done, a prestige that is ready). The badges read the game, so they stay right while their page is hidden. Build one with IdleTabBar.Create, then AddTab for each page.</summary>

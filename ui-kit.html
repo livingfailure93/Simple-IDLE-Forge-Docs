@@ -41,7 +41,7 @@
 <h6>In your scene</h6>
 <a href="runtime.html" data-k="the idle game component what happens each frame reading the game doing things events testing in play">The game at runtime</a>
 <a href="saves.html" data-k="saving your own data in the save slots, cloud saves and your own storage when you rename a code offline progress">Saves and offline progress</a>
-<a href="ui-kit.html" class="on" aria-current="page" data-k="the kit screen themes settings and toasts building your own screen">The UI kit</a>
+<a href="ui-kit.html" class="on" aria-current="page" data-k="the kit screen themes sounds settings and toasts building your own screen">The UI kit</a>
 <a href="text.html" data-k="how text is found the translation file showing a language words of your own in your own ui">Text and languages</a>
 <a href="stores-and-phones.html" data-k="store achievements setting them up on each store reminders on the player&#x27;s phone">Stores and phones</a>
 <a href="scripting.html" data-k="where your scripts start codes the compiler checks your own services reading your own fields changing the game from code further">Scripting</a>
@@ -92,6 +92,7 @@
 <li><b>Hub Scene</b> is the scene a back button opens. The button shows only when that scene is in the build.</li>
 <li><b>Debug Panel</b> shows the debug button. It switches itself off in release builds anyway.</li>
 <li><b>Pretend Ads</b>, <b>Pretend Platform</b> and <b>Pretend Reminders</b> stand in for an ad network, a store's achievements and phone reminders until your game has its own, so every button can be tried. <b>Double Rewards</b> offers Double it on the daily gift and Welcome Back.</li>
+<li><b>Sounds</b> is the sound set the screen plays from, see below. Empty means a silent screen with no Sound switch.</li>
 <li>The <b>Icons</b> are the tab icons and the gift button's picture.</li>
 </ul>
 
@@ -99,16 +100,36 @@
 <p>A theme is one asset with the whole look: the font and text sizes, the surface and text colours, the accents (the buy button, the progress bars, a locked row), the rarity colours, the corner radius, row height and spacing, and how numbers are written. Make one with <span class="path">Create &gt; Simple Idle Forge &gt; UI Theme</span> and drag it into the screen's <b>Theme</b> field. Every part reads its theme when it's built and again when it changes, so editing the asset restyles the whole game. An empty Theme field uses the built-in Night theme.</p>
 <p>The Factory, CEO, Survival and RPG demos each have a theme asset in their folders (Foundry, Lavender, Ash and Ember) to copy and change. The <b>Numbers</b> part of a theme picks how numbers read (1.5M or 1.5aa) and their words in a language; see <a href="resources.html">Resources and numbers</a>.</p>
 
+<h2 id="sounds">Sounds</h2>
+<p>The kit screen plays a sound for everything the player does and everything that happens to them. The package comes with <b>Default Sounds</b>, eleven short sounds made from sine waves and noise, all in one bright five-note scale, so any two of them can play at once without clashing. Every demo and every New game has them, and so does a Kit Screen you add yourself.</p>
+<table>
+<tr><th>Sound</th><th>When it plays</th></tr>
+<tr><td>Tap</td><td>A tap that paid. It plays a little higher with each step of the combo.</td></tr>
+<tr><td>Critical</td><td>A critical tap.</td></tr>
+<tr><td>Buy</td><td>A generator bought.</td></tr>
+<tr><td>Upgrade</td><td>An upgrade or a prestige shop item bought, a manager hired or levelled, a research started or an expedition sent.</td></tr>
+<tr><td>Milestone</td><td>A generator reached a milestone level.</td></tr>
+<tr><td>Achievement</td><td>An achievement earned.</td></tr>
+<tr><td>Reward</td><td>Collecting: the daily gift, a challenge, Welcome Back, an expedition's loot, a purchase.</td></tr>
+<tr><td>Welcome</td><td>The Welcome Back popup opens.</td></tr>
+<tr><td>News</td><td>A toast about an event, finished research, an expedition back, a gift or challenge waiting, a prestige ready or an artifact found, and toasts you send yourself.</td></tr>
+<tr><td>Prestige</td><td>A prestige.</td></tr>
+<tr><td>Click</td><td>Any other button: the tabs, the buy amount, the shop, gift and settings buttons, a switch.</td></tr>
+</table>
+<p>To change them, make a sound set with <span class="path">Create &gt; Simple Idle Forge &gt; Sound Set</span> (or duplicate Default Sounds in the package's Sounds folder), drop your own clips in and drag it into the screen's <b>Sounds</b> field. A set also has the volume and how much the tap rises with the combo. Leave a clip empty to keep that moment silent. The same sound asked for twice within 40 ms plays once, so a big Max buy or a toast over a popup doesn't stack into a racket.</p>
+<p>The settings get a <b>Sound</b> switch that turns them all off. It's said in the player's language and kept on the device, so it holds for every save. To play a sound for a moment of your own, such as a button on a tab you added, call the screen's sounds; it follows the switch too:</p>
+<pre><code>screen.Sounds.Play(IdleSound.Reward);</code></pre>
+
 <h2 id="popups">Settings and toasts</h2>
-<p>The settings button opens a popup of switches. It comes with <b>Reminders</b>, the player's own switch for phone reminders, when the game has a Reminder Handler. Add your own switches for sound, music or vibration:</p>
-<pre><code>screen.Settings.AddSwitch("Sound", "Clicks and coins",
-    () =&gt; soundOn, on =&gt; soundOn = on);</code></pre>
+<p>The settings button opens a popup of switches. It comes with <b>Reminders</b>, the player's own switch for phone reminders, when the game has a Reminder Handler, and <b>Sound</b> when the screen has sounds. Add your own switches for music or vibration:</p>
+<pre><code>screen.Settings.AddSwitch("Music", "The song in the background",
+    () =&gt; musicOn, on =&gt; musicOn = on);</code></pre>
 <p>Each switch says On or Off in words as well as by its colour. With no switch to show, the settings button hides.</p>
 <p>Toasts are short cards that slide in at the top and leave on their own. They announce achievements, a prestige that's ready, generator milestones, finished research, expeditions that are back, artifacts, gifts, challenges, events and purchases. A pile of them after time away folds into one "And 12 more achievements" card. Send your own with <code>screen.Toasts.Show("NEW", "Golden Goose", "Lays one egg an hour")</code>.</p>
 <div class="pair">
 <figure>
 <img loading="lazy" width="540" height="620" src="images/ui-kit-settings.jpg" alt="The settings popup with two switches, Reminders and Sound, both On, and a Done button">
-<figcaption>Settings, with a Sound switch added.</figcaption>
+<figcaption>Settings, with Reminders and the Sound switch.</figcaption>
 </figure>
 <figure>
 <img loading="lazy" width="540" height="450" src="images/ui-kit-toasts.jpg" alt="Three toasts at the top of the screen: an achievement, a finished research and a generator milestone">
@@ -132,7 +153,7 @@ var welcome = IdleWelcomeBack.Create(canvas.transform, game, theme);</code></pre
 </nav>
 <p class="foot">Simple Idle Forge 2.0 by Living Failure. These docs also ship inside the package, in its Documentation folder.</p>
 </main>
-<aside class="toc"><b>On this page</b><a href="#screen">The kit screen</a><a href="#theme">Themes</a><a href="#popups">Settings and toasts</a><a href="#pieces">Building your own screen</a></aside>
+<aside class="toc"><b>On this page</b><a href="#screen">The kit screen</a><a href="#theme">Themes</a><a href="#sounds">Sounds</a><a href="#popups">Settings and toasts</a><a href="#pieces">Building your own screen</a></aside>
 </div>
 </div>
 <script>
