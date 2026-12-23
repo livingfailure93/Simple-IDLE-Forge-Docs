@@ -82,7 +82,7 @@
 <li><b>Timer</b> works in batches: it pays its amount when its <b>Interval</b> is up, then starts again. The presets are 5 s, 15 s, 30 s and 1 min, and you can type any length. Speed bonuses shorten the interval, down to half a second at least.</li>
 </ul>
 <figure>
-<img loading="lazy" width="1280" height="900" src="images/generators-timer.jpg" alt="The Idle CEO demo's Coffee Stand: Production set to Timer with an interval of 3 seconds and 30 Money per batch for each level">
+<img loading="lazy" width="1280" height="900" src="images/generators-timer.png" alt="The Idle CEO demo's Coffee Stand: Production set to Timer with an interval of 3 seconds and 30 Money per batch for each level">
 <figcaption>The Coffee Stand in the Idle CEO demo pays 30 Money every 3 seconds for each level.</figcaption>
 </figure>
 <p>A finished timer waits for the player to collect it, unless something collects it for them. That happens when the game's <b>Timers Collect Themselves</b> setting is on (it is, unless you turn it off on the <code>IdleGame</code> component), when the auto-buyer handles the generator, or when a manager runs it (see <a href="managers.html">Managers</a>). A game where the player taps each business to collect, like the Idle CEO demo, turns the setting off.</p>
@@ -90,7 +90,7 @@
 <h2 id="takes-in">Takes In: supply chains</h2>
 <p>A generator can use up other resources while it works: a foundry takes in ore and power and makes steel. Add what it uses with <b>Add what it takes in</b>, as an amount for each level, a second or a batch to match its mode.</p>
 <figure>
-<img loading="lazy" width="1280" height="820" src="images/generators-takes-in.jpg" alt="The Factory demo's Steel Foundry: a Timer making 2.4 Steel every 8 seconds, and a Takes In card with 10 Iron Ore and 4 Power per batch for each level">
+<img loading="lazy" width="1280" height="820" src="images/generators-takes-in.png" alt="The Factory demo's Steel Foundry: a Timer making 2.4 Steel every 8 seconds, and a Takes In card with 10 Iron Ore and 4 Power per batch for each level">
 <figcaption>The Steel Foundry in the Factory demo takes in Iron Ore and Power and makes Steel.</figcaption>
 </figure>
 <ul>
@@ -125,7 +125,7 @@
 <h2 id="unlocks">Unlock conditions</h2>
 <p>A generator with no conditions can be bought from the start. Each condition you add must hold before it unlocks, and once unlocked it stays unlocked. A condition reads as a sentence, such as "Food Cart's level is at least 25".</p>
 <figure>
-<img loading="lazy" width="1280" height="700" src="images/generators-conditions.jpg" alt="The Coffee Stand's Unlock Conditions card with one condition: Food Cart's level is at least 25">
+<img loading="lazy" width="1280" height="700" src="images/generators-conditions.png" alt="The Coffee Stand's Unlock Conditions card with one condition: Food Cart's level is at least 25">
 <figcaption>The Coffee Stand unlocks when the Food Cart reaches level 25.</figcaption>
 </figure>
 <p>A condition has three parts: <b>Check</b> (what to look at), <b>Which</b> (the entry, where there is one) and <b>Must be</b> (a comparison and a number). The comparisons are exactly, not, more than, less than, at least and at most. The things a condition can check are:</p>
@@ -147,7 +147,7 @@
 <h2 id="milestones">Milestones</h2>
 <p>A milestone is a bonus that starts when the generator reaches a level, and stays. They give the long climb its rhythm: costs grow every level, and every so often a milestone doubles the payoff.</p>
 <figure>
-<img loading="lazy" width="1280" height="1300" src="images/generators-milestones.jpg" alt="The Kingdom demo's Peasant Hut with five milestones: levels 25, 50, 100 and 200, and a repeating one from level 300 every 100 levels, open to show its fields">
+<img loading="lazy" width="1280" height="1300" src="images/generators-milestones.png" alt="The Kingdom demo's Peasant Hut with five milestones: levels 25, 50, 100 and 200, and a repeating one from level 300 every 100 levels, open to show its fields">
 <figcaption>The Peasant Hut's milestones in the Kingdom demo. The last repeats every 100 levels from level 300.</figcaption>
 </figure>
 <ul>

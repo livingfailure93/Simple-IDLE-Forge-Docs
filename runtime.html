@@ -120,7 +120,7 @@ game.OnOfflineProgress += report =&gt; ShowMyWelcome(report);</code></pre>
 <h2 id="debug">Testing in play</h2>
 <p>The UI kit's debug panel tests a game in the Editor or on a phone. A small <b>DEBUG</b> button in the corner opens it, with buttons to play time forward, spend time away (Welcome Back opens, and the calendar moves on too), jump to the next day or week, speed the game up, add resources, reset today's ads, forget purchases and leave the game to see the reminders it would plan. It switches itself off in release builds, so it can stay in the scene.</p>
 <figure class="phone">
-<img loading="lazy" width="540" height="960" src="images/runtime-debug.jpg" alt="The debug panel over the Kingdom demo: time buttons such as plus 1 hour, Away 8 hours and Next day, game speed, ads and purchases, the reminders it would send, and each resource with buttons to add to it">
+<img loading="lazy" width="540" height="960" src="images/runtime-debug.png" alt="The debug panel over the Kingdom demo: time buttons such as plus 1 hour, Away 8 hours and Next day, game speed, ads and purchases, the reminders it would send, and each resource with buttons to add to it">
 <figcaption>The debug panel over the Kingdom demo.</figcaption>
 </figure>
 <p>Every button calls a public method, so a test or a tool of yours can do the same. <code>game.ApplyOfflineTime(seconds)</code> pays time away as a returning player gets it, and <code>game.Tick(seconds)</code> plays time forward.</p>

@@ -65,7 +65,7 @@
 
 <h2 id="a-tour-of-the-window">A tour of the window</h2>
 <figure>
-<img loading="lazy" width="1280" height="900" src="images/studio-tour.jpg" alt="The Studio with numbered markers: 1 the game switcher, 2 the problems pill, 3 the Tools menu, 4 the sidebar, 5 the entry list, 6 the list's tools and 7 the form">
+<img loading="lazy" width="1280" height="900" src="images/studio-tour.png" alt="The Studio with numbered markers: 1 the game switcher, 2 the problems pill, 3 the Tools menu, 4 the sidebar, 5 the entry list, 6 the list's tools and 7 the form">
 <figcaption>The Kingdom demo open on its Lumber Mill. The numbers match the list below.</figcaption>
 </figure>
 <ol>
@@ -82,7 +82,7 @@
 <h3>Find entries</h3>
 <p>Type in the search box to find entries by name or code. Every word you type must appear, and underscores count as spaces, so "food cart" finds <code>FOOD_CART</code>.</p>
 <figure>
-<img loading="lazy" width="820" height="330" src="images/studio-search.jpg" alt="The entry list after typing mine in the search box: Gold Mine and Iron Mine, with the count line saying 2 of 8 generators">
+<img loading="lazy" width="820" height="330" src="images/studio-search.png" alt="The entry list after typing mine in the search box: Gold Mine and Iron Mine, with the count line saying 2 of 8 generators">
 <figcaption>"mine" finds the Gold Mine and the Iron Mine. The count line says how many of the system's entries are showing.</figcaption>
 </figure>
 <p>The tag filter has two drop-downs. The first picks what to filter by: your own categories (see <a href="#properties">Properties</a>), and also rarity for managers, hidden or shown for achievements, and research or not for upgrades. The second picks the value. The sort order is <b>Game order (drag to change)</b>, name or code from A to Z or Z to A, and for managers rarity in either direction.</p>
@@ -96,7 +96,7 @@
 </ul>
 <p>To work on several entries at once, <kbd>Ctrl</kbd>+click to add or drop one, <kbd>Shift</kbd>+click to pick a run of them, <kbd>Ctrl</kbd>+<kbd>A</kbd> to pick every entry showing and <kbd>Esc</kbd> to let go. Duplicate and Delete then work on all of them, as one step that Undo takes back.</p>
 <figure>
-<img loading="lazy" width="1280" height="560" src="images/studio-select.jpg" alt="Three generators selected in the list, the buttons reading Duplicate 3 and Delete 3, and the form saying 3 generators selected">
+<img loading="lazy" width="1280" height="560" src="images/studio-select.png" alt="Three generators selected in the list, the buttons reading Duplicate 3 and Delete 3, and the form saying 3 generators selected">
 <figcaption>Three generators selected. The buttons say how many they'll work on.</figcaption>
 </figure>
 
@@ -112,7 +112,7 @@
 <h2 id="problems">Problems</h2>
 <p>The Studio checks the whole game as you edit. An <b>error</b> is certainly wrong, such as a code that names nothing. A <b>warning</b> is very likely wrong, such as a resource that starts above its cap. Problems show in three places: the pill at the top, a mark on the entry's row, and a list at the top of the entry's form. Click a line in the form's list to go to the field, which opens the cards on the way and flashes the row.</p>
 <figure>
-<img loading="lazy" width="1280" height="700" src="images/studio-problems.jpg" alt="The Orchard with a cost that names APPLE instead of Apples: the pill says 1 error, Harvest Festival's row has a red mark, and its form starts with the line Cost 1 names the resource APPLE, which doesn't exist">
+<img loading="lazy" width="1280" height="700" src="images/studio-problems.png" alt="The Orchard with a cost that names APPLE instead of Apples: the pill says 1 error, Harvest Festival's row has a red mark, and its form starts with the line Cost 1 names the resource APPLE, which doesn't exist">
 <figcaption>A cost that names <code>APPLE</code>, a resource that doesn't exist. The pill, the row and the form all show it.</figcaption>
 </figure>
 <p>The checks go deeper than missing codes. They follow every unlock condition through the game, so a generator that needs more of a resource than its cap allows is reported as one that can never unlock, along with every upgrade that waits on it. They also catch costs that can never be paid, resources that nothing makes, supply chains that loop, and pages set up so that something does nothing. The <b>Validate</b> window (<span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Validate</span>) lists every problem in the project, and can write them to the Console.</p>
@@ -127,7 +127,7 @@
 </ul>
 <p>The <b>Start from a genre</b> card offers ready-made fields for six kinds of idle game: Classic Incremental, RPG Idle, Factory Tycoon, Prestige Heavy, Survival Idle and Gacha Collection. Generators also have <b>Fields for: Each generator</b> or <b>Each milestone</b>, so a milestone can have its own properties too. These fields are yours: the runtime doesn't read them, so they mean whatever your game's code makes them mean. <a href="scripting.html#properties">Scripting</a> shows how your code reads them.</p>
 <figure>
-<img loading="lazy" width="1280" height="760" src="images/studio-properties.jpg" alt="The Properties tab for the Kingdom's generators: two categories, Generator Type and Era, two flags, a number and a text">
+<img loading="lazy" width="1280" height="760" src="images/studio-properties.png" alt="The Properties tab for the Kingdom's generators: two categories, Generator Type and Era, two flags, a number and a text">
 <figcaption>The Kingdom's generator properties. Era is the category that puts the "Stone Age" tag on rows.</figcaption>
 </figure>
 
@@ -137,7 +137,7 @@
 <h2 id="in-the-inspector">In the Inspector</h2>
 <p>Select a database asset in the Project window and the Inspector shows the same forms, with ◀ and ▶ to step through the entries and a search to jump to one. The Inspector edits entries; adding, duplicating, deleting and reordering stay in the Studio, which <b>Open in Studio</b> opens. Selecting the Game Data asset shows its systems with <b>Open</b> and <b>Make</b> buttons, and its problems.</p>
 <figure class="narrow">
-<img loading="lazy" width="420" height="700" src="images/studio-inspector.jpg" alt="The Inspector showing the Kingdom's generator database: 8 generators, Open in Studio, the Entries and Properties tabs, the Lumber Mill picked and its Identity and Growth cards">
+<img loading="lazy" width="420" height="700" src="images/studio-inspector.png" alt="The Inspector showing the Kingdom's generator database: 8 generators, Open in Studio, the Entries and Properties tabs, the Lumber Mill picked and its Identity and Growth cards">
 <figcaption>The Kingdom's generator database in the Inspector.</figcaption>
 </figure>
 

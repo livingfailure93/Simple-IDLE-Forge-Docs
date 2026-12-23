@@ -129,7 +129,7 @@ game.LoadFromJson(json);           // and load it on another phone</code></pre>
 <h3 id="welcome">Welcome Back</h3>
 <p>The UI kit's Welcome Back popup shows what time away earned, opening by itself after a minute or more away. It lists each resource and says what shaped it: the share, the hours that counted, a research that finished and an expedition that came back. <b>Double it</b> doubles the earnings, through an ad in a game with ads (see <a href="ads-and-purchases.html#placements">Ads and purchases</a>).</p>
 <figure class="phone">
-<img loading="lazy" width="540" height="700" src="images/saves-welcome.jpg" alt="Welcome back after 1 day and 6 hours: Gold, Wood and Iron earned, a note that buildings made 50% and only the first 24 hours count, Royal Ledgers finished and Forest Road back, with Double it and Collect">
+<img loading="lazy" width="540" height="700" src="images/saves-welcome.png" alt="Welcome back after 1 day and 6 hours: Gold, Wood and Iron earned, a note that buildings made 50% and only the first 24 hours count, Royal Ledgers finished and Forest Road back, with Double it and Collect">
 <figcaption>Back after 30 hours, with only the first 24 counted.</figcaption>
 </figure>
 <p>For a popup of your own, listen to <code>game.OnOfflineProgress</code>. Its report has the same numbers the kit shows: <code>totalSecondsOffline</code>, <code>secondsCounted</code>, <code>efficiencyApplied</code>, <code>GetEarnedBig(code)</code>, <code>researchFinished</code>, <code>expeditionsBack</code> and whether the clock went back.</p>
