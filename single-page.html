@@ -102,7 +102,7 @@
 <img loading="lazy" width="540" height="730" src="images/home-hub.jpg" alt="The demos hub: a card for each demo with a picture of it being played, a short description and a Play button">
 <figcaption>The demos hub. Each card shows the demo being played and what it shows you.</figcaption>
 </figure>
-<p>Open <span class="path">Assets/Simple IDLE Forge/Scenes/Hub.unity</span> and press Play. When you open the hub in the editor, it adds itself and the five demo scenes to the end of your build list, so its Play buttons work. It says so in the Console. Remove them from the build list before you build your own game.</p>
+<p>Choose <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Open the Demo Hub</span> (or open <span class="path">Assets/Simple IDLE Forge/Scenes/Hub.unity</span>) and press Play. When you open the hub in the editor, it adds itself and the five demo scenes to the end of your build list, so its Play buttons work. It says so in the Console. Remove them from the build list before you build your own game.</p>
 <div class="tw"><table>
 <tr><th>Demo</th><th>What it shows</th></tr>
 <tr><td>Kingdom</td><td>Tapping, research, expeditions, artifacts, daily gifts, challenges, timed events and a shop.</td></tr>
@@ -302,7 +302,7 @@ if (old != "" &amp;&amp; !game.HasSave())
 <p>If you renamed any codes on the way, rename them in the save as it loads. See <a href="#saves--migrating">When you rename a code</a>.</p>
 
 <h2 id="upgrading--wizards">The old wizards</h2>
-<p>The six 1.x wizards, Resource Forge, Generator Forge, Upgrade Forge, Manager Forge, Prestige Forge and Achievement Forge, are still in <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge</span>. They generate databases and code as they did in 1.x, with the 2.0 fixes, so a game made with them can go on with them. They don't know the 2.0 systems, such as research, expeditions, artifacts or live-ops, and they have no pages in these docs. New work belongs in the Studio, which does everything the wizards did:</p>
+<p>The six 1.x wizards, Resource Forge, Generator Forge, Upgrade Forge, Manager Forge, Prestige Forge and Achievement Forge, are still there, under <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Legacy (1.x)</span>. They generate databases and code as they did in 1.x, with the 2.0 fixes, so a game made with them can go on with them. They don't know the 2.0 systems, such as research, expeditions, artifacts or live-ops, and they have no pages in these docs. New work belongs in the Studio, which does everything the wizards did:</p>
 <div class="tw"><table>
 <tr><th>In a wizard</th><th>In the Studio</th></tr>
 <tr><td>Each of the six wizards</td><td>One window, with the six systems in its sidebar and the 2.0 systems below them. See <a href="#studio">The Studio</a>.</td></tr>
@@ -314,7 +314,7 @@ if (old != "" &amp;&amp; !game.HasSave())
 <tr><td>The JSON workflow: export, then import</td><td><b>Tools &gt; Export for an AI or a backup</b> and <b>Import from JSON</b>. See <a href="#ai-and-json">AI and JSON</a>.</td></tr>
 <tr><td>Checking the data before generating</td><td>The <b>Problems</b> list, which checks the whole game as you edit</td></tr>
 </table></div>
-<p>Export Database and Batch Icon Assignment still work, on v1 databases and 2.0 assets alike.</p>
+<p>Export Database (under Legacy (1.x) too) and Batch Icon Assignment still work, on v1 databases and 2.0 assets alike.</p>
 </section>
 <section class="doc" id="studio">
 <p class="crumb">The Studio</p>
@@ -2409,7 +2409,7 @@ game.ApplyOfflineTime(3600);</code></pre>
 <h1>Demo games</h1>
 <p class="lead">Five finished games ship with the asset, each showing a different kind of idle game built from the same parts. They all run on the UI kit, so everything they do comes from their data and their screen's settings, and you can open each one in the Studio to see how it's made.</p>
 <h2 id="demos--hub">The hub</h2>
-<p>Open <span class="path">Assets/Simple IDLE Forge/Scenes/Hub.unity</span> and press Play. The hub has a card for each demo, with a picture of it being played, a line about what it shows and a <b>Play</b> button, and a <b>Make Your Own</b> card at the end. When you open the hub in the Editor, it adds itself and the five demo scenes to the end of your build list, so its Play buttons work, and it says so in the Console. Remove them from the build list before you build your own game.</p>
+<p>Choose <span class="path">Window &gt; Living Failure &gt; Simple Idle Forge &gt; Open the Demo Hub</span> (or open <span class="path">Assets/Simple IDLE Forge/Scenes/Hub.unity</span>) and press Play. The hub has a card for each demo, with a picture of it being played, a line about what it shows and a <b>Play</b> button, and a <b>Make Your Own</b> card at the end. When you open the hub in the Editor, it adds itself and the five demo scenes to the end of your build list, so its Play buttons work, and it says so in the Console. Remove them from the build list before you build your own game.</p>
 <p>Each demo saves to its own slot, so playing one never touches another's progress. To start a demo over, use the debug panel's <b>Start a new game</b>.</p>
 <p>Each demo's game data is in <span class="path">Assets/Simple IDLE Forge/Demos</span>, in a folder of its own, and a builder in <span class="path">Editor/Demo</span> makes its scene. Pick a demo's data in the Studio's game switcher to look inside it. Their icons, busts and portraits are yours to use in your own games.</p>
 
