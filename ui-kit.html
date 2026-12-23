@@ -62,7 +62,7 @@
 <p class="lead">The UI kit is a complete phone screen for your game, built with uGUI and TextMeshPro. It shows whatever your game has, so a new game is playable the moment you make it, and every part of it can be restyled, moved or replaced.</p>
 <h2 id="screen">The kit screen</h2>
 <p>A new game made in the Studio comes with a scene that has a <b>Kit Screen</b> component beside the Idle Game. To add one yourself, use <span class="path">Add Component &gt; Simple Idle Forge &gt; Kit Screen</span>. It needs no prefabs and no UI in the scene: when the scene starts, it builds the whole screen in code.</p>
-<p>The screen is a portrait phone screen, laid out for 1080 by 1920 and scaled to the screen's width, inside the phone's safe area. It has:</p>
+<p>The screen is a portrait screen, laid out for 1080 by 1920 and scaled to the screen's width, inside a phone's safe area. On a wider screen, such as a monitor, a laptop or a phone on its side, it keeps a centred 3:4 column and scales to the screen's height, so the whole screen shows without scrolling; the Safe Area object's <b>Max Aspect</b> sets that shape, and 0 uses the whole width. It has:</p>
 <ul>
 <li>the <b>resource bar</b> on top, with the main resource large and the others in a row under it, and the shop, gift and settings buttons;</li>
 <li>the <b>main tab</b>, with the tap button when the game has tapping, the buy-amount bar and the generators, grouped by a category if you name one;</li>

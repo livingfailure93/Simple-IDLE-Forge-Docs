@@ -5200,10 +5200,12 @@
 <tr><td><code>void Refresh()</code></td><td>Reads the income again, shows any resource that has just been revealed, and redraws.</td></tr>
 </table></div>
 </details>
-<details class="api" id="idlesafearea"><summary><code>class <b>IdleSafeArea</b></code> Keeps its RectTransform inside the screen's safe area, clear of a phone's notch, rounded corners and home bar. Put your game's UI under it. It follows the safe area when the phone turns.</summary>
+<details class="api" id="idlesafearea"><summary><code>class <b>IdleSafeArea</b></code> Keeps its RectTransform inside the screen's safe area, clear of a phone's notch, rounded corners and home bar. Put your game's UI under it. It follows the safe area when the phone turns. On a screen wider than Max Aspect (a PC monitor, a laptop or a phone on its side) it also keeps to a centred column that shape, and the canvas scales to the screen's height, so a portrait layout shows whole instead of growing past the screen's bottom.</summary>
 <div class="tw"><table class="api">
-<tr><td><code>static RectTransform Create(Transform parent)</code></td><td>Makes a full-screen RectTransform under the parent that keeps to the safe area.</td></tr>
-<tr><td><code>void Apply()</code></td><td>Fits to the safe area now.</td></tr>
+<tr><td><code>const float DefaultMaxAspect</code></td><td>The Max Aspect the kit's screens use: a 3:4 column, as on a tablet held upright.</td></tr>
+<tr><td><code>static RectTransform Create(Transform parent)</code></td><td>Makes a full-screen RectTransform under the parent that keeps to the safe area (and to a column on a wide screen).</td></tr>
+<tr><td><code>bool InColumn</code></td><td>True when the canvas's screen is wider than Max Aspect, so the UI keeps to a column.</td></tr>
+<tr><td><code>void Apply()</code></td><td>Fits to the safe area (and the column) now.</td></tr>
 </table></div>
 </details>
 <details class="api" id="idlesettingsbutton"><summary><code>class <b>IdleSettingsButton</b></code> The settings button: a small square button with a cog that opens the settings popup. It shows only when the popup has a switch to show (Reminders, when the game has a Reminder Handler, or one of your own). Put it in a row (it has a Layout Element, so a Horizontal Layout Group sizes it) or place it yourself. Kingdom 2.0 puts it at the right end of the resource bar.</summary>
@@ -5497,6 +5499,7 @@
 <tr><td><code>static void Round(Image image, float radius)</code></td><td>Gives an Image the kit's rounded shape.</td></tr>
 <tr><td><code>static TextMeshProUGUI Text(string name, Transform parent, IdleUITheme theme, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft, bool bold = false)</code></td><td>A TextMesh Pro text in the theme's font.</td></tr>
 <tr><td><code>static void ShrinkToFit(TMP_Text text, float size, float smallest = 0.6f)</code></td><td>Lets a text shrink, down to <code>smallest</code> of its size, to fit its box: a price in a long resource name ("1.08K Survival Points") lost its end on a buy button.</td></tr>
+<tr><td><code>static void Ellipsis(TMP_Text text)</code></td><td>Cuts a text that runs out of room with "…" where its font has that character in the text's style, and with a plain cut where it doesn't. TextMesh Pro's default font (LiberationSans SDF) has no "…", and a text set to Ellipsis without one warns on every redraw. Call it after the font and style are set.</td></tr>
 <tr><td><code>static void Style(TMP_Text text, IdleUITheme theme, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft, bool bold = false)</code></td><td>Sets a text's font, size, colour and alignment from the theme.</td></tr>
 <tr><td><code>static float TallFontSlack(TMP_FontAsset font, float size)</code></td><td>The height a font needs beyond what the kit's text boxes give (about 1.2 times its size): 0 for TextMesh Pro's default font, about a quarter of the size for Noto Sans JP.</td></tr>
 <tr><td><code>static void Wrap(TMP_Text text, bool on)</code></td><td>Lets a text wrap onto more lines (the kit's texts don't wrap unless asked).</td></tr>
